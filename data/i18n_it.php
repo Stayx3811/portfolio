@@ -97,7 +97,6 @@ return [
     'title' => 'Yanis Lameche, versione desktop',
     'desc' => 'Il mio portfolio presentato come una scrivania: progetti, competenze, percorso e schede di sicurezza si aprono in finestre.',
     'boot' => 'Avvio della scrivania',
-    'skip' => 'Salta',
     'skip_link' => 'Vai al sito classico',
     'apps' => ['projets' => 'Progetti', 'moi' => 'Chi sono', 'skills' => 'Competenze', 'cyber' => 'Schede di sicurezza', 'parcours' => 'Percorso', 'contact' => 'Contatti', 'globe' => 'Globo dei progetti', 'aura' => 'Smontaggio di AURA', 'terminal' => 'Terminale', 'about' => 'Informazioni', 'classic' => 'Sito classico', 'wish' => 'Lista dei desideri', 'dash' => 'Dashboard'],
     'menu' => ['file' => 'Archivio', 'window' => 'Finestra', 'go' => 'Vai', 'help' => 'Aiuto'],

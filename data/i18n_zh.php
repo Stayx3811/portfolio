@@ -97,7 +97,6 @@ return [
     'title' => 'Yanis Lameche，桌面版',
     'desc' => '以桌面形式呈现的作品集：项目、技能、经历和安全笔记都在窗口中打开。',
     'boot' => '正在启动桌面',
-    'skip' => '跳过',
     'skip_link' => '前往经典版网站',
     'apps' => ['projets' => '项目', 'moi' => '关于我', 'skills' => '技能', 'cyber' => '安全笔记', 'parcours' => '经历', 'contact' => '联系', 'globe' => '项目地球', 'aura' => 'AURA 拆解', 'terminal' => '终端', 'about' => '关于', 'classic' => '经典版网站', 'wish' => '心愿单', 'dash' => '控制台'],
     'menu' => ['file' => '文件', 'window' => '窗口', 'go' => '前往', 'help' => '帮助'],

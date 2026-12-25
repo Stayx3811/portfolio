@@ -97,7 +97,6 @@ return [
     'title' => 'Yanis Lameche, versión de escritorio',
     'desc' => 'Mi portfolio presentado como un escritorio: proyectos, competencias, trayectoria y fichas de ciberseguridad se abren en ventanas.',
     'boot' => 'Iniciando el escritorio',
-    'skip' => 'Saltar',
     'skip_link' => 'Ir al sitio clásico',
     'apps' => ['projets' => 'Proyectos', 'moi' => 'Sobre mí', 'skills' => 'Competencias', 'cyber' => 'Fichas de ciberseguridad', 'parcours' => 'Trayectoria', 'contact' => 'Contacto', 'globe' => 'Globo de proyectos', 'aura' => 'Despiece de AURA', 'terminal' => 'Terminal', 'about' => 'Acerca de', 'classic' => 'Sitio clásico', 'wish' => 'Lista de deseos', 'dash' => 'Panel'],
     'menu' => ['file' => 'Archivo', 'window' => 'Ventana', 'go' => 'Ir', 'help' => 'Ayuda'],

@@ -107,7 +107,6 @@
       setTimeout(() => { el.classList.add('is-done'); markUp(); setTimeout(() => el.remove(), 800); }, reduce ? 0 : 160);
     }
     doc.addEventListener('keydown', onKey);
-    $('[data-boot-skip]', el).addEventListener('click', finish);
     const bar = $('[data-boot-bar]', el), fill = bar.firstElementChild;
     (doc.fonts ? doc.fonts.ready : Promise.resolve()).then(tick, tick);
     runQueue(list, 6, tick);
@@ -527,17 +526,20 @@
     });
   });
 
-  /* au demarrage sur ordinateur : Moi a gauche, Parcours a cote, les widgets restent a droite */
+  /* au demarrage sur ordinateur : Moi et Parcours en haut a gauche, a la hauteur des widgets,
+     et assez bas de plafond pour laisser voir le fond d'ecran en dessous : le visiteur
+     comprend qu'il est sur un bureau, avec d'autres apps dans le Dock */
   function openDefaults() {
     if (isMobile() || wins.size) return;
     const r = deskRect(), availH = r.height - dockH();
     const side = r.width > 1100 ? Math.min(316, r.width * .3) + 36 : 12;
-    const A = r.width - side - 12, each = (A - 14) / 2;
-    const hh = Math.max(280, Math.min(660, availH - 20)), y = Math.max(10, (availH - hh) / 2);
+    const M = 18, GAP = 22, A = r.width - side - M, each = (A - GAP) / 2;
     if (each < 420) { open('moi', { quiet: true }); return; }
-    const mw = Math.min(600, each), pw = Math.min(680, each), x0 = 12 + Math.max(0, (A - mw - 14 - pw) / 2);
-    open('parcours', { rect: [x0 + mw + 14, y, pw, hh], quiet: true });
-    setTimeout(() => { open('moi', { rect: [x0, y, mw, hh], quiet: true }); }, reduce ? 0 : 110);
+    const mw = Math.min(680, each), pw = Math.min(680, each);
+    const mh = Math.round(Math.max(300, Math.min(440, availH * .46)));
+    const ph = Math.round(Math.max(320, Math.min(500, availH * .52)));
+    open('parcours', { rect: [M + mw + GAP, M, pw, ph], quiet: true });
+    setTimeout(() => { open('moi', { rect: [M, M, mw, mh], quiet: true }); }, reduce ? 0 : 110);
   }
 
   /* ------------------------------------------------------------------
@@ -546,16 +548,35 @@
      ------------------------------------------------------------------ */
   function setupDock() {
     const dock = $('[data-dock]');
-    if (!dock || reduce || matchMedia('(pointer: coarse)').matches) return;
-    const list = $('.dock__list', dock), items = $$('.dock__item', dock), RANGE = 170;
-    let base = [], raf = 0, px = 0, on = false, settle = 0;
-    const measure = () => { base = items.map(li => { const r = li.getBoundingClientRect(); return r.left + r.width / 2; }); };
+    /* comme sur macOS, la loupe ne depend pas de la reduction des animations : elle suit
+       la souris. Avec la reduction, os.css retire seulement les transitions. */
+    if (!dock || matchMedia('(pointer: coarse)').matches) return;
+    const list = $('.dock__list', dock), items = $$('.dock__item', dock);
+    /* base : centre de chaque case au repos ; w : largeur d'une case ; s : taille d'une icone ;
+       la loupe touche environ trois icones de chaque cote, comme sur macOS */
+    let base = [], w = 0, s = 0, K = 1, range = 170, raf = 0, px = 0, on = false, settle = 0;
+    const measure = () => {
+      base = items.map(li => { const r = li.getBoundingClientRect(); return r.left + r.width / 2; });
+      w = items[0].getBoundingClientRect().width;
+      s = $('.dock__ic', items[0]).offsetWidth;
+      K = parseFloat(getComputedStyle(items[0]).getPropertyValue('--k')) || 1;
+      range = w * 3.2;
+    };
     const apply = () => {
       raf = 0;
+      let grow = 0, before = 0;
       items.forEach((li, i) => {
         const d = Math.abs(px - base[i]);
-        li.style.setProperty('--m', on && d < RANGE ? Math.cos(d / RANGE * Math.PI / 2).toFixed(3) : '0');
+        const m = on && d < range ? Math.cos(d / range * Math.PI / 2) : 0;
+        li.style.setProperty('--m', m.toFixed(3));
+        /* largeur gagnee par la case, et part de ce gain situee a gauche du pointeur */
+        const e = s * K * m;
+        grow += e;
+        before += e * Math.max(0, Math.min(1, (px - (base[i] - w / 2)) / w));
       });
+      /* le Dock est centre : sans correction, il s'elargirait des deux cotes et l'icone
+         s'eloignerait du pointeur. On le decale pour qu'il grandisse autour de la souris. */
+      list.style.transform = on ? 'translateX(' + (grow / 2 - before).toFixed(1) + 'px)' : '';
     };
     list.addEventListener('pointerenter', e => {
       if (e.pointerType !== 'mouse') return;
@@ -573,6 +594,7 @@
       dock.classList.remove('is-tracking');
       cancelAnimationFrame(raf); raf = 0;
       items.forEach(li => li.style.setProperty('--m', '0'));
+      list.style.transform = '';
     });
     addEventListener('resize', () => { if (!on) base = []; });
   }

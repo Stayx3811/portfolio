@@ -97,7 +97,6 @@ return [
     'title' => 'Yanis Lameche, Desktop-Version',
     'desc' => 'Mein Portfolio als Schreibtisch: Projekte, Kompetenzen, Werdegang und Sicherheitsnotizen öffnen sich in Fenstern.',
     'boot' => 'Schreibtisch wird gestartet',
-    'skip' => 'Überspringen',
     'skip_link' => 'Zur klassischen Website',
     'apps' => ['projets' => 'Projekte', 'moi' => 'Über mich', 'skills' => 'Kompetenzen', 'cyber' => 'Sicherheitsnotizen', 'parcours' => 'Werdegang', 'contact' => 'Kontakt', 'globe' => 'Projektglobus', 'aura' => 'AURA zerlegt', 'terminal' => 'Terminal', 'about' => 'Über', 'classic' => 'Klassische Website', 'wish' => 'Wunschliste', 'dash' => 'Dashboard'],
     'menu' => ['file' => 'Ablage', 'window' => 'Fenster', 'go' => 'Gehe zu', 'help' => 'Hilfe'],

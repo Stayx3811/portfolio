@@ -64,24 +64,26 @@ $DATA = [
     'whoami' => $T['hero_lead'], 'ai' => $T['p_ai'], 'osUrls' => array_combine(array_keys(LANGS), array_map($osUrl, array_keys(LANGS))),
     'classic' => LANGS[$lang][1], 'login' => 'login.php',
 ];
-/* icone de chaque app : glyphe dessine pour l'app (SVG 64 x 64, deux tons) sur une tuile graphite
-   teintee par l'accent de l'app (--ac dans os.css). Classes : gf aplat, gs trait, gs2 trait secondaire,
-   gw trait clair, gwf aplat clair, gsf aplat soutenu. */
+/* icone de chaque app, facon macOS : tuile en degrade (--t en haut, --b en bas, dans os.css), glyphe
+   blanc et details dans la teinte de l'app (--ink). Parcours et Site classique prennent l'inverse :
+   tuile claire, glyphe en couleur. SVG 64 x 64, dessins propres au site. Classes : w aplat blanc,
+   w2 blanc attenue, i aplat teinte, i2 teinte attenuee, is trait teinte, is2 trait attenue, ws trait
+   blanc, a aplat accent, as trait accent, gr gris des lignes de texte. */
 $glyph = static fn(string $body): string => '<svg class="glyph" viewBox="0 0 64 64" aria-hidden="true" focusable="false">' . $body . '</svg>';
 $APP_ICON = [
-    'projets' => $glyph('<path class="gf gs" d="M9 21.5A4.5 4.5 0 0 1 13.5 17H25l5 5h20.5a4.5 4.5 0 0 1 4.5 4.5V29H9z"/><path class="gf gs" d="M9 29h46v18.5a4.5 4.5 0 0 1-4.5 4.5h-37A4.5 4.5 0 0 1 9 47.5z"/><path class="gw" d="M17 38h12"/>'),
-    'moi' => $glyph('<rect class="gf gs" x="9" y="14" width="46" height="36" rx="5"/><circle class="gs" cx="23" cy="28" r="5"/><path class="gs" d="M15 42.5c1.6-3.8 4.6-5.8 8-5.8s6.4 2 8 5.8"/><path class="gw" d="M37 25h10M37 31h10M37 37h6"/>'),
-    'skills' => $glyph('<rect class="gf gs" x="8" y="14" width="48" height="15" rx="3.5"/><rect class="gf gs" x="8" y="35" width="48" height="15" rx="3.5"/><path class="gwf" d="M14 19.5h4.5v4.5H14zM21.5 19.5H26v4.5h-4.5zM29 19.5h4.5v4.5H29zM36.5 19.5H41v4.5h-4.5zM14 40.5h4.5V45H14zM21.5 40.5H26V45h-4.5zM29 40.5h4.5V45H29zM36.5 40.5H41V45h-4.5z"/><circle class="gd" cx="47" cy="21.75" r="1.8"/><circle class="gd" cx="51" cy="21.75" r="1.8"/><circle class="gd" cx="47" cy="42.75" r="1.8"/><circle class="gsf" cx="51" cy="42.75" r="1.8"/>'),
-    'cyber' => $glyph('<path class="gf gs" d="M32 8.5 51 15v14.5c0 11.6-8 20.6-19 25.5-11-4.9-19-13.9-19-25.5V15z"/><circle class="gw" cx="32" cy="27" r="4.4"/><path class="gw" d="M32 31.4v7.6"/>'),
-    'parcours' => $glyph('<path class="gs2" d="M19 21v6M19 37v6"/><circle class="gd" cx="19" cy="16" r="4.6"/><circle class="gf gs" cx="19" cy="32" r="4.6"/><circle class="gf gs" cx="19" cy="48" r="4.6"/><path class="gw" d="M30 16h21M30 32h15M30 48h11"/>'),
-    'contact' => $glyph('<rect class="gf gs" x="9" y="15" width="46" height="34" rx="5"/><path class="gs" d="M12.5 19.5 32 33.5l19.5-14"/><path class="gw" d="M15 43.5h9"/>'),
-    'globe' => $glyph('<circle class="gf gs" cx="32" cy="32" r="20.5"/><ellipse class="gs2" cx="32" cy="32" rx="9" ry="20.5"/><path class="gs2" d="M13 25.5h38M13 38.5h38"/><path class="gw" d="M23 20l13.5 6.5 7 13"/><circle class="gwf" cx="23" cy="20" r="2.7"/><circle class="gwf" cx="36.5" cy="26.5" r="2.7"/><circle class="gwf" cx="43.5" cy="39.5" r="2.7"/>'),
-    'aura' => $glyph('<circle class="gf gs" cx="32" cy="33" r="20"/><circle class="gs2" cx="32" cy="33" r="11"/><path class="gsf" d="M32 33V13a20 20 0 0 1 17.3 10z"/><path class="gw" d="M32 33l17.3-10"/><circle class="gwf" cx="32" cy="33" r="2.5"/><circle class="gwf" cx="40" cy="21.5" r="2.2"/>'),
-    'terminal' => $glyph('<rect class="gf gs" x="9" y="13" width="46" height="38" rx="5"/><path class="gs2" d="M9 21.5h46"/><path class="gs" d="M17 30l7 6-7 6"/><path class="gw" d="M28.5 43h12"/>'),
-    'classic' => $glyph('<rect class="gf gs" x="8" y="12" width="48" height="40" rx="5"/><path class="gs2" d="M8 22h48"/><circle class="gwf" cx="14" cy="17" r="1.6"/><circle class="gwf" cx="19" cy="17" r="1.6"/><circle class="gwf" cx="24" cy="17" r="1.6"/><path class="gw" d="M16 31h22M16 38h32M16 45h26"/>'),
-    'wish' => $glyph('<path class="gf gs" d="M19.5 10h25a3.5 3.5 0 0 1 3.5 3.5V54l-16-9.5L16 54V13.5a3.5 3.5 0 0 1 3.5-3.5z"/><path class="gw" d="M32 17.5l2.12 5.59 5.96.28-4.66 3.74 1.58 5.77L32 29.6l-5 3.28 1.58-5.77-4.66-3.74 5.96-.28z"/>'),
-    'dash' => $glyph('<rect class="gf gs" x="10" y="10" width="19" height="24" rx="3.5"/><rect class="gf gs" x="35" y="10" width="19" height="13" rx="3.5"/><rect class="gf gs" x="35" y="29" width="19" height="25" rx="3.5"/><rect class="gf gs" x="10" y="40" width="19" height="14" rx="3.5"/><path class="gw" d="M39.5 46.5l3.8-4.6 3.8 2.8 3.4-5"/>') . '<span class="appicon__lock">' . icon('lock') . '</span>',
-    'lang' => $glyph('<path class="gs2" d="M44 27h8a4 4 0 0 1 4 4v11a4 4 0 0 1-4 4h-2v5.5L43.5 46H36a4 4 0 0 1-4-4v-2"/><path class="gf gs" d="M12 12h22a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H22l-7 6v-6h-3a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z"/><path class="gw" d="M17 30.5l6-13 6 13M19.3 26h7.4"/>'),
+    'projets' => $glyph('<path class="w2" d="M8 19a4 4 0 0 1 4-4h12.5l5 5H52a4 4 0 0 1 4 4v6H8z"/><path class="w" d="M8 28a3.5 3.5 0 0 1 3.5-3.5h41A3.5 3.5 0 0 1 56 28v20a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><rect class="i" x="16" y="38" width="15" height="4.5" rx="2.25"/>'),
+    'moi' => $glyph('<rect class="w" x="7" y="13" width="50" height="38" rx="6"/><circle class="i" cx="21" cy="27" r="5.5"/><path class="i" d="M12.5 43c1.4-4.8 4.8-7.3 8.5-7.3s7.1 2.5 8.5 7.3z"/><rect class="i2" x="35" y="23" width="15" height="3.6" rx="1.8"/><rect class="i2" x="35" y="30.2" width="15" height="3.6" rx="1.8"/><rect class="i2" x="35" y="37.4" width="10" height="3.6" rx="1.8"/>'),
+    'skills' => $glyph('<rect class="w" x="8" y="13" width="48" height="16" rx="4"/><rect class="w" x="8" y="35" width="48" height="16" rx="4"/><path class="i" d="M14 18.5h4.5v5H14zM21.5 18.5H26v5h-4.5zM29 18.5h4.5v5H29zM36.5 18.5H41v5h-4.5zM14 40.5h4.5v5H14zM21.5 40.5H26v5h-4.5zM29 40.5h4.5v5H29zM36.5 40.5H41v5h-4.5z"/><circle class="led" cx="46.5" cy="21" r="2.1"/><circle class="i" cx="51" cy="21" r="2.1"/><circle class="led" cx="46.5" cy="43" r="2.1"/><circle class="i2" cx="51" cy="43" r="2.1"/>'),
+    'cyber' => $glyph('<path class="w" d="M32 7.5 51.5 14.5v15c0 11.8-8.2 21-19.5 26-11.3-5-19.5-14.2-19.5-26v-15z"/><circle class="i" cx="32" cy="26.5" r="5.2"/><path class="i" d="M29.1 29.5h5.8l1.5 10.8h-8.8z"/>'),
+    'parcours' => $glyph('<path class="as" stroke-opacity=".35" d="M19 18v28"/><circle class="a" cx="19" cy="16" r="5.2"/><circle class="a" cx="19" cy="32" r="5.2"/><circle class="a" cx="19" cy="48" r="5.2"/><rect class="gr" x="30" y="13.8" width="22" height="4.4" rx="2.2"/><rect class="gr" x="30" y="29.8" width="16" height="4.4" rx="2.2"/><rect class="gr" x="30" y="45.8" width="12" height="4.4" rx="2.2"/>'),
+    'contact' => $glyph('<rect class="w" x="8" y="15" width="48" height="34" rx="5.5"/><path class="is2" d="M11.5 45.5 26 33M52.5 45.5 38 33"/><path class="is" d="M11.5 19.5 32 34.5l20.5-15"/>'),
+    'globe' => $glyph('<circle class="w" cx="32" cy="32" r="21"/><ellipse class="is2" cx="32" cy="32" rx="9" ry="21"/><path class="is2" d="M11.5 25h41M11.5 39h41"/><path class="is" d="M22.5 21l14 6.5 7 13.5"/><circle class="i" cx="22.5" cy="21" r="3"/><circle class="i" cx="36.5" cy="27.5" r="3"/><circle class="i" cx="43.5" cy="41" r="3"/>'),
+    'aura' => $glyph('<circle class="is" fill="#fff" fill-opacity=".08" cx="32" cy="33" r="20"/><circle class="is2" cx="32" cy="33" r="11"/><path class="i" fill-opacity=".6" d="M32 33V13a20 20 0 0 1 17.3 10z"/><path class="ws" d="M32 33l17.3-10"/><circle class="w" cx="32" cy="33" r="2.7"/><circle class="w" cx="40" cy="21.5" r="2.4"/>'),
+    'terminal' => $glyph('<rect class="scr" x="8" y="12" width="48" height="40" rx="5"/><path class="w" fill-opacity=".14" d="M8 17a5 5 0 0 1 5-5h38a5 5 0 0 1 5 5v4H8z"/><path class="is" d="M17 30.5l7 6-7 6"/><path class="ws" d="M28.5 43.5h12"/>'),
+    'classic' => $glyph('<rect class="w" x="7" y="12" width="50" height="40" rx="5"/><path class="bar" d="M7 17a5 5 0 0 1 5-5h40a5 5 0 0 1 5 5v4H7z"/><circle fill="#FF5F57" cx="13" cy="16.5" r="1.9"/><circle fill="#FEBC2E" cx="18.5" cy="16.5" r="1.9"/><circle fill="#28C840" cx="24" cy="16.5" r="1.9"/><rect class="gr" x="14" y="28" width="24" height="3.8" rx="1.9"/><rect class="gr" x="14" y="35.2" width="36" height="3.8" rx="1.9"/><rect class="gr" x="14" y="42.4" width="28" height="3.8" rx="1.9"/>'),
+    'wish' => $glyph('<path class="w" d="M19.5 9h25a3.5 3.5 0 0 1 3.5 3.5V55l-16-9.5L16 55V12.5A3.5 3.5 0 0 1 19.5 9z"/><path class="i" d="M32 16.5l2.35 6.2 6.6.3-5.17 4.15 1.75 6.4L32 30l-5.53 3.55 1.75-6.4L23.05 23l6.6-.3z"/>'),
+    'dash' => $glyph('<rect class="w" x="10" y="10" width="19" height="24" rx="4"/><rect class="w2" x="35" y="10" width="19" height="13" rx="4"/><rect class="w" x="35" y="29" width="19" height="25" rx="4"/><rect class="w2" x="10" y="40" width="19" height="14" rx="4"/><path class="is" d="M39.5 46.5l3.8-4.6 3.8 2.8 3.4-5"/>') . '<span class="appicon__lock">' . icon('lock') . '</span>',
+    'lang' => $glyph('<path class="w2" d="M34 26h18a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4h-2v6.5L42.5 46H34a4 4 0 0 1-4-4V30a4 4 0 0 1 4-4z"/><path class="w" d="M12 11h22a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H22l-7 6.5V34h-3a4 4 0 0 1-4-4V15a4 4 0 0 1 4-4z"/><path class="is" d="M17 29.5l6-13 6 13M19.3 25h7.4"/><path class="is2" d="M41 35h9M41 40.5h5"/>'),
 ];
 /* Dock du bureau : apps, puis apres le separateur le terminal et les deux liens (espace prive, site classique) */
 $DOCK = ['projets', 'moi', 'skills', 'cyber', 'parcours', 'contact', 'globe', 'aura', 'wish'];
@@ -107,7 +109,7 @@ $euro = static fn(float $v): string => in_array($lang, ['en', 'zh'], true)
 $thumbs = array_values(array_unique(array_filter(array_column($PJ, 'th'))));
 $DATA['preload'] = [
     'common' => array_merge(['assets/img/projets/aura/pitch-square.webp', 'assets/img/me/yanis-profil-sm.webp', 'assets/img/tools/si-obsidian.svg'], $thumbs),
-    'desktop' => ['assets/img/os/wall-night.webp', 'assets/img/os/wall-day.webp', 'assets/img/projets/aura/demontage/grand/000.webp'],
+    'desktop' => ['assets/img/os/wall-desk.webp', 'assets/img/projets/aura/demontage/grand/000.webp'],
     'mobile' => ['assets/img/os/wall-night-m.webp', 'assets/img/os/wall-day-m.webp', 'assets/img/projets/aura/demontage/petit/000.webp'],
 ];
 ?>
@@ -133,7 +135,7 @@ $DATA['preload'] = [
 <meta property="og:title" content="<?= e($T['title']) ?>">
 <meta property="og:description" content="<?= e($T['meta_desc']) ?>">
 <meta property="og:locale" content="<?= e($T['og_locale']) ?>">
-<meta property="og:image" content="https://yanislameche.fr/assets/img/os/wall-night.webp">
+<meta property="og:image" content="https://yanislameche.fr/assets/img/os/wall-desk.webp">
 <link rel="preload" href="assets/fonts/InstrumentSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= e(asset('assets/css/os.css')) ?>">
@@ -146,7 +148,6 @@ $DATA['preload'] = [
 <div class="boot" data-boot>
   <p class="boot__logo" aria-hidden="true">YL</p>
   <div class="boot__bar" role="progressbar" aria-label="<?= e($O['boot']) ?>" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-boot-bar><span></span></div>
-  <button type="button" class="boot__skip" data-boot-skip><?= e($O['skip']) ?></button>
 </div>
 
 <?php /* ---------------- barre des menus (toujours visible) ---------------- */ ?>

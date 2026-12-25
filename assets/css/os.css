@@ -22,7 +22,7 @@
   --line:rgba(255,255,255,.1);--line-2:rgba(255,255,255,.16);
   --field:rgba(255,255,255,.07);--hover:rgba(255,255,255,.08);
   --shadow:0 24px 70px rgba(0,0,0,.5),0 4px 14px rgba(0,0,0,.3);
-  --wall:url('../img/os/wall-night.webp');--wall-m:url('../img/os/wall-night-m.webp');
+  --wall:url('../img/os/wall-desk.webp');--wall-m:url('../img/os/wall-night-m.webp');
   color-scheme:dark;
 }
 body.light{
@@ -33,13 +33,13 @@ body.light{
   --line:rgba(0,0,0,.1);--line-2:rgba(0,0,0,.16);
   --field:rgba(0,0,0,.05);--hover:rgba(0,0,0,.06);
   --shadow:0 24px 60px rgba(30,30,60,.28),0 4px 14px rgba(30,30,60,.14);
-  --wall:url('../img/os/wall-day.webp');--wall-m:url('../img/os/wall-day-m.webp');
+  --wall:url('../img/os/wall-desk.webp');--wall-m:url('../img/os/wall-day-m.webp');
   color-scheme:light;
 }
 
 *,*::before,*::after{box-sizing:border-box}
 html,body{height:100%}
-body.os{margin:0;overflow:hidden;font:400 13px/1.45 var(--ui);color:var(--text);background:#0b0c1e var(--wall) center/cover no-repeat fixed;
+body.os{margin:0;overflow:hidden;font:400 13px/1.45 var(--ui);color:var(--text);background:#0b0c1e var(--wall) 50% 62%/cover no-repeat fixed;
   -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 img,svg{display:block;max-width:100%}
 button,input,textarea,select{font:inherit;color:inherit}
@@ -61,8 +61,6 @@ a{color:var(--acc-ink)}
 .boot__logo{margin:0;font:700 clamp(64px,9vw,104px)/1 var(--dp);letter-spacing:-.04em;font-stretch:88%;color:#fff}
 .boot__bar{width:min(200px,44vw);height:5px;border-radius:5px;background:#2b2b2e;overflow:hidden}
 .boot__bar span{display:block;height:100%;width:100%;border-radius:inherit;background:#e8e8ea;transform:scaleX(0);transform-origin:left}
-.boot__skip{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);padding:8px 14px;border-radius:999px;color:#8e8e93;font-size:12px}
-.boot__skip:hover{color:#fff;background:#1c1c1e}
 .boot.is-done{opacity:0;visibility:hidden;pointer-events:none}
 body.is-booted .boot{display:none}
 body:not(.is-up) .mb,body:not(.is-up) .dock,body:not(.is-up) .widgets,body:not(.is-up) .ios{opacity:0}
@@ -101,44 +99,56 @@ body.light .pop{background:rgba(250,250,252,.97);color:#1d1d1f;box-shadow:0 12px
 .pop--ctx{position:fixed;top:0;left:0;z-index:9800;min-width:176px;animation-duration:.14s}
 .pop [data-winlist]:empty{display:none}
 
-/* ---------- icones d'app ---------- */
-.appicon{--ac:#5EA8FF;position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:23%;flex:none;color:var(--ac);
-  background:#1f2227;background:linear-gradient(160deg,color-mix(in oklab,var(--ac) 22%,#2f3239) 0%,#1d1f24 58%,#141619 100%);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.17),0 2px 8px rgba(0,0,0,.32)}
-.appicon::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(130% 80% at 28% -12%,rgba(255,255,255,.15),transparent 58%)}
+/* ---------- icones d'app, facon macOS ----------
+   Tuile en degrade du haut (--t) vers le bas (--b), reflet en haut, glyphe blanc ombre et details
+   dans la teinte de l'app (--ink). Parcours et Site classique : tuile claire, glyphe en couleur.
+   Les vignettes de projets reutilisent .appicon avec leur propre fond (--cc). */
+.appicon{--ac:#2F7DE1;--t:#3a3d45;--b:#1d1f24;--ink:#2F7DE1;position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:22.5%;flex:none;color:var(--ac);
+  background:var(--b);background:linear-gradient(180deg,var(--t) 0%,var(--b) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 1px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.3)}
+.appicon::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 70% at 50% -10%,rgba(255,255,255,.22),transparent 60%)}
 .appicon .ico{width:52%;height:52%;stroke-width:2}
 .appicon img{width:62%;height:62%}
 /* glyphes des apps (partials/os.php, $APP_ICON) */
-.glyph{position:relative;width:66%;height:66%;overflow:visible}
-.glyph *{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.glyph .gf{fill:currentColor;fill-opacity:.2}
-.glyph .gsf{fill:currentColor;fill-opacity:.42}
-.glyph .gd{fill:currentColor}
-.glyph .gwf{fill:#F2F4F7;fill-opacity:.92}
-.glyph .gs{stroke:currentColor;stroke-width:3}
-.glyph .gs2{stroke:currentColor;stroke-opacity:.55;stroke-width:2.4}
-.glyph .gw{stroke:#F2F4F7;stroke-opacity:.92;stroke-width:3}
-.appicon--projets{--ac:#5EA8FF}
-.appicon--moi{--ac:#F5B556}
-.appicon--skills{--ac:#B39DFF}
-.appicon--cyber{--ac:#4ADE9B}
-.appicon--parcours{--ac:#3FD3C6}
-.appicon--contact{--ac:#FF8E72}
-.appicon--globe{--ac:#4CD6F2}
-.appicon--aura{--ac:#FFA55E}
-.appicon--terminal{--ac:#5EEA8C}
-.appicon--classic{--ac:#C8D0DB}
-.appicon--lang{--ac:#AEB6C2}
-.appicon--wish{--ac:#FF7D93}
-.appicon--dash{--ac:#9C8CFF}
+.glyph{position:relative;width:68%;height:68%;overflow:visible;filter:drop-shadow(0 1.2px 1.2px rgba(0,0,0,.2))}
+.glyph *{stroke-linecap:round;stroke-linejoin:round}
+.glyph .w{fill:#fff}
+.glyph .w2{fill:#fff;fill-opacity:.62}
+.glyph .i{fill:var(--ink)}
+.glyph .i2{fill:var(--ink);fill-opacity:.42}
+.glyph .is,.glyph .is2,.glyph .ws,.glyph .as{fill:none;stroke-width:3.2}
+.glyph .is{stroke:var(--ink)}
+.glyph .is2{stroke:var(--ink);stroke-opacity:.38;stroke-width:2.6}
+.glyph .ws{stroke:#fff}
+.glyph .a{fill:var(--ac)}
+.glyph .as{stroke:var(--ac)}
+.glyph .gr{fill:#8F98A8}
+.glyph .led{fill:#2ED48B}
+.glyph .scr{fill:#0E1013;stroke:rgba(255,255,255,.2);stroke-width:1.6}
+.glyph .bar{fill:#3B414D}
+.appicon--projets{--t:#6EC1FF;--b:#1F74E6;--ink:#2A7DE1}
+.appicon--moi{--t:#FFD36A;--b:#F08A12;--ink:#E27B0C}
+.appicon--skills{--t:#B9A2FF;--b:#6C3FEA;--ink:#6A44E0}
+.appicon--cyber{--t:#5BE8A8;--b:#0E9F63;--ink:#109E64}
+.appicon--parcours{--t:#FFFFFF;--b:#E3E7EE;--ac:#0FA898}
+.appicon--contact{--t:#FF9E80;--b:#EC4A3A;--ink:#EC5541}
+.appicon--globe{--t:#4FDDF7;--b:#0A84CE;--ink:#0B7DC2}
+.appicon--aura{--t:#34436E;--b:#111933;--ink:#FF9F45}
+.appicon--terminal{--t:#565C68;--b:#1D2026;--ink:#5EEA8C}
+.appicon--classic{--t:#F8F9FB;--b:#CDD2DA}
+.appicon--lang{--t:#8E9BB3;--b:#4C5971;--ink:#56647D}
+.appicon--wish{--t:#FF9DB5;--b:#F03C6B;--ink:#EE4872}
+.appicon--dash{--t:#8E9DFF;--b:#3E4ADA;--ink:#4652DD}
+.appicon--parcours .glyph,.appicon--classic .glyph{filter:drop-shadow(0 1px 1px rgba(0,0,0,.12))}
 .appicon__lock{position:absolute;right:-5%;bottom:-5%;display:grid;place-items:center;width:40%;height:40%;border-radius:50%;
   background:#2b2e35;color:#E8EAED;box-shadow:0 0 0 1.5px #121417,inset 0 0 0 1px rgba(255,255,255,.14)}
 .appicon .appicon__lock .ico{width:54%;height:54%;stroke-width:2.4}
 .appicon--xs .appicon__lock{display:none}
-.appicon--xs{width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-.appicon--xs .glyph{width:74%;height:74%}
-.appicon--xs .glyph .gs,.appicon--xs .glyph .gw{stroke-width:4.6}
-.appicon--xs .glyph .gs2{stroke-width:3.6}
+.appicon--xs{width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18)}
+.appicon--xs::before{display:none}
+.appicon--xs .glyph{width:76%;height:76%;filter:none}
+.appicon--xs .glyph .is,.appicon--xs .glyph .ws,.appicon--xs .glyph .as{stroke-width:4.6}
+.appicon--xs .glyph .is2{stroke-width:3.4}
 
 /* ---------- bureau et widgets ---------- */
 .desk{position:fixed;inset:var(--mb) 0 0;z-index:1}
@@ -167,24 +177,26 @@ body.light .pop{background:rgba(250,250,252,.97);color:#1d1d1f;box-shadow:0 12px
 
 /* ---------- Dock ----------
    Chaque case porte l'icone et son nom. L'agrandissement (--m, de 0 a 1, pose par os.js)
-   elargit la case et grandit l'icone vers le haut : la barre garde sa hauteur. */
+   elargit la case et grandit l'icone vers le haut : la barre garde sa hauteur.
+   --k regle la loupe : 1 = l'icone survolee double de taille, comme sur macOS. */
 .dock{position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z-index:9000}
 .dock__list{display:flex;align-items:flex-end;list-style:none;margin:0;padding:6px 6px 4px;border-radius:20px;
   background:rgba(40,40,50,.34);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 10px 30px rgba(0,0,0,.22)}
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 10px 30px rgba(0,0,0,.22);transition:transform .22s var(--spring)}
 body.light .dock__list{background:rgba(255,255,255,.34);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 10px 30px rgba(0,0,0,.12)}
-.dock__item{--m:0;--s:clamp(38px,3.4vw,52px);display:flex;justify-content:center;width:calc(var(--s) * 1.44 + var(--s) * .6 * var(--m));transition:width .22s var(--spring)}
+.dock__item{--m:0;--k:1;--s:clamp(38px,3.4vw,52px);display:flex;justify-content:center;width:calc(var(--s) * 1.44 + var(--s) * var(--k) * var(--m));transition:width .22s var(--spring)}
 .dock__app{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;width:100%;padding-top:2px;color:inherit;text-decoration:none}
-.dock__ic{position:relative;display:block;width:var(--s);height:var(--s);transform-origin:50% 100%;transform:scale(calc(1 + .6 * var(--m)));transition:transform .22s var(--spring)}
-.dock.is-tracking .dock__item,.dock.is-tracking .dock__ic{transition:none}
+.dock__ic{position:relative;display:block;width:var(--s);height:var(--s);transform-origin:50% 100%;transform:scale(calc(1 + var(--k) * var(--m)));transition:transform .22s var(--spring)}
+.dock.is-tracking .dock__list,.dock.is-tracking .dock__item,.dock.is-tracking .dock__ic{transition:none}
 .dock__ic .appicon{width:100%;height:100%}
 .dock__app:active .appicon{filter:brightness(.8)}
 .dock__name{max-width:calc(100% + 14px);padding:0 1px;font-size:clamp(9.5px,.74vw,11px);font-weight:500;line-height:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   color:rgba(255,255,255,.94);text-shadow:0 1px 2px rgba(0,0,0,.45)}
 body.light .dock__name{color:#1d1d1f;text-shadow:0 0 6px rgba(255,255,255,.6)}
-.dock__tip{position:absolute;left:50%;bottom:calc(100% + 10px + var(--s) * .6 * var(--m));transform:translateX(-50%);padding:4px 10px;border-radius:7px;white-space:nowrap;pointer-events:none;
-  background:rgba(40,40,46,.9);color:#f5f5f7;font-size:12.5px;font-weight:500;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);opacity:0;transition:opacity .12s}
-body.light .dock__tip{background:rgba(246,246,248,.95);color:#1d1d1f;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.dock__tip{--tip:rgba(58,58,64,.92);position:absolute;left:50%;bottom:calc(100% + 14px + var(--s) * var(--k) * var(--m));transform:translateX(-50%);padding:5px 11px;border-radius:7px;white-space:nowrap;pointer-events:none;
+  background:var(--tip);color:#f5f5f7;font-size:13px;font-weight:500;box-shadow:0 4px 14px rgba(0,0,0,.28);opacity:0;transition:opacity .12s}
+.dock__tip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--tip);border-bottom:0}
+body.light .dock__tip{--tip:rgba(236,236,240,.96);color:#1d1d1f;box-shadow:0 4px 14px rgba(0,0,0,.14)}
 .dock__app:hover .dock__tip,.dock__app:focus-visible .dock__tip{opacity:1}
 .dock__dot{position:absolute;left:50%;bottom:-5.5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#fff;opacity:0;transition:opacity .25s}
 body.light .dock__dot{background:#1d1d1f}
@@ -715,7 +727,7 @@ body.light .folder__panel{background:rgba(255,255,255,.5)}
 /* ---------- accessibilite ---------- */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
-  .dock__item,.dock__ic,.wg--aura img,.ios__app .appicon,.ios__folder{transition:none}
+  .dock__list,.dock__item,.dock__ic,.wg--aura img,.ios__app .appicon,.ios__folder{transition:none}
 }
 @media (prefers-reduced-transparency:reduce){
   .mb{background:#1c1c20}body.light .mb{background:#ececf0}
