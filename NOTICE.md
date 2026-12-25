@@ -1,0 +1,35 @@
+# Notices
+
+The code in this repository is released under the MIT License (see [LICENSE](LICENSE)). The items below are either not mine or not covered by that license.
+
+*En français : le code est sous licence MIT. Les textes et images personnels ne sont pas réutilisables, et les éléments tiers listés ici gardent leur propre licence.*
+
+## Personal content
+
+The texts of the site (the strings in `data/i18n*.php` and `data/projects*.php`), the photos of me in `assets/img/me/` and the project images in `assets/img/projets/` are © 2026 Yanis Lameche, all rights reserved. Some project illustrations are AI-generated; the site labels them as such.
+
+## Cyber notes (`data/cyber/`)
+
+The notes whose `source` is `owasp` in `graph.json` are adapted from the [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) and stay under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each one links to its original page.
+
+The other notes are mine. They start from [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings) (Swissky, MIT License) and reproduce no payload.
+
+## JavaScript libraries (`assets/js/vendor/`)
+
+| Library | License | Copyright | Text |
+| --- | --- | --- | --- |
+| three.js | MIT | 2010-2026 three.js authors | `assets/js/vendor/three/LICENSE-three.txt` |
+| GSAP, ScrollTrigger | GreenSock Standard "No Charge" License | GreenSock | <https://gsap.com/standard-license> |
+| Lenis | MIT | 2024 darkroom.engineering | `assets/js/vendor/LICENSE-lenis.txt` |
+
+## Fonts (`assets/fonts/`)
+
+Bricolage Grotesque, Instrument Sans, Geist and Geist Mono are under the SIL Open Font License 1.1. Each license file sits next to its font (`OFL-*.txt`).
+
+## Icons and logos
+
+- Lucide icons, drawn inline by `partials/icons.php`: ISC License, © 2026 Lucide Icons and Contributors.
+- Papicons in `assets/img/papicons/`: MIT License, © 2025 Association Papillon. The license is in that folder.
+- Tool logos in `assets/img/tools/`: [Simple Icons](https://simpleicons.org/) (CC0 1.0) and [devicon](https://devicon.dev/) (MIT License, © 2015 konpa). The MobaXterm and T3 Code icons come from the installed applications.
+- School, company and software logos in `assets/img/brands/`, `assets/img/oss/` and `assets/img/tools/` are trademarks of their owners. They only name the schools, employers and tools I mention.
+- The product photos in `assets/img/wish/` belong to their manufacturers or shops and only identify the items on my wish list.
