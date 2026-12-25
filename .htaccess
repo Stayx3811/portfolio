@@ -1,0 +1,22 @@
+# Tout le trafic en HTTPS.
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Aucun fichier commencant par un point n'est servi. Sans cette regle, des
+# residus comme les .fuse_hidden* laisses par un montage distant seraient
+# renvoyes en texte brut : sans extension .php, Apache ne les interprete pas
+# et livrerait le code source des pages protegees.
+# .well-known reste accessible : Let's Encrypt et les navigateurs s'en servent.
+<FilesMatch "^\.(?!well-known)">
+    Require all denied
+</FilesMatch>
+
+# Le dossier .git, la documentation (.md), les schemas SQL et les caches
+# JSON ne doivent jamais etre servis : le FilesMatch
+# ci-dessus ne voit que le nom du fichier, pas le dossier .git/ qui le
+# contient. 404 plutot que 403 pour ne pas confirmer leur existence.
+RedirectMatch 404 (^|/)\.git(/|$)
+<FilesMatch "\.(md|sql)$|^cache_.*\.json$">
+    Require all denied
+</FilesMatch>

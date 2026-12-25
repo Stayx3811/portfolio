@@ -1,0 +1,660 @@
+/* =====================================================================
+   YANIS LAMECHE — Feuille de composants (v4)
+   ---------------------------------------------------------------------
+   Les tokens ne vivent plus ici : ils sont dans assets/css/tokens.css,
+   qui doit etre charge AVANT ce fichier. Ne redeclarez aucun :root ici.
+
+   Les noms de tokens (--bg / --surface / --border / --text / --radius /
+   --shadow) et les classes .ff / .bsend / .ferr sont inchanges :
+   login.php et streaming.php s'appuient dessus.
+   ===================================================================== */
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+/* Tokens, palette, typographie et utilitaires : assets/css/tokens.css */
+
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--ui);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  overflow-x:hidden;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+  transition:background .4s var(--ease),color .4s var(--ease);
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+::selection{background:var(--accent);color:var(--on-accent)}
+
+/* Un seul halo discret en haut de page, a la place des trois taches colorees. */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(1200px 620px at 50% -12%,rgba(255,255,255,.035),transparent 70%);
+  transition:opacity .4s
+}
+body.light::before{background:radial-gradient(1200px 620px at 50% -12%,rgba(10,10,10,.04),transparent 70%)}
+
+/* Le curseur personnalise (point + anneau suivant la souris) a ete supprime :
+   plus aucune regle ni aucun script ne lit la position du pointeur. */
+
+/* --------------- BOOT : sequence de demarrage Kali --------------- */
+/* Le contenu du terminal est genere ligne par ligne par main.js. */
+#boot{position:fixed;inset:0;z-index:9000;background:#080a10;display:grid;place-items:center;padding:20px;
+  transition:opacity .55s var(--ease),visibility .55s}
+#boot.gone{opacity:0;visibility:hidden}
+/* lignes de balayage facon vieux moniteur */
+#boot::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:repeating-linear-gradient(to bottom,rgba(255,255,255,.03) 0 1px,transparent 1px 3px)}
+
+.boot-crt{width:min(760px,100%);height:min(56vh,340px);display:flex;flex-direction:column;
+  background:#0b0e15;border:1px solid rgba(52,211,153,.16);border-radius:12px;overflow:hidden;
+  box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 80px rgba(52,211,153,.06)}
+.boot-head{display:flex;align-items:center;gap:7px;padding:9px 14px;flex-shrink:0;
+  background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.07)}
+.bh-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.bh-dot.r{background:#ff5f57}.bh-dot.y{background:#febc2e}.bh-dot.g{background:#28c840}
+.bh-title{margin-left:8px;font-family:var(--mono);font-size:11px;color:#7c8699;letter-spacing:.04em}
+
+.boot-log{flex:1;overflow-y:auto;scrollbar-width:none;padding:16px 18px 22px;
+  font-family:var(--mono);font-size:clamp(10.5px,1.5vw,12.5px);line-height:1.62;
+  color:#c3cddd;white-space:pre-wrap;word-break:break-word}
+.boot-log::-webkit-scrollbar{display:none}
+.bl{opacity:0;animation:blIn .1s forwards}
+@keyframes blIn{to{opacity:1}}
+.bl.cmd{color:#e9ecf5}
+.bl.cmd .ps1{color:#34d399;font-weight:700}
+.bl.cmd .pth{color:#22d3ee}
+.bl.out{color:#98a1b8}
+.bl.good{color:#34d399;font-weight:700;letter-spacing:.04em}
+/* dump hexadecimal */
+.bl.hex{color:#5f6a7e}
+.bl.hex .hx-o{color:#414b5d}
+.bl.hex .hx-a{color:#22d3ee}
+/* barre de progression du terminal */
+.bl .pb{color:#34d399;letter-spacing:-1px}
+.bl .pc{color:#22d3ee}
+.cur{display:inline-block;width:7px;height:1.02em;background:#34d399;vertical-align:-2px;margin-left:2px;
+  animation:curBlink 1s steps(1) infinite}
+@keyframes curBlink{50%{opacity:0}}
+
+.boot-skip{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-family:var(--mono);
+  font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#4d566a;
+  opacity:0;animation:fadeIn .4s .5s forwards;z-index:3}
+@keyframes fadeIn{to{opacity:1}}
+
+@media(max-width:560px){
+  .boot-crt{height:min(52vh,300px)}
+  .boot-skip{bottom:14px}
+}
+
+/* ---------------------------- PAGE ----------------------------
+   Le contenu reste visible si main.js ne s'execute pas : #page n'est
+   masque que lorsque la sequence a effectivement demarre (classe posee
+   par le script). Sans JS, aucune page blanche. */
+#page{position:relative;z-index:1;transition:opacity .8s var(--ease)}
+#page.booting{opacity:0}
+#page.on{opacity:1}
+
+/* ----------------------------- NAV -----------------------------
+   Barre flottante : une pilule posee au-dessus du contenu, floutee en
+   permanence. La hauteur est figee par --nav-h et aucune propriete de
+   boite n'est animee, donc aucun layout shift au scroll ni a l'ouverture
+   du menu mobile (le panneau est en position:fixed).
+   Les ids #navlist et #burger et la classe .open sont conserves tels
+   quels : assets/js/main.js les cible sans modification. */
+nav{
+  position:fixed;z-index:800;
+  top:12px;left:var(--gutter);right:var(--gutter);
+  height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:0 8px 0 14px;
+  max-width:var(--maxw);margin-inline:auto;
+  border:1px solid var(--border);
+  border-radius:var(--radius-pill);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);
+  backdrop-filter:var(--blur);
+  -webkit-backdrop-filter:var(--blur);
+  box-shadow:var(--shadow-float);
+  transition:background .3s var(--ease),border-color .3s var(--ease),box-shadow .3s var(--ease);
+}
+nav.stuck{
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  border-color:var(--border2);
+}
+
+/* --- marque --- */
+.nlogo{font-family:var(--dp);font-weight:600;font-size:.95rem;
+  letter-spacing:var(--tracking-tight);display:flex;align-items:center;gap:9px;flex-shrink:0}
+.nlogo .lmark{width:25px;height:25px;border-radius:7px;background:var(--accent);display:grid;place-items:center;
+  font-size:10px;color:var(--on-accent);font-family:var(--dp);font-weight:700;letter-spacing:0;flex-shrink:0}
+
+/* --- liens (desktop) --- */
+nav ul{display:flex;list-style:none;gap:2px;align-items:center}
+nav ul li a{
+  position:relative;font-size:.845rem;font-weight:450;color:var(--text2);
+  padding:7px 12px;border-radius:var(--radius-pill);
+  transition:color .2s var(--ease),background .2s var(--ease);
+  display:block;white-space:nowrap
+}
+nav ul li a:hover{color:var(--text);background:var(--panel)}
+nav ul li a.active{color:var(--text);background:var(--panel)}
+nav ul li a.active::after{content:'';position:absolute;left:50%;translate:-50% 0;bottom:3px;
+  width:12px;height:1.5px;background:var(--accent2);border-radius:2px}
+
+/* --- extras a droite --- */
+.nav-extras{display:flex;align-items:center;gap:7px;flex-shrink:0}
+
+/* acces espace prive : volontairement discret, pas de fill plein */
+.nav-login-btn{display:inline-flex;align-items:center;gap:7px;font-size:.79rem;font-weight:500;
+  padding:7px 13px;border-radius:var(--radius-pill);color:var(--text2);
+  background:var(--panel);border:1px solid var(--border);
+  transition:color .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease);
+  white-space:nowrap}
+.nav-login-btn:hover{color:var(--text);border-color:var(--border2);background:var(--surface2)}
+.nav-login-btn svg{width:13px;height:13px;flex-shrink:0;opacity:.75}
+.nav-login-btn:hover svg{opacity:1}
+
+.btn-theme{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  background:transparent;border:1px solid transparent;
+  border-radius:var(--radius-pill);padding:7px 10px;font-size:.78rem;font-weight:450;
+  color:var(--text3);cursor:pointer;
+  transition:color .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease);white-space:nowrap}
+.btn-theme:hover{color:var(--text);border-color:var(--border);background:var(--panel)}
+.btn-theme svg{width:13px;height:13px;flex-shrink:0}
+
+.lang-switch{display:flex;gap:2px;background:var(--panel);border:1px solid var(--border);
+  border-radius:var(--radius-pill);padding:2px}
+.lang-btn{display:grid;place-items:center;width:27px;height:23px;border-radius:var(--radius-pill);
+  opacity:.4;transition:opacity .2s var(--ease),background .2s var(--ease)}
+.lang-btn:hover{opacity:.8}
+.lang-btn.active{opacity:1;background:var(--surface2)}
+.lang-btn img{width:17px;height:auto;border-radius:2px}
+
+/* --- burger mobile --- */
+.nburger{display:none;width:36px;height:36px;border-radius:var(--radius-pill);
+  background:transparent;border:1px solid transparent;
+  cursor:pointer;color:var(--text2);place-items:center;
+  transition:color .2s var(--ease),background .2s var(--ease),border-color .2s var(--ease)}
+.nburger:hover{color:var(--text);background:var(--panel)}
+.nburger svg{width:18px;height:18px}
+/* le burger reste visuellement actif tant que le panneau l'est */
+nav:has(#navlist.open) .nburger{color:var(--text);background:var(--panel);border-color:var(--border)}
+
+/* ----------------------- LAYOUT SECTIONS ----------------------- */
+section{position:relative;padding:var(--section-y) var(--gutter)}
+.wrap{max-width:var(--maxw);margin:0 auto;width:100%}
+.band{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+
+.shead{max-width:660px;margin-bottom:clamp(40px,6vw,64px)}
+.shead.center{margin-left:auto;margin-right:auto;text-align:center}
+.slabel{display:inline-flex;align-items:center;gap:8px;font-family:var(--dp);font-weight:600;font-size:10.5px;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--accent2);margin-bottom:16px;
+  padding:5px 11px;border:1px solid var(--border);border-radius:var(--radius-s);background:var(--panel)}
+.slabel::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--accent2);
+  box-shadow:0 0 9px var(--accent2)}
+.stitle{font-family:var(--dp);font-size:clamp(1.85rem,4.4vw,3rem);font-weight:700;letter-spacing:-.035em;
+  line-height:1.08;margin-bottom:16px}
+.stitle em{font-style:normal;color:var(--accent2)}
+.sdesc{color:var(--text2);font-size:1.02rem;line-height:1.72;max-width:58ch}
+
+/* ---------------------------- REVEAL ---------------------------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  *{animation-duration:.01ms!important;transition-duration:.05ms!important}
+  html{scroll-behavior:auto}
+}
+
+/* ----------------------------- HERO ----------------------------- */
+#hero{
+  min-height:100svh;display:grid;align-items:center;
+  padding-top:calc(var(--nav-h) + 96px);padding-bottom:var(--section-y);
+  position:relative;overflow:hidden;
+}
+/* Constellation de fond, injectee par main.js.
+   pointer-events:none et z-index:0 : le canvas ne bloque jamais le contenu,
+   qui reste cliquable et lisible meme si le script ne s'execute pas. */
+#netfx{position:absolute;inset:0;z-index:0;pointer-events:none;
+  opacity:.85;mask-image:radial-gradient(120% 100% at 50% 35%,#000 45%,transparent 100%);
+  -webkit-mask-image:radial-gradient(120% 100% at 50% 35%,#000 45%,transparent 100%)}
+.hero-grid{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;width:100%;
+  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);
+  gap:clamp(32px,5vw,72px);align-items:center}
+
+/* --- micro-badge de statut ---
+   .hstatus se pose sur .u-badge (tokens.css) : seule la pastille vivante
+   est definie ici. */
+.hstatus{color:var(--text2)}
+.hstatus .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);position:relative;flex-shrink:0}
+.hstatus .dot::after{content:'';position:absolute;inset:-4px;border-radius:50%;background:var(--ok);opacity:.3;
+  animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.45}100%{transform:scale(1.9);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hstatus .dot::after{animation:none;opacity:.2}}
+
+/* --- accroche --- */
+.hname{font-family:var(--dp);font-weight:650;font-size:clamp(2.9rem,8.5vw,5.6rem);line-height:.95;
+  letter-spacing:-.04em;margin:24px 0 18px}
+.hname .l2{color:var(--text3);display:inline-block;font-weight:500}
+.hrole{font-family:var(--dp);font-weight:500;font-size:clamp(.74rem,1.4vw,.84rem);letter-spacing:var(--tracking-wide);
+  text-transform:uppercase;color:var(--text3);margin-bottom:22px}
+.hsub{color:var(--text2);font-size:1.02rem;line-height:1.72;max-width:54ch;margin-bottom:30px}
+
+/* --- liens rapides : GitHub, LinkedIn, Contact ---
+   Poses sur .u-badge : meme chip mono que le reste du site, avec juste
+   l'etat de survol en plus. */
+.hlinks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.hlink{color:var(--text2);text-transform:none;font-size:11px;letter-spacing:.02em;padding:7px 13px;
+  transition:color .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease)}
+.hlink:hover{color:var(--text);border-color:var(--border2);background:var(--surface2)}
+.hlink svg{width:13px;height:13px;flex-shrink:0;opacity:.7}
+.hlogo,.hc-logo,.flogo{border-radius:5px;background:#fff;object-fit:contain;flex-shrink:0}
+.hlogo{width:16px;height:16px}
+.hc-logo{width:20px;height:20px;margin-top:1px}
+.flogo{width:18px;height:18px}
+.hlink:hover svg{opacity:1}
+
+/* --- appels a l'action --- */
+.hbtns{display:flex;flex-wrap:wrap;gap:10px}
+.btp,.bto{display:inline-flex;align-items:center;gap:9px;font-size:.875rem;font-weight:550;padding:12px 22px;
+  border-radius:var(--radius-s);cursor:pointer;
+  transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
+.btp{background:var(--accent);color:var(--on-accent);border:1px solid transparent}
+.btp:hover{background:var(--accent3)}
+.bto{background:transparent;color:var(--text2);border:1px solid var(--border)}
+.bto:hover{border-color:var(--border2);color:var(--text);background:var(--panel)}
+.btp svg,.bto svg{width:15px;height:15px}
+
+/* carte identite a droite du hero */
+.hcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-l);padding:26px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hcard::before{content:'';position:absolute;inset:0 0 auto 0;height:1px;background:var(--grad-line)}
+.hcard-top{display:flex;align-items:center;gap:13px;padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:18px}
+.hc-avatar{width:48px;height:48px;border-radius:10px;background:var(--accent);display:grid;place-items:center;
+  font-family:var(--dp);font-weight:700;font-size:16px;color:var(--on-accent);flex-shrink:0}
+.hc-name{font-family:var(--dp);font-weight:600;font-size:1rem;letter-spacing:-.01em}
+.hc-meta{font-family:var(--dp);font-weight:500;font-size:10.5px;color:var(--text3);letter-spacing:.08em;margin-top:2px}
+.hc-row{display:flex;align-items:flex-start;gap:11px;padding:9px 0;font-size:.85rem;color:var(--text2)}
+.hc-row svg{width:15px;height:15px;color:var(--accent);flex-shrink:0;margin-top:3px}
+.hc-row b{color:var(--text);font-weight:600}
+.hc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:20px;padding-top:18px;border-top:1px solid var(--border)}
+.hc-stat{text-align:center;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-s);padding:12px 6px}
+.hc-stat b{display:block;font-family:var(--dp);font-size:1.28rem;font-weight:700;font-variant-numeric:tabular-nums;
+  color:var(--accent2);line-height:1.2}
+.hc-stat b.counting{animation:count-pop .9s var(--ease) both}
+@keyframes count-pop{0%{transform:translateY(8px) scale(.85);opacity:0;color:var(--accent)}60%{transform:translateY(-2px) scale(1.12);opacity:1}100%{transform:none}}
+.hc-stat span{display:block;font-size:9.5px;color:var(--text3);text-transform:uppercase;letter-spacing:.09em;margin-top:3px}
+
+.hscroll{position:absolute;z-index:1;left:50%;bottom:26px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;
+  font-family:var(--dp);font-weight:600;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--text3)}
+.sline{width:1px;height:26px;background:linear-gradient(to bottom,transparent,var(--accent2));display:block;
+  animation:sdown 1.9s ease-in-out infinite}
+@keyframes sdown{0%,100%{opacity:.25;transform:translateY(-4px)}50%{opacity:1;transform:translateY(4px)}}
+
+/* ------------------------ BANDEAU CHIFFRES ------------------------ */
+.statband{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;
+  background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.statcell{background:var(--bg);padding:28px 22px;transition:background .3s}
+.statcell:hover{background:var(--surface)}
+.statcell b{display:block;font-family:var(--dp);font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:700;font-variant-numeric:tabular-nums;
+  letter-spacing:-.03em;line-height:1;color:var(--accent2)}
+.statcell span{display:block;font-size:.8rem;color:var(--text2);margin-top:8px}
+.statcell i{display:block;font-family:var(--dp);font-weight:600;font-style:normal;font-size:9.5px;color:var(--text3);
+  letter-spacing:.13em;text-transform:uppercase;margin-top:4px}
+
+/* -------------------------- SKILLS -------------------------- */
+.skgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(276px,1fr));gap:18px}
+.skcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;
+  position:relative;overflow:hidden;transition:transform .4s var(--ease),border-color .3s,box-shadow .4s}
+.skcard:hover{border-color:var(--border2);background:var(--surface2)}
+.skico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;margin-bottom:18px;
+  border:1px solid var(--border);background:var(--panel)}
+.skico svg{width:21px;height:21px;stroke-width:1.7}
+/* Un seul accent pour toutes les categories : plus sobre qu'une icone par couleur. */
+.skico svg{color:var(--accent2)}
+.skcard h3{font-family:var(--dp);font-size:1.08rem;font-weight:600;margin-bottom:14px;letter-spacing:-.015em}
+/* Badges de pile technique.
+   Ils etaient en JetBrains Mono : une pilule monospace repetee des dizaines
+   de fois donne un rendu mecanique et interchangeable. On repasse a la
+   sans-serif du site, un cran plus grande et plus aeree. Le monospace est
+   garde la ou il porte un sens : codes de module, dates, valeurs. */
+.tlist,.pptags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-family:var(--ui);font-size:12px;font-weight:450;letter-spacing:0;
+  color:var(--text2);background:var(--panel);
+  border:1px solid var(--border);border-radius:var(--radius-s);padding:5px 11px;white-space:nowrap;
+  transition:color .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease)}
+.skcard:hover .tag,.upcard:hover .tag,.ppcard:hover .tag{border-color:var(--border2);color:var(--text)}
+.warn-tag{display:inline-flex;align-items:center;gap:6px;font-family:'Instrument Sans',var(--ui);font-size:12px;font-weight:600;
+  color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent);
+  border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);border-radius:var(--radius-s);padding:5px 11px 5px 9px;white-space:nowrap}
+.wt-ico{width:14px;height:14px;flex:none}
+
+/* -------------------------- OUTILS -------------------------- */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+.tool-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-s);
+  padding:20px 10px;display:flex;flex-direction:column;align-items:center;gap:11px;
+  transition:transform .35s var(--ease),border-color .3s,box-shadow .35s}
+.tool-item:hover{border-color:var(--border2);background:var(--surface2)}
+/* Meme principe que .silogo : la pastille suit le theme. */
+.tool-item img{width:44px;height:44px;object-fit:contain;padding:7px;
+  background:var(--surface2);border:1px solid var(--border);border-radius:10px;
+  transition:transform .35s var(--ease),border-color .3s,background .25s}
+.tool-item:hover img{border-color:var(--border2)}
+.tool-item:hover img{opacity:1}
+.tool-item span{font-family:var(--dp);font-weight:500;font-size:10px;color:var(--text3);text-align:center;
+  letter-spacing:.04em;transition:color .3s}
+.tool-item:hover span{color:var(--text)}
+
+
+/* ------------------- CARTES PROJETS -------------------
+   Les deux grilles (universitaires et perso) passent par .u-bento et
+   .u-card / .u-card-hover de tokens.css : la grille, la surface et le
+   survol viennent du socle, et il ne reste ici que le specifique.
+   Micro-interaction volontairement sobre : seule la bordure s'eclaircit.
+   Aucun zoom d'image, aucune barre d'accent animee.
+   Les hooks lus par main.js (.upico/.ppico, .tlist/.pptags, .ppbanner img,
+   h3, data-detail, data-repo) sont inchanges. */
+
+.upcard,.ppcard{--u-card-pad:26px;cursor:pointer;display:flex;flex-direction:column;overflow:hidden}
+
+/* --- banniere, commune aux deux types de carte --- */
+.ppbanner{margin:calc(var(--u-card-pad,24px) * -1) calc(var(--u-card-pad,24px) * -1) 18px;
+  overflow:hidden;line-height:0;position:relative;border-bottom:1px solid var(--border)}
+.ppbanner img{width:100%;height:112px;object-fit:cover;display:block;
+  filter:brightness(.78) saturate(1.02) contrast(1.02)}
+/* Voile sombre pour que les visuels clairs tiennent sur fond sombre. */
+.ppbanner::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(10,11,13,.2) 0%,rgba(10,11,13,.28) 55%,rgba(10,11,13,.62) 100%)}
+body.light .ppbanner img{filter:saturate(1.02) contrast(1.02)}
+body.light .ppbanner::after{background:linear-gradient(180deg,transparent 0%,rgba(10,10,10,.06) 60%,rgba(10,10,10,.24) 100%)}
+
+/* --- entete des cartes universitaires --- */
+.uphead{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.upnum{font-family:var(--dp);font-size:1.9rem;font-weight:700;color:var(--border2);
+  line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.upico{width:36px;height:36px;border-radius:var(--radius-s);background:var(--panel);
+  border:1px solid var(--border);display:grid;place-items:center;flex-shrink:0}
+.upico svg{width:17px;height:17px;color:var(--text2);stroke-width:1.7}
+.upmeta{font-family:'Instrument Sans',var(--ui);font-weight:600;font-size:12.5px;letter-spacing:0;
+  color:var(--text3);margin-bottom:9px;font-variant-numeric:tabular-nums}
+
+/* --- entete des cartes perso --- */
+.pphead{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+.ppico{width:38px;height:38px;border-radius:var(--radius-s);display:grid;place-items:center;flex-shrink:0;
+  border:1px solid var(--border);background:var(--panel)}
+.ppico svg{width:17px;height:17px;stroke-width:1.7;color:var(--text2)}
+
+/* --- titre et texte, communs --- */
+.upcard h3,.pphead h3{font-family:var(--dp);font-size:1.05rem;font-weight:600;
+  letter-spacing:var(--tracking-tight);line-height:1.35}
+.upcard h3{margin-bottom:10px}
+.upcard p,.ppcard>p{color:var(--text2);font-size:.875rem;line-height:1.68;margin-bottom:16px}
+
+/* --- bandeau de logos de la pile technique ---
+   Les marques simple-icons sont monochromes : on les teinte selon le
+   theme plutot que d'empiler des logos multicolores. */
+.upstack{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:15px;
+  padding-bottom:14px;border-bottom:1px solid var(--border)}
+/* Logos servis en couleur de marque. La pastille suit le theme : sombre
+   en theme sombre, claire en theme clair. */
+.silogo{width:34px;height:34px;object-fit:contain;padding:6px;
+  background:#eef0f3;border:1px solid rgba(255,255,255,.18);border-radius:9px;
+  opacity:1;transition:background .25s var(--ease),border-color .25s var(--ease)}
+.upcard:hover .silogo,.ppcard:hover .silogo,.skcard:hover .silogo{opacity:1}
+
+/* ---- Exception pour les logos quasi noirs ----
+   La pastille suit le theme, mais une poignee de marques ont un logo
+   quasi noir (Photoshop #001e36, Bash) : sur pastille sombre elles
+   disparaissent completement. Ces logos-la, et eux seuls, gardent un
+   fond clair. Liste a completer si une nouvelle marque pose le probleme. */
+.silogo[src*="photoshop"],.silogo[src*="bash"],
+.tool-item img[src*="photoshop"],.tool-item img[src*="bash"]{
+  background:#e8e8ea;border-color:rgba(0,0,0,.12)}
+
+/* dans les cartes de competences, bandeau plus resserre */
+.skcard .upstack{margin-bottom:14px;padding-bottom:14px;gap:13px}
+
+/* --- pied de carte --- */
+.pp-expand{font-family:var(--dp);font-weight:600;font-size:10px;letter-spacing:var(--tracking-wide);text-transform:uppercase;
+  color:var(--text3);display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:14px;
+  transition:color .2s var(--ease),gap .2s var(--ease)}
+.upcard:hover .pp-expand,.ppcard:hover .pp-expand{color:var(--text2);gap:9px}
+/* le bouton Code n'est injecte que si data-repo est rempli (main.js) */
+.ppfoot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pp-gh{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;font-family:var(--dp);font-weight:600;font-size:10.5px;
+  letter-spacing:.04em;color:var(--text3);background:var(--panel);border:1px solid var(--border);
+  border-radius:var(--radius-pill);padding:5px 12px;
+  transition:color .2s var(--ease),border-color .2s var(--ease)}
+.pp-gh:hover{color:var(--text);border-color:var(--border2)}
+.pp-gh svg{width:13px;height:13px;flex-shrink:0}
+
+/* Les cartes larges de la grille bento reçoivent une banniere plus haute,
+   sinon l'image parait ecrasee sur 8 ou 12 colonnes. */
+.u-col-6 > .ppbanner img,.u-col-7 > .ppbanner img,.u-col-8 > .ppbanner img{height:128px}
+.u-col-9 > .ppbanner img,.u-col-12 > .ppbanner img{height:136px}
+@media(max-width:640px){
+  .u-col-6 > .ppbanner img,.u-col-7 > .ppbanner img,.u-col-8 > .ppbanner img,
+  .u-col-9 > .ppbanner img,.u-col-12 > .ppbanner img{height:112px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .upcard,.ppcard,.pp-expand,.silogo,.tag{transition:none}
+}
+
+/* lien depot dans la modale projet */
+.modal-links{display:flex;flex-wrap:wrap;gap:10px}
+.modal-links:not(:empty){margin-top:22px;padding-top:20px;border-top:1px solid var(--border)}
+.modal-links a{display:inline-flex;align-items:center;gap:9px;font-size:.85rem;font-weight:600;
+  padding:11px 20px;border-radius:var(--radius-s);color:var(--on-accent);background:var(--accent);
+  transition:background .22s}
+.modal-links a:hover{background:var(--accent2)}
+.modal-links svg{width:15px;height:15px;flex-shrink:0}
+
+/* ------------------------ MODALE PROJET ------------------------ */
+.project-modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(3,5,8,.88);
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+  display:grid;place-items:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.project-modal-overlay.active{opacity:1;visibility:visible}
+.project-modal{background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius-l);
+  padding:34px;max-width:620px;width:100%;max-height:86vh;overflow-y:auto;box-shadow:var(--shadow-lift);
+  transform:translateY(22px) scale(.97);transition:transform .4s var(--ease)}
+.project-modal-overlay.active .project-modal{transform:none}
+.modal-close{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:10px;
+  background:var(--panel);border:1px solid var(--border);color:var(--text2);cursor:pointer;font-size:14px;
+  display:grid;place-items:center;transition:color .2s,border-color .2s}
+.modal-close:hover{color:var(--text);border-color:var(--border2)}
+.modal-banner{margin:-34px -34px 22px;border-bottom:1px solid var(--border);overflow:hidden;line-height:0}
+.modal-banner img{width:100%;height:150px;object-fit:cover;display:block}
+.modal-header{display:flex;align-items:center;gap:15px;margin-bottom:20px;padding-right:40px}
+.modal-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex-shrink:0;
+  border:1px solid var(--border);background:var(--panel)}
+.modal-icon svg{width:21px;height:21px}
+/* variante utilisee par les cartes de projets universitaires (.upico) */
+.modal-icon.grad{background:var(--panel);border-color:var(--border)}
+.modal-icon.grad svg{color:var(--accent2)}
+.modal-header h3{font-family:var(--dp);font-size:1.3rem;font-weight:600;letter-spacing:-.02em}
+.modal-desc{color:var(--text2);font-size:.93rem;line-height:1.8;margin-bottom:22px;white-space:pre-line}
+
+/* --------------------------- TIMELINE --------------------------- */
+.timeline{position:relative;max-width:940px;margin:0 auto;padding:10px 0}
+.timeline::after{content:'';position:absolute;width:1px;top:10px;bottom:10px;left:50%;margin-left:-.5px;
+  background:linear-gradient(to bottom,transparent,var(--border2) 12%,var(--border2) 88%,transparent)}
+.tl-item{position:relative;width:50%;padding:0 44px 40px 0;left:0}
+.tl-item:nth-child(even){left:50%;padding:0 0 40px 44px}
+.tl-dot{position:absolute;top:18px;right:-22px;width:44px;height:44px;border-radius:13px;background:var(--surface);
+  border:1px solid var(--border2);box-shadow:var(--shadow);display:grid;place-items:center;z-index:2;
+  transition:border-color .3s,box-shadow .3s}
+.tl-item:nth-child(even) .tl-dot{right:auto;left:-22px}
+.tl-dot svg{width:20px;height:20px;color:var(--text);stroke-width:1.8}
+.tl-item:hover .tl-dot{border-color:var(--accent2)}
+.tl-content{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;
+  transition:transform .35s var(--ease),border-color .3s,box-shadow .35s}
+.tl-item:hover .tl-content{border-color:var(--border2);background:var(--surface2)}
+.tl-content.highlight{border-color:rgba(34,211,238,.34)}
+/* Dates des experiences : la police de titrage plutot que le monospace,
+   pour les accorder au titre juste en dessous. Chiffres tabulaires afin
+   que « 2021 – 2024 » et « 2022 – 2023 » s'alignent a la verticale d'une
+   carte a l'autre. Le monospace reste reserve au code et aux references
+   techniques, la ou sa largeur fixe sert vraiment a quelque chose. */
+.exp-date{font-family:'Instrument Sans',var(--ui);font-size:13px;font-weight:600;letter-spacing:0;
+  font-variant-numeric:tabular-nums;
+  color:var(--accent2);margin-bottom:9px}
+.tl-content h4{font-family:var(--dp);font-size:1.02rem;font-weight:600;margin-bottom:6px;letter-spacing:-.015em}
+.exp-company{font-size:.88rem;color:var(--text2);margin-bottom:15px;display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.exp-pts{list-style:none;display:flex;flex-direction:column;gap:7px}
+.exp-pts li{font-size:.84rem;color:var(--text2);line-height:1.62;padding-left:16px;position:relative}
+.exp-pts li::before{content:'';position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;
+  background:var(--accent);opacity:.75}
+
+/* ------------------------ CERTIFICATIONS ------------------------ */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:14px}
+.ccard{display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px 22px;transition:transform .35s var(--ease),border-color .3s,box-shadow .35s}
+.ccard:hover{border-color:var(--border2);background:var(--surface2)}
+.clogo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex-shrink:0;
+  border:1px solid var(--border);background:var(--panel)}
+.clogo svg{width:19px;height:19px;color:var(--accent2);stroke-width:1.7}
+/* logo officiel de l'organisme ; si le favicon ne charge pas, onerror
+   revele l'icone Lucide restee dessous en secours. */
+.clogo img{width:24px;height:24px;object-fit:contain;border-radius:5px}
+/* petit logo d'entreprise dans la timeline */
+/* Logo d'entreprise : les favicons arrivent en 128px, autant les montrer.
+   Pastille au theme, comme les autres logos. */
+.explogo{width:48px;height:48px;border-radius:11px;object-fit:contain;flex-shrink:0;
+  background:var(--surface2);border:1px solid var(--border);padding:6px}
+.cinfo h4{font-family:var(--dp);font-size:.94rem;font-weight:600;margin-bottom:3px;letter-spacing:-.015em}
+.cinfo p{font-size:.79rem;color:var(--text2);line-height:1.55}
+
+/* --------------------------- CONTACT --------------------------- */
+.cgrid2{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,52px);align-items:start}
+.cinfo2{display:flex;flex-direction:column;gap:9px}
+.clink{display:flex;align-items:center;gap:13px;font-size:.89rem;color:var(--text2);padding:13px 17px;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-s);
+  transition:color .25s,border-color .25s,transform .25s var(--ease)}
+a.clink:hover{color:var(--text);border-color:var(--border2);background:var(--surface2)}
+.clico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;
+  border:1px solid var(--border2);background:var(--surface2);transition:border-color .2s var(--ease)}
+.clink:hover .clico{border-color:var(--text3)}
+.clico svg{width:18px;height:18px;color:var(--text);stroke-width:1.8}
+.cbox{margin-top:8px;padding:20px 22px;background:var(--accent-soft);border:1px solid rgba(34,211,238,.22);
+  border-radius:var(--radius)}
+.cbox .lbl{font-family:var(--dp);font-weight:600;font-size:9.5px;color:var(--accent2);text-transform:uppercase;
+  letter-spacing:.16em;margin-bottom:9px}
+.cbox p{color:var(--text);font-size:.9rem;line-height:1.65}
+.cbox small{color:var(--text2);font-size:.8rem}
+
+.cform{display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-l);padding:clamp(22px,3vw,32px)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ff{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-s);
+  padding:13px 16px;color:var(--text);font-family:var(--ui);font-size:.9rem;outline:none;
+  transition:border-color .25s,box-shadow .25s,background .25s}
+.ff::placeholder{color:var(--text3)}
+.ff:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);background:var(--surface2)}
+textarea.ff{min-height:135px;resize:vertical;line-height:1.65}
+.captcha-container{display:flex;align-items:center;gap:13px;background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius-s);padding:11px 16px}
+.captcha-question{font-size:.84rem;color:var(--text2);flex:1}
+.captcha-input{max-width:88px;text-align:center;padding:9px 11px;font-family:var(--mono)}
+.bsend{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--accent);color:var(--on-accent);
+  border:none;border-radius:var(--radius-s);padding:14px 26px;font-size:.92rem;font-weight:600;cursor:pointer;
+  transition:background .25s,opacity .25s}
+.bsend:hover:not(:disabled){background:var(--accent2)}
+.bsend:disabled{opacity:.6;cursor:not-allowed}
+.bsend svg{width:15px;height:15px}
+.fsuc,.ferr{display:none;align-items:center;gap:9px;padding:13px 17px;border-radius:var(--radius-s);font-size:.85rem;line-height:1.5}
+.fsuc{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);color:var(--ok)}
+.ferr{background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.3);color:var(--bad)}
+.fsuc.show,.ferr.show{display:flex}
+.fnotice{font-family:'Instrument Sans',var(--ui);font-weight:500;font-size:12px;color:var(--text3);margin-top:2px;
+  display:flex;align-items:center;justify-content:center;gap:6px}
+.fn-ico{width:14px;height:14px;color:var(--ok);flex:none}
+
+/* --------------------------- FOOTER --------------------------- */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:52px var(--gutter) 40px;text-align:center;position:relative;z-index:1}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:26px}
+.footer-links a{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;color:var(--text2);
+  padding:9px 16px;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-s);
+  transition:color .25s,border-color .25s,transform .25s var(--ease)}
+.footer-links a:hover{color:var(--text);border-color:var(--border2)}
+.footer-links svg{width:14px;height:14px;color:var(--accent2)}
+footer>p{font-size:.79rem;color:var(--text3);line-height:1.7;max-width:640px;margin:0 auto}
+
+/* bouton retour haut */
+#totop{position:fixed;right:22px;bottom:22px;z-index:700;width:42px;height:42px;border-radius:13px;
+  background:var(--surface);border:1px solid var(--border2);color:var(--text2);cursor:pointer;
+  display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(12px);
+  transition:opacity .3s,visibility .3s,transform .3s var(--ease),color .25s,border-color .25s;box-shadow:var(--shadow)}
+#totop.on{opacity:1;visibility:visible;transform:none}
+#totop:hover{color:var(--text);border-color:var(--accent)}
+#totop svg{width:17px;height:17px}
+
+/* barre de progression de lecture */
+#readbar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--grad);z-index:900;transition:width .1s linear}
+
+/* -------------------------- RESPONSIVE -------------------------- */
+@media(max-width:1080px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hcard{max-width:460px}
+  .cgrid2{grid-template-columns:1fr}
+}
+@media(max-width:860px){
+  /* Menu mobile : une feuille ancree sous la barre flottante, alignee sur
+     ses bords. Elle est en position:fixed et n'entre jamais dans le flux,
+     donc l'ouverture ne decale rien. Fermee, elle est retiree du parcours
+     de tabulation par visibility:hidden. */
+  nav ul{
+    position:fixed;z-index:850;
+    top:calc(12px + var(--nav-h) + 8px);
+    left:var(--gutter);right:var(--gutter);
+    max-width:var(--maxw);margin-inline:auto;
+    flex-direction:column;align-items:stretch;justify-content:flex-start;
+    gap:2px;padding:8px;
+    background:color-mix(in srgb,var(--overlay) 88%,transparent);
+    backdrop-filter:var(--blur);
+    -webkit-backdrop-filter:var(--blur);
+    border:1px solid var(--border);border-radius:var(--radius-l);
+    box-shadow:var(--shadow-lift);
+    opacity:0;visibility:hidden;transform:translateY(-8px) scale(.985);transform-origin:top center;
+    transition:opacity .24s var(--ease),transform .24s var(--ease),visibility .24s
+  }
+  nav ul.open{opacity:1;visibility:visible;transform:none}
+  nav ul li a{font-size:.95rem;font-weight:500;padding:12px 14px;border-radius:var(--radius-s)}
+  nav ul li a.active::after{left:14px;translate:none;bottom:auto;top:50%;
+    width:3px;height:14px;margin-top:-7px;border-radius:2px}
+  nav ul li a.active{padding-left:24px}
+  .nburger{display:grid}
+  .nav-login-btn span{display:none}
+  .nav-login-btn{padding:8px 10px}
+  .timeline::after{left:15px}
+  .tl-item,.tl-item:nth-child(even){width:100%;left:0;padding:0 0 30px 46px}
+  .tl-dot,.tl-item:nth-child(even) .tl-dot{left:-7px;right:auto;top:14px}
+}
+@media(max-width:560px){
+  /* barre plus basse et collee aux bords sur petit ecran */
+  :root{--nav-h:52px}
+  nav{top:8px;left:12px;right:12px;padding:0 6px 0 12px;gap:10px}
+  nav ul{top:calc(8px + var(--nav-h) + 6px);left:12px;right:12px}
+  .btn-theme span{display:none}
+  .btn-theme{padding:7px 9px}
+  .frow{grid-template-columns:1fr}
+  .hbtns{flex-direction:column;align-items:stretch}
+  .btp,.bto{justify-content:center}
+  .statband{grid-template-columns:1fr 1fr}
+  .hscroll{display:none}
+  .project-modal{padding:26px 22px}
+}
+
+/* ------------------ PAGES ANNEXES (login / VOD) ------------------ */
+/* login.php et streaming.php reutilisent .ff, .bsend, .ferr et les tokens ci-dessus. */
+.login-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-l);
+  box-shadow:var(--shadow-lift)}
+
+/* Lien vers les mentions legales, discret sous la ligne de copyright. */
+.footlegal{margin-top:7px;font-size:.78rem}
+.footlegal a{color:var(--text3);text-decoration:none;border-bottom:1px solid transparent;
+  transition:color .18s,border-color .18s}
+.footlegal a:hover{color:var(--text2);border-bottom-color:var(--border2)}

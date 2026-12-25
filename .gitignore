@@ -1,0 +1,8 @@
+config.php
+config_turnstile.php
+config_contact.php
+cache_*.json
+*.log
+.export-public
+.DS_Store
+Thumbs.db

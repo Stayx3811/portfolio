@@ -1,0 +1,1024 @@
+{
+    "generated": "2026-12-24",
+    "nodes": [
+        {
+            "id": "authentication",
+            "title": "Authentication",
+            "source": "owasp",
+            "category": "auth",
+            "words": 5357,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+        },
+        {
+            "id": "authorization",
+            "title": "Authorization",
+            "source": "owasp",
+            "category": "auth",
+            "words": 4281,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+        },
+        {
+            "id": "password-storage",
+            "title": "Password Storage",
+            "source": "owasp",
+            "category": "auth",
+            "words": 3030,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+        },
+        {
+            "id": "multifactor-authentication",
+            "title": "Multifactor Authentication",
+            "source": "owasp",
+            "category": "auth",
+            "words": 4942,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html"
+        },
+        {
+            "id": "forgot-password",
+            "title": "Forgot Password",
+            "source": "owasp",
+            "category": "auth",
+            "words": 1388,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html"
+        },
+        {
+            "id": "credential-stuffing-prevention",
+            "title": "Credential Stuffing Prevention",
+            "source": "owasp",
+            "category": "auth",
+            "words": 2584,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html"
+        },
+        {
+            "id": "input-validation",
+            "title": "Input Validation",
+            "source": "owasp",
+            "category": "injection",
+            "words": 2709,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+        },
+        {
+            "id": "injection-prevention",
+            "title": "Injection Prevention",
+            "source": "owasp",
+            "category": "injection",
+            "words": 3040,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html"
+        },
+        {
+            "id": "sql-injection-prevention",
+            "title": "SQL Injection Prevention",
+            "source": "owasp",
+            "category": "injection",
+            "words": 2764,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+        },
+        {
+            "id": "os-command-injection-defense",
+            "title": "OS Command Injection Defense",
+            "source": "owasp",
+            "category": "injection",
+            "words": 1608,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html"
+        },
+        {
+            "id": "ldap-injection-prevention",
+            "title": "LDAP Injection Prevention",
+            "source": "owasp",
+            "category": "injection",
+            "words": 1246,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/LDAP_Injection_Prevention_Cheat_Sheet.html"
+        },
+        {
+            "id": "nosql-security",
+            "title": "NoSQL Security",
+            "source": "owasp",
+            "category": "injection",
+            "words": 1008,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/NoSQL_Security_Cheat_Sheet.html"
+        },
+        {
+            "id": "server-side-request-forgery-prevention",
+            "title": "Server-Side Request Forgery Prevention",
+            "source": "owasp",
+            "category": "injection",
+            "words": 3366,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html"
+        },
+        {
+            "id": "xml-external-entity-prevention",
+            "title": "XML External Entity Prevention",
+            "source": "owasp",
+            "category": "injection",
+            "words": 4942,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html"
+        },
+        {
+            "id": "file-upload",
+            "title": "File Upload",
+            "source": "owasp",
+            "category": "injection",
+            "words": 1802,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+        },
+        {
+            "id": "cross-site-scripting-prevention",
+            "title": "Cross Site Scripting Prevention",
+            "source": "owasp",
+            "category": "web",
+            "words": 4172,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+        },
+        {
+            "id": "content-security-policy",
+            "title": "Content Security Policy",
+            "source": "owasp",
+            "category": "web",
+            "words": 2507,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html"
+        },
+        {
+            "id": "cross-site-request-forgery-prevention",
+            "title": "Cross-Site Request Forgery Prevention",
+            "source": "owasp",
+            "category": "web",
+            "words": 9419,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html"
+        },
+        {
+            "id": "html5-security",
+            "title": "HTML5 Security",
+            "source": "owasp",
+            "category": "web",
+            "words": 2305,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html"
+        },
+        {
+            "id": "http-strict-transport-security",
+            "title": "HTTP Strict Transport Security",
+            "source": "owasp",
+            "category": "web",
+            "words": 562,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html"
+        },
+        {
+            "id": "unvalidated-redirects-and-forwards",
+            "title": "Unvalidated Redirects and Forwards",
+            "source": "owasp",
+            "category": "web",
+            "words": 1066,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html"
+        },
+        {
+            "id": "websocket-security",
+            "title": "WebSocket Security",
+            "source": "owasp",
+            "category": "web",
+            "words": 1524,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet.html"
+        },
+        {
+            "id": "database-security",
+            "title": "Database Security",
+            "source": "owasp",
+            "category": "infra",
+            "words": 1157,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html"
+        },
+        {
+            "id": "docker-security",
+            "title": "Docker Security",
+            "source": "owasp",
+            "category": "infra",
+            "words": 2913,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html"
+        },
+        {
+            "id": "kubernetes-security",
+            "title": "Kubernetes Security",
+            "source": "owasp",
+            "category": "infra",
+            "words": 9443,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Kubernetes_Security_Cheat_Sheet.html"
+        },
+        {
+            "id": "secure-cloud-architecture",
+            "title": "Cloud Architecture Security",
+            "source": "owasp",
+            "category": "infra",
+            "words": 4004,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Cloud_Architecture_Cheat_Sheet.html"
+        },
+        {
+            "id": "key-management",
+            "title": "Key Management",
+            "source": "owasp",
+            "category": "infra",
+            "words": 3468,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html"
+        },
+        {
+            "id": "denial-of-service",
+            "title": "Denial of Service",
+            "source": "owasp",
+            "category": "infra",
+            "words": 2073,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html"
+        },
+        {
+            "id": "php-configuration",
+            "title": "PHP Configuration",
+            "source": "owasp",
+            "category": "infra",
+            "words": 535,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/PHP_Configuration_Cheat_Sheet.html"
+        },
+        {
+            "id": "threat-modeling",
+            "title": "Threat Modeling",
+            "source": "owasp",
+            "category": "method",
+            "words": 2602,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html"
+        },
+        {
+            "id": "attack-surface-analysis",
+            "title": "Attack Surface Analysis",
+            "source": "owasp",
+            "category": "method",
+            "words": 2146,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html"
+        },
+        {
+            "id": "logging-vocabulary",
+            "title": "Application Logging Vocabulary",
+            "source": "owasp",
+            "category": "method",
+            "words": 4525,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Vocabulary_Cheat_Sheet.html"
+        },
+        {
+            "id": "vulnerable-dependency-management",
+            "title": "Vulnerable Dependency Management",
+            "source": "owasp",
+            "category": "method",
+            "words": 2358,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html"
+        },
+        {
+            "id": "vulnerability-disclosure",
+            "title": "Vulnerability Disclosure",
+            "source": "owasp",
+            "category": "method",
+            "words": 3726,
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html"
+        },
+        {
+            "id": "patt-sql-injection",
+            "title": "SQL Injection",
+            "source": "patt",
+            "category": "injection",
+            "words": 169,
+            "url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/SQL%20Injection"
+        },
+        {
+            "id": "patt-xss",
+            "title": "XSS",
+            "source": "patt",
+            "category": "web",
+            "words": 204,
+            "url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/XSS%20Injection"
+        },
+        {
+            "id": "patt-csrf",
+            "title": "CSRF",
+            "source": "patt",
+            "category": "web",
+            "words": 155,
+            "url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Cross-Site%20Request%20Forgery"
+        },
+        {
+            "id": "patt-ssrf",
+            "title": "SSRF",
+            "source": "patt",
+            "category": "injection",
+            "words": 177,
+            "url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Server%20Side%20Request%20Forgery"
+        },
+        {
+            "id": "patt-xxe",
+            "title": "XXE",
+            "source": "patt",
+            "category": "injection",
+            "words": 154,
+            "url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/XXE%20Injection"
+        },
+        {
+            "id": "patt-command-injection",
+            "title": "Command Injection",
+            "source": "patt",
+            "category": "injection",
+            "words": 160,
+            "url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Command%20Injection"
+        },
+        {
+            "id": "patt-directory-traversal",
+            "title": "Directory Traversal",
+            "source": "patt",
+            "category": "injection",
+            "words": 161,
+            "url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Directory%20Traversal"
+        },
+        {
+            "id": "patt-file-inclusion",
+            "title": "File Inclusion",
+            "source": "patt",
+            "category": "injection",
+            "words": 147,
+            "url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/File%20Inclusion"
+        },
+        {
+            "id": "patt-upload-insecure-files",
+            "title": "Upload Insecure Files",
+            "source": "patt",
+            "category": "injection",
+            "words": 147,
+            "url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files"
+        },
+        {
+            "id": "patt-json-web-token",
+            "title": "JSON Web Token",
+            "source": "patt",
+            "category": "auth",
+            "words": 168,
+            "url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/JSON%20Web%20Token"
+        },
+        {
+            "id": "patt-cors-misconfiguration",
+            "title": "CORS Misconfiguration",
+            "source": "patt",
+            "category": "web",
+            "words": 164,
+            "url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/CORS%20Misconfiguration"
+        },
+        {
+            "id": "patt-open-redirect",
+            "title": "Open Redirect",
+            "source": "patt",
+            "category": "web",
+            "words": 153,
+            "url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Open%20Redirect"
+        },
+        {
+            "id": "patt-insecure-deserialization",
+            "title": "Insecure Deserialization",
+            "source": "patt",
+            "category": "injection",
+            "words": 156,
+            "url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Insecure%20Deserialization"
+        },
+        {
+            "id": "patt-request-smuggling",
+            "title": "Request Smuggling",
+            "source": "patt",
+            "category": "web",
+            "words": 181,
+            "url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Request%20Smuggling"
+        },
+        {
+            "id": "patt-race-condition",
+            "title": "Race Condition",
+            "source": "patt",
+            "category": "method",
+            "words": 185,
+            "url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Race%20Condition"
+        },
+        {
+            "id": "hub-auth",
+            "title": "Authentification",
+            "source": "hub",
+            "category": "auth",
+            "words": 54,
+            "url": ""
+        },
+        {
+            "id": "hub-injection",
+            "title": "Injection",
+            "source": "hub",
+            "category": "injection",
+            "words": 94,
+            "url": ""
+        },
+        {
+            "id": "hub-web",
+            "title": "Navigateur et HTTP",
+            "source": "hub",
+            "category": "web",
+            "words": 78,
+            "url": ""
+        },
+        {
+            "id": "hub-infra",
+            "title": "Infra et conteneurs",
+            "source": "hub",
+            "category": "infra",
+            "words": 54,
+            "url": ""
+        },
+        {
+            "id": "hub-method",
+            "title": "Méthode",
+            "source": "hub",
+            "category": "method",
+            "words": 57,
+            "url": ""
+        }
+    ],
+    "links": [
+        {
+            "source": "authentication",
+            "target": "input-validation",
+            "type": "ref"
+        },
+        {
+            "source": "authentication",
+            "target": "password-storage",
+            "type": "ref"
+        },
+        {
+            "source": "authentication",
+            "target": "multifactor-authentication",
+            "type": "ref"
+        },
+        {
+            "source": "authentication",
+            "target": "forgot-password",
+            "type": "ref"
+        },
+        {
+            "source": "authentication",
+            "target": "credential-stuffing-prevention",
+            "type": "ref"
+        },
+        {
+            "source": "authentication",
+            "target": "hub-auth",
+            "type": "category"
+        },
+        {
+            "source": "authorization",
+            "target": "hub-auth",
+            "type": "category"
+        },
+        {
+            "source": "password-storage",
+            "target": "hub-auth",
+            "type": "category"
+        },
+        {
+            "source": "multifactor-authentication",
+            "target": "credential-stuffing-prevention",
+            "type": "ref"
+        },
+        {
+            "source": "multifactor-authentication",
+            "target": "authentication",
+            "type": "ref"
+        },
+        {
+            "source": "multifactor-authentication",
+            "target": "password-storage",
+            "type": "ref"
+        },
+        {
+            "source": "multifactor-authentication",
+            "target": "hub-auth",
+            "type": "category"
+        },
+        {
+            "source": "forgot-password",
+            "target": "multifactor-authentication",
+            "type": "ref"
+        },
+        {
+            "source": "forgot-password",
+            "target": "sql-injection-prevention",
+            "type": "ref"
+        },
+        {
+            "source": "forgot-password",
+            "target": "input-validation",
+            "type": "ref"
+        },
+        {
+            "source": "forgot-password",
+            "target": "password-storage",
+            "type": "ref"
+        },
+        {
+            "source": "forgot-password",
+            "target": "authentication",
+            "type": "ref"
+        },
+        {
+            "source": "forgot-password",
+            "target": "hub-auth",
+            "type": "category"
+        },
+        {
+            "source": "credential-stuffing-prevention",
+            "target": "multifactor-authentication",
+            "type": "ref"
+        },
+        {
+            "source": "credential-stuffing-prevention",
+            "target": "cross-site-request-forgery-prevention",
+            "type": "ref"
+        },
+        {
+            "source": "credential-stuffing-prevention",
+            "target": "authentication",
+            "type": "ref"
+        },
+        {
+            "source": "credential-stuffing-prevention",
+            "target": "hub-auth",
+            "type": "category"
+        },
+        {
+            "source": "input-validation",
+            "target": "cross-site-scripting-prevention",
+            "type": "ref"
+        },
+        {
+            "source": "input-validation",
+            "target": "sql-injection-prevention",
+            "type": "ref"
+        },
+        {
+            "source": "input-validation",
+            "target": "file-upload",
+            "type": "ref"
+        },
+        {
+            "source": "input-validation",
+            "target": "hub-injection",
+            "type": "category"
+        },
+        {
+            "source": "injection-prevention",
+            "target": "sql-injection-prevention",
+            "type": "ref"
+        },
+        {
+            "source": "injection-prevention",
+            "target": "ldap-injection-prevention",
+            "type": "ref"
+        },
+        {
+            "source": "injection-prevention",
+            "target": "os-command-injection-defense",
+            "type": "ref"
+        },
+        {
+            "source": "injection-prevention",
+            "target": "hub-injection",
+            "type": "category"
+        },
+        {
+            "source": "sql-injection-prevention",
+            "target": "input-validation",
+            "type": "ref"
+        },
+        {
+            "source": "sql-injection-prevention",
+            "target": "hub-injection",
+            "type": "category"
+        },
+        {
+            "source": "os-command-injection-defense",
+            "target": "hub-injection",
+            "type": "category"
+        },
+        {
+            "source": "ldap-injection-prevention",
+            "target": "input-validation",
+            "type": "ref"
+        },
+        {
+            "source": "ldap-injection-prevention",
+            "target": "hub-injection",
+            "type": "category"
+        },
+        {
+            "source": "nosql-security",
+            "target": "hub-injection",
+            "type": "category"
+        },
+        {
+            "source": "server-side-request-forgery-prevention",
+            "target": "xml-external-entity-prevention",
+            "type": "ref"
+        },
+        {
+            "source": "server-side-request-forgery-prevention",
+            "target": "input-validation",
+            "type": "ref"
+        },
+        {
+            "source": "server-side-request-forgery-prevention",
+            "target": "hub-injection",
+            "type": "category"
+        },
+        {
+            "source": "xml-external-entity-prevention",
+            "target": "hub-injection",
+            "type": "category"
+        },
+        {
+            "source": "file-upload",
+            "target": "input-validation",
+            "type": "ref"
+        },
+        {
+            "source": "file-upload",
+            "target": "cross-site-request-forgery-prevention",
+            "type": "ref"
+        },
+        {
+            "source": "file-upload",
+            "target": "hub-injection",
+            "type": "category"
+        },
+        {
+            "source": "cross-site-scripting-prevention",
+            "target": "hub-web",
+            "type": "category"
+        },
+        {
+            "source": "content-security-policy",
+            "target": "cross-site-scripting-prevention",
+            "type": "ref"
+        },
+        {
+            "source": "content-security-policy",
+            "target": "hub-web",
+            "type": "category"
+        },
+        {
+            "source": "cross-site-request-forgery-prevention",
+            "target": "cross-site-scripting-prevention",
+            "type": "ref"
+        },
+        {
+            "source": "cross-site-request-forgery-prevention",
+            "target": "hub-web",
+            "type": "category"
+        },
+        {
+            "source": "html5-security",
+            "target": "cross-site-scripting-prevention",
+            "type": "ref"
+        },
+        {
+            "source": "html5-security",
+            "target": "cross-site-request-forgery-prevention",
+            "type": "ref"
+        },
+        {
+            "source": "html5-security",
+            "target": "websocket-security",
+            "type": "ref"
+        },
+        {
+            "source": "html5-security",
+            "target": "hub-web",
+            "type": "category"
+        },
+        {
+            "source": "http-strict-transport-security",
+            "target": "hub-web",
+            "type": "category"
+        },
+        {
+            "source": "unvalidated-redirects-and-forwards",
+            "target": "server-side-request-forgery-prevention",
+            "type": "ref"
+        },
+        {
+            "source": "unvalidated-redirects-and-forwards",
+            "target": "hub-web",
+            "type": "category"
+        },
+        {
+            "source": "websocket-security",
+            "target": "input-validation",
+            "type": "ref"
+        },
+        {
+            "source": "websocket-security",
+            "target": "cross-site-scripting-prevention",
+            "type": "ref"
+        },
+        {
+            "source": "websocket-security",
+            "target": "sql-injection-prevention",
+            "type": "ref"
+        },
+        {
+            "source": "websocket-security",
+            "target": "authentication",
+            "type": "ref"
+        },
+        {
+            "source": "websocket-security",
+            "target": "hub-web",
+            "type": "category"
+        },
+        {
+            "source": "database-security",
+            "target": "sql-injection-prevention",
+            "type": "ref"
+        },
+        {
+            "source": "database-security",
+            "target": "nosql-security",
+            "type": "ref"
+        },
+        {
+            "source": "database-security",
+            "target": "hub-infra",
+            "type": "category"
+        },
+        {
+            "source": "docker-security",
+            "target": "attack-surface-analysis",
+            "type": "ref"
+        },
+        {
+            "source": "docker-security",
+            "target": "threat-modeling",
+            "type": "ref"
+        },
+        {
+            "source": "docker-security",
+            "target": "kubernetes-security",
+            "type": "ref"
+        },
+        {
+            "source": "docker-security",
+            "target": "hub-infra",
+            "type": "category"
+        },
+        {
+            "source": "kubernetes-security",
+            "target": "hub-infra",
+            "type": "category"
+        },
+        {
+            "source": "secure-cloud-architecture",
+            "target": "hub-infra",
+            "type": "category"
+        },
+        {
+            "source": "key-management",
+            "target": "hub-infra",
+            "type": "category"
+        },
+        {
+            "source": "denial-of-service",
+            "target": "hub-infra",
+            "type": "category"
+        },
+        {
+            "source": "php-configuration",
+            "target": "hub-infra",
+            "type": "category"
+        },
+        {
+            "source": "threat-modeling",
+            "target": "hub-method",
+            "type": "category"
+        },
+        {
+            "source": "attack-surface-analysis",
+            "target": "hub-method",
+            "type": "category"
+        },
+        {
+            "source": "logging-vocabulary",
+            "target": "hub-method",
+            "type": "category"
+        },
+        {
+            "source": "vulnerable-dependency-management",
+            "target": "xml-external-entity-prevention",
+            "type": "ref"
+        },
+        {
+            "source": "vulnerable-dependency-management",
+            "target": "hub-method",
+            "type": "category"
+        },
+        {
+            "source": "vulnerability-disclosure",
+            "target": "hub-method",
+            "type": "category"
+        },
+        {
+            "source": "patt-sql-injection",
+            "target": "sql-injection-prevention",
+            "type": "mitigates"
+        },
+        {
+            "source": "patt-sql-injection",
+            "target": "database-security",
+            "type": "mitigates"
+        },
+        {
+            "source": "patt-sql-injection",
+            "target": "hub-injection",
+            "type": "category"
+        },
+        {
+            "source": "patt-xss",
+            "target": "cross-site-scripting-prevention",
+            "type": "mitigates"
+        },
+        {
+            "source": "patt-xss",
+            "target": "content-security-policy",
+            "type": "mitigates"
+        },
+        {
+            "source": "patt-xss",
+            "target": "hub-web",
+            "type": "category"
+        },
+        {
+            "source": "patt-csrf",
+            "target": "cross-site-request-forgery-prevention",
+            "type": "mitigates"
+        },
+        {
+            "source": "patt-csrf",
+            "target": "hub-web",
+            "type": "category"
+        },
+        {
+            "source": "patt-ssrf",
+            "target": "server-side-request-forgery-prevention",
+            "type": "mitigates"
+        },
+        {
+            "source": "patt-ssrf",
+            "target": "secure-cloud-architecture",
+            "type": "ref"
+        },
+        {
+            "source": "patt-ssrf",
+            "target": "hub-injection",
+            "type": "category"
+        },
+        {
+            "source": "patt-xxe",
+            "target": "xml-external-entity-prevention",
+            "type": "mitigates"
+        },
+        {
+            "source": "patt-xxe",
+            "target": "hub-injection",
+            "type": "category"
+        },
+        {
+            "source": "patt-command-injection",
+            "target": "os-command-injection-defense",
+            "type": "mitigates"
+        },
+        {
+            "source": "patt-command-injection",
+            "target": "input-validation",
+            "type": "mitigates"
+        },
+        {
+            "source": "patt-command-injection",
+            "target": "hub-injection",
+            "type": "category"
+        },
+        {
+            "source": "patt-directory-traversal",
+            "target": "input-validation",
+            "type": "mitigates"
+        },
+        {
+            "source": "patt-directory-traversal",
+            "target": "file-upload",
+            "type": "mitigates"
+        },
+        {
+            "source": "patt-directory-traversal",
+            "target": "hub-injection",
+            "type": "category"
+        },
+        {
+            "source": "patt-file-inclusion",
+            "target": "input-validation",
+            "type": "mitigates"
+        },
+        {
+            "source": "patt-file-inclusion",
+            "target": "php-configuration",
+            "type": "mitigates"
+        },
+        {
+            "source": "patt-file-inclusion",
+            "target": "hub-injection",
+            "type": "category"
+        },
+        {
+            "source": "patt-upload-insecure-files",
+            "target": "file-upload",
+            "type": "mitigates"
+        },
+        {
+            "source": "patt-upload-insecure-files",
+            "target": "hub-injection",
+            "type": "category"
+        },
+        {
+            "source": "patt-json-web-token",
+            "target": "authentication",
+            "type": "mitigates"
+        },
+        {
+            "source": "patt-json-web-token",
+            "target": "key-management",
+            "type": "mitigates"
+        },
+        {
+            "source": "patt-json-web-token",
+            "target": "hub-auth",
+            "type": "category"
+        },
+        {
+            "source": "patt-cors-misconfiguration",
+            "target": "html5-security",
+            "type": "mitigates"
+        },
+        {
+            "source": "patt-cors-misconfiguration",
+            "target": "cross-site-request-forgery-prevention",
+            "type": "ref"
+        },
+        {
+            "source": "patt-cors-misconfiguration",
+            "target": "hub-web",
+            "type": "category"
+        },
+        {
+            "source": "patt-open-redirect",
+            "target": "unvalidated-redirects-and-forwards",
+            "type": "mitigates"
+        },
+        {
+            "source": "patt-open-redirect",
+            "target": "hub-web",
+            "type": "category"
+        },
+        {
+            "source": "patt-insecure-deserialization",
+            "target": "input-validation",
+            "type": "mitigates"
+        },
+        {
+            "source": "patt-insecure-deserialization",
+            "target": "hub-injection",
+            "type": "category"
+        },
+        {
+            "source": "patt-request-smuggling",
+            "target": "attack-surface-analysis",
+            "type": "ref"
+        },
+        {
+            "source": "patt-request-smuggling",
+            "target": "hub-web",
+            "type": "category"
+        },
+        {
+            "source": "patt-race-condition",
+            "target": "threat-modeling",
+            "type": "ref"
+        },
+        {
+            "source": "patt-race-condition",
+            "target": "database-security",
+            "type": "ref"
+        },
+        {
+            "source": "patt-race-condition",
+            "target": "hub-method",
+            "type": "category"
+        }
+    ]
+}

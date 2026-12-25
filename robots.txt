@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+Disallow: /auth.php
+Disallow: /process_contact.php
+Disallow: /proxy.php
+Disallow: /streaming.php
+Disallow: /login.php
+Disallow: /dashboard.php
+Disallow: /downloader.php
+Disallow: /api.php
+Disallow: /obsidian_proxy.php
+Disallow: /ics_proxy.php
+Disallow: /downloader_proxy.php
+Disallow: /config_secrets.php
+
+Sitemap: https://yanislameche.fr/sitemap.xml

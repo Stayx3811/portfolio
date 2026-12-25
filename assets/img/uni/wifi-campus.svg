@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img" aria-label="WIFI CAMPUS">
+  <rect width="640" height="220" fill="#0b0f16"/>
+  <rect width="640" height="220" fill="url(#gd)"/>
+  <defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e7490" stop-opacity=".16"/><stop offset="1" stop-color="#0b0f16" stop-opacity="0"/></linearGradient></defs>
+  <g fill="#ffffff" fill-opacity=".05"><circle cx="28" cy="24" r="1.4"/><circle cx="28" cy="68" r="1.4"/><circle cx="28" cy="112" r="1.4"/><circle cx="28" cy="156" r="1.4"/><circle cx="28" cy="200" r="1.4"/><circle cx="74" cy="24" r="1.4"/><circle cx="74" cy="68" r="1.4"/><circle cx="74" cy="112" r="1.4"/><circle cx="74" cy="156" r="1.4"/><circle cx="74" cy="200" r="1.4"/><circle cx="120" cy="24" r="1.4"/><circle cx="120" cy="68" r="1.4"/><circle cx="120" cy="112" r="1.4"/><circle cx="120" cy="156" r="1.4"/><circle cx="120" cy="200" r="1.4"/><circle cx="166" cy="24" r="1.4"/><circle cx="166" cy="68" r="1.4"/><circle cx="166" cy="112" r="1.4"/><circle cx="166" cy="156" r="1.4"/><circle cx="166" cy="200" r="1.4"/><circle cx="212" cy="24" r="1.4"/><circle cx="212" cy="68" r="1.4"/><circle cx="212" cy="112" r="1.4"/><circle cx="212" cy="156" r="1.4"/><circle cx="212" cy="200" r="1.4"/><circle cx="258" cy="24" r="1.4"/><circle cx="258" cy="68" r="1.4"/><circle cx="258" cy="112" r="1.4"/><circle cx="258" cy="156" r="1.4"/><circle cx="258" cy="200" r="1.4"/><circle cx="304" cy="24" r="1.4"/><circle cx="304" cy="68" r="1.4"/><circle cx="304" cy="112" r="1.4"/><circle cx="304" cy="156" r="1.4"/><circle cx="304" cy="200" r="1.4"/><circle cx="350" cy="24" r="1.4"/><circle cx="350" cy="68" r="1.4"/><circle cx="350" cy="112" r="1.4"/><circle cx="350" cy="156" r="1.4"/><circle cx="350" cy="200" r="1.4"/><circle cx="396" cy="24" r="1.4"/><circle cx="396" cy="68" r="1.4"/><circle cx="396" cy="112" r="1.4"/><circle cx="396" cy="156" r="1.4"/><circle cx="396" cy="200" r="1.4"/><circle cx="442" cy="24" r="1.4"/><circle cx="442" cy="68" r="1.4"/><circle cx="442" cy="112" r="1.4"/><circle cx="442" cy="156" r="1.4"/><circle cx="442" cy="200" r="1.4"/><circle cx="488" cy="24" r="1.4"/><circle cx="488" cy="68" r="1.4"/><circle cx="488" cy="112" r="1.4"/><circle cx="488" cy="156" r="1.4"/><circle cx="488" cy="200" r="1.4"/><circle cx="534" cy="24" r="1.4"/><circle cx="534" cy="68" r="1.4"/><circle cx="534" cy="112" r="1.4"/><circle cx="534" cy="156" r="1.4"/><circle cx="534" cy="200" r="1.4"/><circle cx="580" cy="24" r="1.4"/><circle cx="580" cy="68" r="1.4"/><circle cx="580" cy="112" r="1.4"/><circle cx="580" cy="156" r="1.4"/><circle cx="580" cy="200" r="1.4"/><circle cx="626" cy="24" r="1.4"/><circle cx="626" cy="68" r="1.4"/><circle cx="626" cy="112" r="1.4"/><circle cx="626" cy="156" r="1.4"/><circle cx="626" cy="200" r="1.4"/></g>
+  <g transform="translate(220 108)" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="-160" y="-50" width="150" height="100" rx="6"/>
+    <line x1="-100" y1="-50" x2="-100" y2="50"/>
+    <line x1="-160" y1="0" x2="-100" y2="0"/>
+    <circle cx="70" cy="30" r="4"/>
+    <path d="M52 12 a18 18 0 0 1 0 36"/>
+    <path d="M36 -4 a34 34 0 0 1 0 68"/>
+    <path d="M20 -20 a50 50 0 0 1 0 100"/>
+    <path d="M52 12 a18 18 0 0 1 36 0"/>
+    <path d="M36 -4 a34 34 0 0 1 68 0"/>
+    <path d="M20 -20 a50 50 0 0 1 100 0"/>
+  </g>
+</svg>
