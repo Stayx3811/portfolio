@@ -130,8 +130,9 @@
      Horloges (barre des menus, widget, telephone)
      ------------------------------------------------------------------ */
   function clocks() {
-    const fMb = new Intl.DateTimeFormat(LOCALE, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-    const fT = new Intl.DateTimeFormat(LOCALE, { hour: '2-digit', minute: '2-digit' });
+    /* heure sur 24 h dans toutes les langues : l'anglais passerait sinon en AM/PM */
+    const fMb = new Intl.DateTimeFormat(LOCALE, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    const fT = new Intl.DateTimeFormat(LOCALE, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
     const fD = new Intl.DateTimeFormat(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' });
     const fW = new Intl.DateTimeFormat(LOCALE, { weekday: 'long' });
     const set = (sel, v) => $$(sel).forEach(n => { n.textContent = v; });
