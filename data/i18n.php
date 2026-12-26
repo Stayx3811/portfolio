@@ -41,7 +41,8 @@ return [
   /* hero */
   'hero_lead' => 'Étudiant en 3e année de BUT Réseaux et Télécommunications, parcours Cybersécurité, à l\'IUT de Valence. En alternance chez AMGCOM.',
   'hero_status' => 'Alternant chez AMGCOM',
-  'hero_place' => 'Valence · Bourg-en-Bresse',
+  'hero_place' => 'Valence · Lyon · Bourg-en-Bresse',
+  'place_map' => 'Voir %s sur Google Maps',
   'hero_cta' => 'Me contacter',
   'hero_cta2' => 'Voir le projet AURA',
   'hero_cta3' => 'Voir mes projets',
@@ -65,8 +66,6 @@ return [
   'p3d_open' => 'Ouvrir la fiche',
   'globe_label' => 'Globe de mes projets, à faire tourner à la souris',
   'globe_hint' => 'Faites tourner le globe. Chaque point nommé ouvre un projet.',
-  'globe_pause' => 'Mettre le globe en pause',
-  'globe_play' => 'Relancer la rotation du globe',
   /* refonte du 2026-12-25 : vue eclatee d'AURA, filtres en ligne de commande, switch des competences, chaine de travail, logiciels du PC */
   'aura_steps' => [
     [0, 'Le kit complet', 'Une Raspberry Pi, une antenne Wi-Fi et un serveur, branchés sur le réseau à surveiller.'],
@@ -138,9 +137,9 @@ return [
     'home' => 'Accueil',
     'tools' => 'Mes outils',
     'graph' => 'Graphe',
-    'notes' => 'Notes',
     'loading' => 'Chargement…',
-    'cyber_open' => 'Ouvrir sur le site',
+    'cyber_fail' => 'La fiche ne s\'est pas chargée. Vérifiez votre connexion, puis réessayez.',
+    'cyber_retry' => 'Réessayer',
     'aura_open' => 'Lire le projet AURA',
     'aura_scrub' => 'Démonter la sonde',
     'term_welcome' => 'Tapez help pour voir les commandes.',
@@ -337,7 +336,7 @@ return [
   'f_honeypot' => 'Ne pas remplir ce champ',
   'f_noturnstile' => 'La vérification anti-robot n\'est pas encore configurée : écrivez directement à contact@yanislameche.fr.',
   'contact_mail' => 'contact@yanislameche.fr',
-  'contact_place' => 'Bourg-en-Bresse (01) · Valence (26)',
+  'contact_place' => 'Bourg-en-Bresse (01) · Lyon (69) · Valence (26)',
 
   /* pied de page */
   'footer_legal' => 'Mentions légales et confidentialité',
@@ -361,7 +360,7 @@ return [
   'p_kind' => ['but' => 'Projet BUT', 'perso' => 'Projet perso'],
   'p_notfound' => 'Ce projet n\'existe pas ou a changé d\'adresse.',
   'p_nophoto' => 'Photos à venir',
-  'p_ai' => 'Illustration générée par IA',
+  'p_shop' => 'Où acheter le matériel',
 ],
 
 'en' => [
@@ -388,7 +387,8 @@ return [
 
   'hero_lead' => 'Third-year BUT Networks and Telecommunications student, Cybersecurity track, at IUT de Valence. Apprentice at AMGCOM.',
   'hero_status' => 'Apprentice at AMGCOM',
-  'hero_place' => 'Valence · Bourg-en-Bresse, France',
+  'hero_place' => 'Valence · Lyon · Bourg-en-Bresse, France',
+  'place_map' => 'See %s on Google Maps',
   'hero_cta' => 'Get in touch',
   'hero_cta2' => 'See the AURA project',
   'hero_cta3' => 'See my projects',
@@ -412,8 +412,6 @@ return [
   'p3d_open' => 'Open the project',
   'globe_label' => 'Globe of my projects, drag it with the mouse',
   'globe_hint' => 'Spin the globe. Each named point opens a project.',
-  'globe_pause' => 'Pause the globe',
-  'globe_play' => 'Resume the globe rotation',
   /* 2026-12-25 rework: AURA exploded view, command-line filters, skills switch, workflow, PC software */
   'aura_steps' => [
     [0, 'The full kit', 'A Raspberry Pi, a Wi-Fi antenna and a server, plugged into the network to watch.'],
@@ -485,9 +483,9 @@ return [
     'home' => 'Home',
     'tools' => 'My tools',
     'graph' => 'Graph',
-    'notes' => 'Notes',
     'loading' => 'Loading…',
-    'cyber_open' => 'Open on the site',
+    'cyber_fail' => 'This note did not load. Check your connection, then try again.',
+    'cyber_retry' => 'Try again',
     'aura_open' => 'Read the AURA project',
     'aura_scrub' => 'Take the probe apart',
     'term_welcome' => 'Type help to see the commands.',
@@ -677,7 +675,7 @@ return [
   'f_honeypot' => 'Leave this field empty',
   'f_noturnstile' => 'Bot protection is not configured yet: please write to contact@yanislameche.fr directly.',
   'contact_mail' => 'contact@yanislameche.fr',
-  'contact_place' => 'Bourg-en-Bresse · Valence, France',
+  'contact_place' => 'Bourg-en-Bresse · Lyon · Valence, France',
 
   'footer_legal' => 'Legal notice and privacy',
   'footer_legal_url' => 'legal-notice.php',
@@ -699,7 +697,7 @@ return [
   'p_kind' => ['but' => 'BUT project', 'perso' => 'Personal project'],
   'p_notfound' => 'This project does not exist or has moved.',
   'p_nophoto' => 'Photos coming soon',
-  'p_ai' => 'AI-generated illustration',
+  'p_shop' => 'Where to buy the hardware',
 ],
 
 ];

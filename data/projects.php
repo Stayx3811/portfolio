@@ -64,6 +64,17 @@ return [
   'links' => [
     ['Site vitrine', 'Project site', 'https://aura-projet.github.io/'],
   ],
+  /* materiel : [nom, [[enseigne, adresse], ...]], liens verifies le 26/12/2026 */
+  'shop' => [
+    ['Raspberry Pi 3 B+', [
+      ['Kubii', 'https://www.kubii.com/fr/cartes-nano-ordinateurs/2119-raspberry-pi-3-modele-b-1-gb-kubii-5056561800318.html'],
+      ['Amazon', 'https://www.amazon.fr/dp/B07BDR5PDW'],
+    ]],
+    ['Alfa AWUS036NH', [
+      ['Avenir Informatique', 'https://www.avenir-informatique.eu/boutique/adaptateurs-usb/14-alfa-network-awus036nh-carte-usb-wifi-b-g-n-2000mw-antenne-5dbi.html'],
+      ['AliExpress', 'https://www.aliexpress.com/w/wholesale-alfa-awus036nh.html'],
+    ]],
+  ],
 ],
 
 'kifaitoo-windows' => [
@@ -741,6 +752,13 @@ return [
   ],
   'stack' => ['ESP32-S3', 'USB HID', 'FleaByte', 'DuckyScript'],
   'links' => [],
+  'shop' => [
+    ['LilyGO T-Dongle S3', [
+      ['LilyGO', 'https://lilygo.cc/products/t-dongle-s3'],
+      ['AliExpress', 'https://www.aliexpress.com/item/1005004860003638.html'],
+      ['Amazon', 'https://www.amazon.fr/dp/B0BK9162QY'],
+    ]],
+  ],
 ],
 
 'modding-consoles' => [

@@ -832,7 +832,7 @@
   /* ---------- scenes 3D : globe du hero et vitrine des projets ----------
      Chargees a la demande (three.js ~ 700 Ko), sauf en mode economie de
      donnees. Le globe tourne aussi si l'utilisateur a demande moins
-     d'animations, mais plus lentement et avec un bouton pause. */
+     d'animations, mais plus lentement. */
   var saveData = navigator.connection && navigator.connection.saveData;
   var globeCv = doc.querySelector('[data-hero3d]');
   var mod = null;

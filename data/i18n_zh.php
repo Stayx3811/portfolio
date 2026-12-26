@@ -27,7 +27,8 @@ return [
 
   'hero_lead' => '法国瓦朗斯 IUT 网络与电信 BUT 三年级学生，网络安全方向。在 AMGCOM 工学交替。',
   'hero_status' => '在 AMGCOM 工学交替',
-  'hero_place' => '法国瓦朗斯 · 布雷斯地区布尔格',
+  'hero_place' => '法国瓦朗斯 · 里昂 · 布雷斯地区布尔格',
+  'place_map' => '在 Google 地图上查看%s',
   'hero_cta' => '联系我',
   'hero_cta2' => '查看 AURA 项目',
   'hero_cta3' => '查看我的项目',
@@ -50,8 +51,6 @@ return [
   'p3d_open' => '打开项目',
   'globe_label' => '我的项目地球仪，可用鼠标拖动旋转',
   'globe_hint' => '转动地球仪。每个带名称的点都会打开一个项目。',
-  'globe_pause' => '暂停地球仪',
-  'globe_play' => '继续旋转地球仪',
   /* refonte du 2026-12-25 */
   'aura_steps' => [
     [0, '完整套件', '一台树莓派、一根 Wi-Fi 天线和一台服务器，接入需要监控的网络。'],
@@ -123,9 +122,9 @@ return [
     'home' => '主屏幕',
     'tools' => '我的工具',
     'graph' => '关系图',
-    'notes' => '笔记',
     'loading' => '正在加载…',
-    'cyber_open' => '在网站上打开',
+    'cyber_fail' => '笔记未能加载。请检查网络连接后重试。',
+    'cyber_retry' => '重试',
     'aura_open' => '阅读 AURA 项目',
     'aura_scrub' => '拆开探针',
     'term_welcome' => '输入 help 查看命令。',
@@ -313,7 +312,7 @@ return [
   'f_honeypot' => '请勿填写此栏',
   'f_noturnstile' => '防机器人保护尚未配置：请直接写信至 contact@yanislameche.fr。',
   'contact_mail' => 'contact@yanislameche.fr',
-  'contact_place' => '法国布雷斯地区布尔格 · 瓦朗斯',
+  'contact_place' => '法国布雷斯地区布尔格 · 里昂 · 瓦朗斯',
 
   'footer_legal' => '法律声明与隐私（英文）',
   'footer_legal_url' => 'legal-notice.php',
@@ -335,5 +334,5 @@ return [
   'p_kind' => ['but' => 'BUT 项目', 'perso' => '个人项目'],
   'p_notfound' => '该项目不存在或已移动。',
   'p_nophoto' => '照片即将上线',
-  'p_ai' => 'AI 生成的插图',
+  'p_shop' => '硬件购买链接',
 ];

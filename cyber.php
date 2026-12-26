@@ -10,6 +10,8 @@
    script, et seulement pour un identifiant present dans graph.json.
      ?note=<id>&raw=1   le .md complet (text/markdown), pied d'attribution inclus
      ?note=<id>&part=1  la note rendue, en JSON, pour la navigation sans rechargement
+     &fr=1 / &fr=0      version francaise des fiches OWASP (data/cyber/fr/), site en francais
+                        seulement. Le choix vaut pour toutes les fiches et reste en session.
    Le rendu markdown est fait ici : tout le texte passe par htmlspecialchars
    avant transformation, aucun HTML des sources n'est rendu tel quel.
    ===================================================================== */
@@ -33,6 +35,13 @@ function cy_valid(string $id, array $nodes): bool
     return preg_match('/^[a-z0-9-]{1,64}$/', $id) === 1 && isset($nodes[$id]) && is_file(CY_DIR . '/' . $id . '.md');
 }
 
+/** Fichier de la fiche : la traduction si elle est demandee et existe, l'original sinon. */
+function cy_file(string $id, bool $fr): string
+{
+    $tr = CY_DIR . '/fr/' . $id . '.md';
+    return $fr && is_file($tr) ? $tr : CY_DIR . '/' . $id . '.md';
+}
+
 $GRAPH  = cy_graph();
 $noteId = isset($_GET['note']) && is_string($_GET['note']) ? $_GET['note'] : '';
 
@@ -51,7 +60,7 @@ if (isset($_GET['raw'])) {
     header('Content-Type: text/markdown; charset=utf-8');
     header('Content-Disposition: inline; filename="' . $noteId . '.md"');
     header('Cache-Control: public, max-age=3600');
-    readfile(CY_DIR . '/' . $noteId . '.md');
+    readfile(cy_file($noteId, ($_GET['fr'] ?? '') === '1'));
     exit;
 }
 
@@ -62,6 +71,10 @@ require __DIR__ . '/partials/layout.php';
 $CI = require __DIR__ . '/data/cyber_i18n.php';
 $C  = $CI[$lang] ?? $CI['fr'];
 unset($CI);
+
+/* traduction : seulement sur la version francaise du site, choix garde en session */
+if (isset($_GET['fr'])) $_SESSION['cy_fr'] = $_GET['fr'] === '1';
+$FR = $lang === 'fr' && !empty($_SESSION['cy_fr']);
 
 function cy_url(string $id, string $lang): string
 {
@@ -81,6 +94,7 @@ function cy_icon(string $name, string $class = ''): string
         'list'      => '<path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/>',
         'share-2'   => '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/>',
         'maximize-2' => '<path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/>',
+        'languages' => '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
         'plus'      => '<path d="M5 12h14"/><path d="M12 5v14"/>',
         'minus'     => '<path d="M5 12h14"/>',
         'scan'      => '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>',
@@ -160,7 +174,7 @@ function cy_slug(string $text, array &$seen): string
     $t = preg_replace('/!?\[([^\]]*)\]\([^)]*\)/', '$1', $text);
     $t = mb_strtolower(trim(str_replace(['`', '*'], '', $t)), 'UTF-8');
     $t = preg_replace('/[^\p{L}\p{N}\s_-]+/u', '', $t);
-    $t = trim(preg_replace('/\s+/u', '-', $t), '-');
+    $t = trim(preg_replace('/\s/u', '-', trim($t)), '-');   // un tiret par espace, comme GitHub : « A & B » donne a--b
     if ($t === '') $t = 'section';
     $base = $t;
     for ($i = 1; isset($seen[$t]); $i++) { $t = $base . '_' . $i; }
@@ -222,7 +236,7 @@ function cy_list(array $lines, int $i, array &$ctx, int $depth): array
         }
         /* suite d'un paragraphe ecrite sans retrait */
         $prev = end($items[$cur]);
-        if ($prev !== '' && $prev !== false && !cy_is_hr($l) && !preg_match('/^\s*(#{1,6}\s|`{3}|~{3}|>|\|)/', $l)) {
+        if ($prev !== '' && $prev !== false && !cy_is_hr($l) && !preg_match('/^\s*(#{1,6}\s|`{3,}+(?!.*`)|~{3}|>|\|)/', $l)) {
             $items[$cur][] = ltrim($l);
             $i++;
             continue;
@@ -262,8 +276,8 @@ function cy_blocks(array $lines, array &$ctx, int $depth = 0): string
         $line = $lines[$i];
         if (trim($line) === '') { $flush(); $i++; continue; }
 
-        /* bloc de code cloture */
-        if (preg_match('/^(\s*)(`{3,}|~{3,})\s*([\w+#.-]*)/', $line, $m)) {
+        /* bloc de code cloture ; ```code``` sur une seule ligne est du code en ligne */
+        if (preg_match('/^(\s*)(`{3,}+(?!.*`)|~{3,})\s*([\w+#.-]*)/', $line, $m)) {
             $flush();
             $ind = strlen($m[1]);
             $close = '/^\s*' . preg_quote($m[2][0], '/') . '{' . strlen($m[2]) . ',}\s*$/';
@@ -279,7 +293,9 @@ function cy_blocks(array $lines, array &$ctx, int $depth = 0): string
         if (preg_match('/^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$/', $line, $m)) {
             $flush();
             $lvl = max(2, min(6, strlen($m[1])));
-            $out .= '<h' . $lvl . ' id="' . e(cy_slug($m[2], $ctx['seen'])) . '">' . cy_inline($m[2], $ctx) . '</h' . $lvl . ">\n";
+            /* une fiche traduite garde les ancres de l'original : les liens internes pointent dessus */
+            $hid = $ctx['ids'] ? array_shift($ctx['ids']) : cy_slug($m[2], $ctx['seen']);
+            $out .= '<h' . $lvl . ' id="' . e($hid) . '">' . cy_inline($m[2], $ctx) . '</h' . $lvl . ">\n";
             $i++;
             continue;
         }
@@ -323,7 +339,7 @@ function cy_blocks(array $lines, array &$ctx, int $depth = 0): string
 }
 
 /** Rend une fiche : le premier titre de niveau 1 est retire (il devient le h1 de la page). */
-function cy_render(string $md, array $nodes, string $lang): string
+function cy_render(string $md, array $nodes, string $lang, array $ids = []): string
 {
     $md = str_replace(["\r\n", "\r"], "\n", $md);
     $lines = explode("\n", $md);
@@ -335,8 +351,15 @@ function cy_render(string $md, array $nodes, string $lang): string
         if (preg_match('/^#\s+/', $l)) unset($lines[$k]);
         break;
     }
-    $ctx = ['nodes' => $nodes, 'lang' => $lang, 'seen' => []];
+    $ctx = ['nodes' => $nodes, 'lang' => $lang, 'seen' => [], 'ids' => $ids];
     return cy_blocks(array_values($lines), $ctx);
+}
+
+/** Ancres des titres d'une fiche rendue, dans l'ordre. */
+function cy_ids(string $html): array
+{
+    preg_match_all('/<h[2-6] id="([^"]+)"/', $html, $m);
+    return array_map(static fn($i) => html_entity_decode($i, ENT_QUOTES | ENT_HTML5, 'UTF-8'), $m[1]);
 }
 
 /* =====================================================================
@@ -347,6 +370,11 @@ $NODES = $GRAPH['nodes'] ?? [];
 $LINKS = $GRAPH['links'] ?? [];
 foreach ($NODES as $id => $n) {
     if ($n['source'] === 'hub') $NODES[$id]['title'] = $C['cats'][$n['category']] ?? $n['title'];
+    /* 'alt' : le titre dans l'autre langue, pour que la recherche trouve les deux */
+    if ($lang === 'fr' && isset($n['title_fr'])) {
+        $NODES[$id]['alt'] = $FR ? $n['title'] : $n['title_fr'];
+        if ($FR) $NODES[$id]['title'] = $n['title_fr'];
+    }
 }
 
 $has    = $noteId !== '' && cy_valid($noteId, $NODES);
@@ -365,11 +393,16 @@ function cy_neighbours(string $id, array $links, array $nodes): array
 }
 
 /** Contenu de la colonne centrale pour une fiche : en-tete, corps, fiches liees. */
-function cy_note_html(array $node, string $md, array $nodes, array $links, array $C, string $lang): string
+function cy_note_html(array $node, string $md, array $nodes, array $links, array $C, string $lang, bool $fr): string
 {
     $src   = $node['source'];
     $words = (int)$node['words'];
-    $note  = $src === 'owasp' ? $C['in_en'] : $C['in_fr'];
+    $hasTr = $lang === 'fr' && isset($node['title_fr']);
+    $isTr  = $hasTr && $fr;
+    $note  = $src !== 'owasp' ? $C['in_fr'] : ($isTr ? $C['in_tr'] : $C['in_en']);
+    $text  = $src === 'owasp' && !$isTr ? 'en' : 'fr';
+    $la    = $text !== $lang ? ' lang="' . $text . '"' : '';
+    $ids   = $isTr ? cy_ids(cy_render((string)file_get_contents(cy_file($node['id'], false)), $nodes, $lang)) : [];
     ob_start();
     ?>
 <header class="cy-note__head">
@@ -379,20 +412,21 @@ function cy_note_html(array $node, string $md, array $nodes, array $links, array
     <span class="cy-num"><?= e(sprintf($C['words'], number_format($words, 0, ',', ' '))) ?></span>
     <span class="cy-num"><?= e(sprintf($C['minutes'], max(1, (int)round($words / 220)))) ?></span>
   </p>
-  <h1 class="cy-note__title" id="cy-title" tabindex="-1"><?= e($node['title']) ?></h1>
+  <h1 class="cy-note__title" id="cy-title" tabindex="-1"<?= $la ?>><?= e($node['title']) ?></h1>
   <?php if ($note !== ''): ?><p class="cy-note__lang"><?= e($note) ?></p><?php endif; ?>
   <div class="cy-note__actions">
+    <?php if ($hasTr): ?><a class="cy-btn cy-btn--tr" href="<?= e('cyber.php?note=' . rawurlencode($node['id']) . '&fr=' . ($isTr ? 0 : 1)) ?>" rel="nofollow" data-cy-tr><?= cy_icon('languages') ?><span><?= e($C[$isTr ? 'tr_off' : 'tr_on']) ?></span></a><?php endif; ?>
     <button class="cy-btn cy-btn--main" type="button" data-cy-copy>
       <span class="cy-btn__a"><?= cy_icon('copy') ?><span><?= e($C['copy']) ?></span></span>
       <span class="cy-btn__b" aria-hidden="true"><?= icon('check') ?><span><?= e($C['copied']) ?></span></span>
     </button>
     <?php if (!empty($node['url'])): ?><a class="cy-btn" href="<?= e($node['url']) ?>" target="_blank" rel="noopener noreferrer"><?= icon('external-link') ?><span><?= e($C['source']) ?></span></a><?php endif; ?>
-    <a class="cy-btn" href="<?= e('cyber.php?note=' . rawurlencode($node['id']) . '&raw=1') ?>" target="_blank" rel="noopener"><?= cy_icon('file-text') ?><span><?= e($C['raw']) ?></span></a>
+    <a class="cy-btn" href="<?= e('cyber.php?note=' . rawurlencode($node['id']) . '&raw=1' . ($isTr ? '&fr=1' : '')) ?>" target="_blank" rel="noopener"><?= cy_icon('file-text') ?><span><?= e($C['raw']) ?></span></a>
     <span class="cy-sr" role="status" aria-live="polite" data-cy-copy-status></span>
   </div>
 </header>
-<div class="cy-md">
-<?= cy_render($md, $nodes, $lang) ?>
+<div class="cy-md"<?= $la ?>>
+<?= cy_render($md, $nodes, $lang, $ids) ?>
 </div>
 <?php $nb = cy_neighbours($node['id'], $links, $nodes); if ($nb): ?>
 <section class="cy-rel" aria-labelledby="cy-rel-t">
@@ -410,7 +444,7 @@ function cy_note_html(array $node, string $md, array $nodes, array $links, array
 }
 
 $node = $has ? $NODES[$noteId] : null;
-$md   = $has ? (string)file_get_contents(CY_DIR . '/' . $noteId . '.md') : '';
+$md   = $has ? (string)file_get_contents(cy_file($noteId, $FR)) : '';
 $pageTitle = ($node ? $node['title'] . ' · ' : '') . $C['title'] . ' · Yanis Lameche';
 
 /* ---------- note seule, pour la navigation sans rechargement ---------- */
@@ -421,7 +455,7 @@ if ($isPart) {
     echo json_encode([
         'id'    => $noteId,
         'title' => $pageTitle,
-        'html'  => cy_note_html($node, $md, $NODES, $LINKS, $C, $lang),
+        'html'  => cy_note_html($node, $md, $NODES, $LINKS, $C, $lang, $FR),
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
     exit;
 }
@@ -485,6 +519,7 @@ foreach ([
           <?= cy_icon('search') ?>
           <input type="search" placeholder="<?= e($C['search']) ?>" autocomplete="off" spellcheck="false" data-cy-search>
         </label>
+        <?php if ($lang === 'fr'): ?><a class="cy-btn cy-side__tr" href="<?= e('cyber.php?' . ($has ? 'note=' . rawurlencode($noteId) . '&' : '') . 'fr=' . ($FR ? 0 : 1)) ?>" rel="nofollow" data-cy-tr><?= cy_icon('languages') ?><span><?= e($C[$FR ? 'tr_off' : 'tr_all']) ?></span></a><?php endif; ?>
         <button class="cy-btn cy-side__graph" type="button" data-cy-expand hidden><?= cy_icon('share-2') ?><span><?= e($C['graph']) ?></span></button>
       </div>
       <nav class="cy-side__scroll" aria-label="<?= e($C['list_label']) ?>" data-lenis-prevent>
@@ -494,7 +529,7 @@ foreach ([
             <h2 class="cy-group__t"><a href="<?= e(cy_url('hub-' . $cat, $lang)) ?>" data-note="hub-<?= e($cat) ?>"<?= $noteId === 'hub-' . $cat ? ' aria-current="page"' : '' ?>><?= e($catName) ?></a><span class="cy-num"><?= count($inCat) ?></span></h2>
             <ul>
               <?php foreach ($inCat as $n): ?>
-                <li><a href="<?= e(cy_url($n['id'], $lang)) ?>" data-note="<?= e($n['id']) ?>" data-cy-item<?= $noteId === $n['id'] ? ' aria-current="page"' : '' ?>><i class="cy-dot cy-dot--<?= e($n['source']) ?>" aria-hidden="true"></i><span><?= e($n['title']) ?></span></a></li>
+                <li><a href="<?= e(cy_url($n['id'], $lang)) ?>" data-note="<?= e($n['id']) ?>"<?= isset($n['alt']) ? ' data-alt="' . e($n['alt']) . '"' : '' ?> data-cy-item<?= $noteId === $n['id'] ? ' aria-current="page"' : '' ?>><i class="cy-dot cy-dot--<?= e($n['source']) ?>" aria-hidden="true"></i><span><?= e($n['title']) ?></span></a></li>
               <?php endforeach; ?>
             </ul>
           </section>
@@ -505,7 +540,7 @@ foreach ([
 
     <article class="cy-note" id="cy-note" data-cy-note aria-busy="false">
 <?php if ($has): ?>
-<?= cy_note_html($node, $md, $NODES, $LINKS, $C, $lang) ?>
+<?= cy_note_html($node, $md, $NODES, $LINKS, $C, $lang, $FR) ?>
 <?php elseif ($noteId !== ''): ?>
       <header class="cy-note__head">
         <h1 class="cy-note__title" id="cy-title" tabindex="-1"><?= e($C['notfound']) ?></h1>

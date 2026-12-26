@@ -6,8 +6,8 @@
    - on le fait tourner a la souris ou au doigt, avec de l'inertie.
    Les etiquettes sont des liens HTML places par projection : lisibles, et
    focusables au clavier quand elles sont sur la face visible.
-   Rotation automatique lente (plus lente si l'utilisateur a demande moins
-   d'animations) et un bouton pause, pour le critere WCAG 2.2.2.
+   Rotation automatique lente, encore plus lente si l'utilisateur a demande
+   moins d'animations. Pas de bouton pause (choix de Yanis, 26/12/2026).
    Le rendu s'arrete quand le globe sort de l'ecran ou que l'onglet est cache.
    ===================================================================== */
 import * as THREE from './vendor/three/three.module.js';
@@ -26,7 +26,8 @@ export function start(canvas) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, .1, 100);
-  camera.position.set(0, 0, 9.4);
+  const Z = 10.2;   // recul : les arcs les plus hauts tiennent dans le cadre
+  camera.position.set(0, 0, Z);
   const globe = new THREE.Group();
   globe.rotation.x = .32;
   scene.add(globe);
@@ -34,6 +35,11 @@ export function start(canvas) {
 
   const light = () => document.body.classList.contains('light');
   const ink = () => new THREE.Color(light() ? '#1b2330' : '#c9d4e3');
+  /* liens entre projets : noirs en clair, presque blancs en sombre. Le brouillard, qui ne touche
+     qu'eux, les fond dans le decor au dos du globe pour que la face avant reste lisible. */
+  const linkInk = () => new THREE.Color(light() ? '#0b0d12' : '#eef3fa');
+  const back = () => new THREE.Color(light() ? '#5f7299' : '#56709f');
+  scene.fog = new THREE.Fog(back(), 1, 2);
 
   const fib = (n, r) => {
     const out = [];
@@ -45,11 +51,11 @@ export function start(canvas) {
   };
 
   /* poussiere de points */
-  const dustMat = new THREE.PointsMaterial({ size: .022, color: ink(), transparent: true, opacity: .4, depthWrite: false });
+  const dustMat = new THREE.PointsMaterial({ size: .022, color: ink(), transparent: true, opacity: .4, depthWrite: false, fog: false });
   globe.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(fib(1400, R)), dustMat));
 
   /* meridiens et paralleles */
-  const gridMat = new THREE.LineBasicMaterial({ color: ink(), transparent: true, opacity: .07 });
+  const gridMat = new THREE.LineBasicMaterial({ color: ink(), transparent: true, opacity: .2, fog: false });
   const circle = (rr, y) => {
     const pts = [];
     for (let j = 0; j <= 72; j++) { const a = (j / 72) * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * rr, y, Math.sin(a) * rr)); }
@@ -66,19 +72,20 @@ export function start(canvas) {
   const nodes = items.map((it, i) => {
     const p = nodePos[order[i]];
     const col = new THREE.Color(it.c);
-    const m = new THREE.Mesh(nodeGeo, new THREE.MeshBasicMaterial({ color: col }));
-    const h = new THREE.Mesh(haloGeo, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .2, depthWrite: false }));
+    const m = new THREE.Mesh(nodeGeo, new THREE.MeshBasicMaterial({ color: col, fog: false }));
+    const h = new THREE.Mesh(haloGeo, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .2, depthWrite: false, fog: false }));
     m.position.copy(p); h.position.copy(p);
     m.userData.i = i;
     globe.add(m, h);
-    return { it, p, m, h, el: null };
+    return { it, p, m, h, el: null, w: 0, left: false };
   });
 
   /* arcs entre projets d'un meme domaine, avec un paquet qui circule */
   const arcs = [];
   const byColor = {};
   nodes.forEach(n => { (byColor[n.it.c] = byColor[n.it.c] || []).push(n); });
-  const pkGeo = new THREE.SphereGeometry(.032, 8, 6);
+  const pkGeo = new THREE.SphereGeometry(.036, 10, 8);
+  const linkMat = new THREE.MeshBasicMaterial({ color: linkInk() });
   Object.keys(byColor).forEach(c => {
     const left = byColor[c].slice(), list = [left.shift()], col = new THREE.Color(c);
     while (left.length) {
@@ -89,11 +96,11 @@ export function start(canvas) {
     }
     for (let k = 0; k < list.length - 1; k++) {
       const a = list[k].p, b = list[k + 1].p;
-      const mid = a.clone().add(b).multiplyScalar(.5).setLength(R * (1 + a.distanceTo(b) / (R * 2.4)));
+      const mid = a.clone().add(b).multiplyScalar(.5).setLength(R * (1 + a.distanceTo(b) / (R * 3.8)));
       const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
-      globe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(40)),
-        new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: .3 })));
-      const pk = new THREE.Mesh(pkGeo, new THREE.MeshBasicMaterial({ color: col }));
+      /* un tube fin et non une ligne : WebGL dessine toutes les lignes a 1 px, trop pale ici */
+      globe.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 36, .008, 5), linkMat));
+      const pk = new THREE.Mesh(pkGeo, new THREE.MeshBasicMaterial({ color: col, fog: false }));
       globe.add(pk);
       arcs.push({ curve, pk, t: (k * .37) % 1, v: .1 + ((k * 13) % 7) / 50 });
     }
@@ -119,7 +126,7 @@ export function start(canvas) {
   });
 
   /* glisser pour tourner */
-  let vx = 0, vy = 0, dragging = false, lx = 0, ly = 0, moved = 0, paused = false;
+  let vx = 0, vy = 0, dragging = false, lx = 0, ly = 0, moved = 0;
   const auto = reduce ? .0008 : .002;
   const clampX = x => Math.max(-1.1, Math.min(1.1, x));
   canvas.style.touchAction = 'pan-y';
@@ -167,30 +174,23 @@ export function start(canvas) {
     target = { y, x: clampX(Math.atan2(v.y, Math.hypot(v.x, v.z))) };
   }
 
-  /* pause / lecture */
-  const btn = fig.querySelector('[data-globe-pause]');
-  function setPaused(p) {
-    paused = p;
-    if (p) { vx = 0; vy = 0; target = null; }   // arret immediat, meme juste apres un glisser
-    if (!btn) return;
-    btn.setAttribute('aria-pressed', p ? 'true' : 'false');
-    btn.setAttribute('aria-label', p ? btn.dataset.play : btn.dataset.pause);
-    btn.classList.toggle('is-paused', p);
-  }
-  if (btn) { btn.hidden = false; btn.addEventListener('click', () => { setPaused(!paused); wake(); }); }
-  setPaused(false);
-
+  /* largeur des etiquettes : lue ici et non a chaque image, pour ne pas forcer de mise en page */
+  function measure() { nodes.forEach(n => { n.w = n.el.offsetWidth; }); }
+  if (document.fonts) document.fonts.ready.then(measure);
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.position.z = 9.4 / Math.min(1, camera.aspect);
+    camera.position.z = Z / Math.min(1, camera.aspect);
     camera.updateProjectionMatrix();
+    measure();
+    scene.fog.near = camera.position.z - R * .35;
+    scene.fog.far = camera.position.z + R * 1.05;
   }
   new ResizeObserver(() => { resize(); wake(); }).observe(canvas);
   resize();
-  new MutationObserver(() => { dustMat.color = ink(); gridMat.color = ink(); wake(); })
+  new MutationObserver(() => { dustMat.color = ink(); gridMat.color = ink(); linkMat.color = linkInk(); scene.fog.color = back(); wake(); })
     .observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
   let visible = true, raf = 0, prev = performance.now();
@@ -204,22 +204,25 @@ export function start(canvas) {
         globe.rotation.x += (target.x - globe.rotation.x) * .08;
       } else {
         vy *= .94; vx *= .9;
-        globe.rotation.y += vy + (paused || hover ? 0 : auto);
+        globe.rotation.y += vy + (hover ? 0 : auto);
         globe.rotation.x = clampX(globe.rotation.x + vx);
-        if (!paused) globe.rotation.x += (.32 - globe.rotation.x) * .004;   // en pause, plus aucun mouvement propre
+        globe.rotation.x += (.32 - globe.rotation.x) * .004;
       }
     }
-    if (!paused) arcs.forEach(a => { a.t = (a.t + a.v * dt) % 1; });
-    arcs.forEach(a => a.pk.position.copy(a.curve.getPoint(a.t)));
+    arcs.forEach(a => { a.t = (a.t + a.v * dt) % 1; a.pk.position.copy(a.curve.getPoint(a.t)); });
     globe.updateMatrixWorld();
     const w = canvas.clientWidth, h = canvas.clientHeight;
     nodes.forEach(n => {
       tmp.copy(n.p).applyMatrix4(globe.matrixWorld);
       const facing = tmp.clone().normalize().dot(camDir);
       const front = facing > .15;
-      n.h.scale.setScalar(n === hover || n === focused ? 2 : 1 + Math.sin(now / 520 + n.p.x * 3) * (paused ? 0 : .18));
+      n.h.scale.setScalar(n === hover || n === focused ? 2 : 1 + Math.sin(now / 520 + n.p.x * 3) * .18);
       tmp.project(camera);
-      n.el.style.transform = 'translate3d(' + ((tmp.x * .5 + .5) * w).toFixed(1) + 'px,' + ((-tmp.y * .5 + .5) * h).toFixed(1) + 'px,0)';
+      const x = (tmp.x * .5 + .5) * w;
+      /* un nom qui deborderait a droite passe a gauche de son point (18 px de marge avant le retour) */
+      const left = x > w / 2 && x + n.w > w + (n.left ? -18 : 0);
+      if (left !== n.left) { n.left = left; n.el.classList.toggle('is-left', left); }
+      n.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + ((-tmp.y * .5 + .5) * h).toFixed(1) + 'px,0)' + (left ? ' translateX(calc(-100% + 22px))' : '');
       n.el.style.opacity = front ? Math.min(1, (facing - .15) * 3.4).toFixed(2) : '0';
       n.el.tabIndex = front ? 0 : -1;
       n.el.classList.toggle('is-back', !front);

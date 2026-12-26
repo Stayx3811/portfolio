@@ -1,8 +1,9 @@
 <?php
-/* Chaines d'interface de cyber.php, une table par langue. Les fiches
-   elles-memes ne sont pas traduites : celles de l'OWASP restent en
-   anglais, les notes de Yanis en francais (voir data/build_cyber.php).
-   Une cle ajoutee ici doit l'etre dans les six langues. */
+/* Chaines d'interface de cyber.php, une table par langue. Les fiches de
+   l'OWASP sont en anglais, avec une traduction dans data/cyber/fr/ que la
+   version francaise du site propose (cles tr_* et in_tr, en 'fr' seulement).
+   Les notes de Yanis sont en francais (voir data/build_cyber.php).
+   Toute autre cle ajoutee ici doit l'etre dans les six langues. */
 
 return [
 'fr' => [
@@ -37,6 +38,10 @@ return [
     'src'        => ['owasp' => 'Fiche OWASP', 'patt' => 'Concept', 'hub' => 'Catégorie'],
     'in_en'      => 'Fiche en anglais, reprise de l\'OWASP.',
     'in_fr'      => '',
+    'in_tr'      => 'Traduction automatique et non officielle de la fiche OWASP. En cas de doute, la version anglaise fait foi.',
+    'tr_on'      => 'Traduire en français',
+    'tr_off'     => 'Revenir à l\'anglais',
+    'tr_all'     => 'Tout traduire en français',
     'related'    => 'Fiches liées',
     'graph'      => 'Vue graphe',
     'graph_alt'  => 'Le graphe relie %1$d fiches par %2$d liens. La liste des fiches donne accès aux mêmes pages.',

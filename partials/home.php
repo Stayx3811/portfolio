@@ -56,7 +56,7 @@ render_nav(true);
         <a class="btn btn--solid" href="#projets"><?= e($T['hero_cta3']) ?><?= icon('arrow-down') ?></a>
         <a class="btn btn--ghost" href="#contact"><?= e($T['hero_cta']) ?></a>
       </div>
-      <p class="hero__place"><?= papicon('map-pin') ?><?= e($T['hero_place']) ?></p>
+      <p class="hero__place"><?= papicon('map-pin') ?><?= place_links($T) ?></p>
     </div>
 
     <?php /* globe 3D des projets (assets/js/hero3d.js) : a faire tourner a la souris ou au doigt */ ?>
@@ -64,7 +64,6 @@ render_nav(true);
       <canvas class="globe__cv" data-hero3d role="img" aria-label="<?= e($T['globe_label']) ?>"></canvas>
       <div class="globe__labels" data-globe-labels></div>
       <figcaption class="globe__hint"><?= e($T['globe_hint']) ?></figcaption>
-      <button type="button" class="globe__pause" data-globe-pause hidden data-pause="<?= e($T['globe_pause']) ?>" data-play="<?= e($T['globe_play']) ?>" aria-label="<?= e($T['globe_pause']) ?>" aria-pressed="false"><?= icon('pause') ?><?= icon('play') ?></button>
       <script type="application/json" data-globe-data><?= json_encode($GLOBE, $JSON) ?></script>
     </figure>
   </div>

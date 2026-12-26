@@ -27,7 +27,8 @@ return [
 
   'hero_lead' => 'Studente al terzo anno del BUT Reti e Telecomunicazioni, indirizzo Cybersicurezza, all\'IUT di Valence (Francia). In apprendistato presso AMGCOM.',
   'hero_status' => 'Apprendista presso AMGCOM',
-  'hero_place' => 'Valence · Bourg-en-Bresse, Francia',
+  'hero_place' => 'Valence · Lyon · Bourg-en-Bresse, Francia',
+  'place_map' => 'Vedi %s su Google Maps',
   'hero_cta' => 'Contattami',
   'hero_cta2' => 'Vedi il progetto AURA',
   'hero_cta3' => 'Vedi i miei progetti',
@@ -50,8 +51,6 @@ return [
   'p3d_open' => 'Apri il progetto',
   'globe_label' => 'Globo dei miei progetti, si ruota con il mouse',
   'globe_hint' => 'Ruota il globo. Ogni punto con un nome apre un progetto.',
-  'globe_pause' => 'Metti in pausa il globo',
-  'globe_play' => 'Riprendi la rotazione del globo',
   /* refonte du 2026-12-25 */
   'aura_steps' => [
     [0, 'Il kit completo', 'Un Raspberry Pi, un\'antenna Wi-Fi e un server, collegati alla rete da sorvegliare.'],
@@ -123,9 +122,9 @@ return [
     'home' => 'Home',
     'tools' => 'I miei strumenti',
     'graph' => 'Grafo',
-    'notes' => 'Note',
     'loading' => 'Caricamento…',
-    'cyber_open' => 'Apri sul sito',
+    'cyber_fail' => 'La scheda non si è caricata. Controlla la connessione e riprova.',
+    'cyber_retry' => 'Riprova',
     'aura_open' => 'Leggi il progetto AURA',
     'aura_scrub' => 'Smonta la sonda',
     'term_welcome' => 'Digita help per vedere i comandi.',
@@ -313,7 +312,7 @@ return [
   'f_honeypot' => 'Lascia vuoto questo campo',
   'f_noturnstile' => 'La protezione anti-bot non è ancora configurata: scrivi direttamente a contact@yanislameche.fr.',
   'contact_mail' => 'contact@yanislameche.fr',
-  'contact_place' => 'Bourg-en-Bresse · Valence, Francia',
+  'contact_place' => 'Bourg-en-Bresse · Lyon · Valence, Francia',
 
   'footer_legal' => 'Note legali e privacy (in inglese)',
   'footer_legal_url' => 'legal-notice.php',
@@ -335,5 +334,5 @@ return [
   'p_kind' => ['but' => 'Progetto del BUT', 'perso' => 'Progetto personale'],
   'p_notfound' => 'Questo progetto non esiste o è stato spostato.',
   'p_nophoto' => 'Foto in arrivo',
-  'p_ai' => 'Illustrazione generata con l\'IA',
+  'p_shop' => 'Dove acquistare i componenti',
 ];

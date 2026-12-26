@@ -62,7 +62,7 @@ render_nav(false);
 
   <figure class="proj__hero wrap<?= empty($p['img']) ? ' proj__hero--cover' : '' ?>" data-reveal-img>
     <?= project_media($p, '', false) ?>
-    <?php $hasImg = project_has_img($p); if (!$hasImg || !empty($p['ai'])): ?><figcaption><?= e($T[$hasImg ? 'p_ai' : 'p_nophoto']) ?></figcaption><?php endif; ?>
+    <?php if (!project_has_img($p)): ?><figcaption><?= e($T['p_nophoto']) ?></figcaption><?php endif; ?>
   </figure>
 
   <div class="proj__body wrap">
@@ -90,6 +90,15 @@ render_nav(false);
             <li><a href="<?= e($url) ?>" target="_blank" rel="noopener"><?= e($L ? $le : $lf) ?><?= icon('arrow-up-right') ?></a></li>
           <?php endforeach; ?>
         </ul>
+      <?php endif; ?>
+      <?php if (!empty($p['shop'])): ?>
+        <h2 class="sub__title"><?= e($T['p_shop']) ?></h2>
+        <dl class="proj__shop">
+          <?php foreach ($p['shop'] as [$item, $shops]): ?>
+            <dt><?= e($item) ?></dt>
+            <dd><?php foreach ($shops as [$shop, $url]): ?><a href="<?= e($url) ?>" target="_blank" rel="noopener nofollow"><?= e($shop) ?><?= icon('arrow-up-right') ?></a><?php endforeach; ?></dd>
+          <?php endforeach; ?>
+        </dl>
       <?php endif; ?>
     </aside>
   </div>

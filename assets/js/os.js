@@ -10,6 +10,8 @@
   'use strict';
   const doc = document, body = doc.body;
   const SRC = doc.currentScript ? doc.currentScript.src : location.href;
+  /* meme ?v= que os.js : sans lui, le navigateur garde l'ancien globe apres une mise en ligne */
+  const GLOBE_SRC = new URL('hero3d.js' + new URL(SRC).search, SRC).href;
   const dataEl = doc.getElementById('os-data');
   if (!dataEl) return;
   const D = JSON.parse(dataEl.textContent);
@@ -81,7 +83,7 @@
   /* le module du globe et three.js passent dans le cache HTTP : l'app Globe s'ouvre sans attendre */
   function prefetchGlobe() {
     if (!window.fetch) return Promise.resolve();
-    return Promise.all(['hero3d.js', 'vendor/three/three.module.js', 'vendor/three/three.core.js']
+    return Promise.all([GLOBE_SRC, 'vendor/three/three.module.js', 'vendor/three/three.core.js']
       .map(u => fetch(new URL(u, SRC).href, { credentials: 'same-origin' }).then(r => r.blob()).catch(() => null)));
   }
   const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -726,7 +728,8 @@
         + '<p class="fd__sum">' + esc(p.d) + '</p>'
         + (p.st ? '<ul class="fd__chips">' + p.st.split(' · ').map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>' : '')
         + '<a class="btn-os" href="' + esc(p.u) + '"' + tab + '>' + esc(O.open_full) + svg('arrow') + '</a>'
-        + (p.ai ? '<p class="fd__ai">' + esc(D.ai) + '</p>' : '') + '</div>';
+        + (p.sh ? '<div class="fd__shop"><h3>' + esc(D.shop) + '</h3><ul>' + p.sh.map(([name, shops]) => '<li><span>' + esc(name) + '</span>'
+          + shops.map(([shop, url]) => '<a href="' + esc(url) + '" target="_blank" rel="noopener nofollow">' + esc(shop) + svg('arrow') + '</a>').join('') + '</li>').join('') + '</ul></div>' : '') + '</div>';
       detail.scrollTop = 0;
       detail.focus({ preventScroll: true });
     }
@@ -782,23 +785,43 @@
   }
   function initObsidian(root, opts) {
     const C = D.cyber, tree = $('[data-ob-tree]', root), note = $('[data-ob-note]', root), q = $('[data-ob-q]', root);
-    const ext = $('[data-ob-ext]', root), graphBox = $('[data-ob-graph]', root), cv = $('[data-ob-canvas]', root);
+    const graphBox = $('[data-ob-graph]', root), cv = $('[data-ob-canvas]', root);
     const cache = new Map();
-    let current = '', sim = null;
+    let current = '', sim = null, fr = !!C.fr;
+    /* titres dans la langue choisie : ceux des fiches traduites changent avec l'interrupteur */
+    C.nodes.forEach(n => { if (!n.o) n.o = n.t; });
+    const sw = $('[data-cy-tr]', root);
+    function titles() {
+      C.nodes.forEach(n => { n.t = fr && n.f ? n.f : n.o; });
+      if (sw) sw.setAttribute('aria-checked', String(fr));
+      buildTree();
+      if (sim) sim.wake();
+    }
+    function translate(on) {
+      fr = C.fr = on;
+      titles();
+      const v = ob.dataset.view;
+      if (current) { load(current); if (v === 'list' || v === 'graph') setView(v); }
+      else fetch('cyber.php?fr=' + (on ? 1 : 0), { credentials: 'same-origin' }).catch(() => {}); /* choix garde dans la session */
+    }
     function buildTree() {
       const f = norm(q.value.trim());
       tree.innerHTML = Object.keys(C.cats).map(cat => {
-        const ns = C.nodes.filter(n => n.c === cat && (!f || norm(n.t).includes(f)));
+        const ns = C.nodes.filter(n => n.c === cat && (!f || norm(n.t + ' ' + n.o).includes(f)));
         if (!ns.length) return '';
         return '<div class="ob__cat"><button type="button" aria-expanded="true">' + svg('chev') + esc(C.cats[cat]) + '</button><ul>'
           + ns.map(n => '<li><button type="button" class="ob__n" data-id="' + esc(n.id) + '"' + (n.id === current ? ' aria-current="true"' : '') + '>' + esc(n.t) + '</button></li>').join('')
           + '</ul></div>';
       }).join('');
     }
+    const ob = $('[data-ob]', root);
+    /* 'list' n'existe qu'en largeur telephone (os.css) : ailleurs la liste est toujours a gauche */
     function setView(v) {
+      ob.dataset.view = v;
       $$('[data-ob-view]', root).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.obView === v)));
       graphBox.hidden = v !== 'graph';
       note.hidden = v === 'graph';
+      if (v === 'list') { const mark = tree.querySelector('[aria-current="true"]'); if (mark) mark.scrollIntoView({ block: 'center' }); }
       if (v === 'graph') { if (!sim) sim = graph(cv, C, id => { setView('note'); load(id); }); else sim.wake(); }
     }
     async function load(id) {
@@ -807,23 +830,24 @@
       const mark = tree.querySelector('[aria-current="true"]');
       if (mark) mark.scrollIntoView({ block: 'nearest' });
       setView('note');
-      ext.href = noteUrl(id);
       note.innerHTML = '<p class="ob__loading">' + esc(O.loading) + '</p>';
       try {
-        let res = cache.get(id);
+        const key = id + (fr ? '|fr' : '');
+        let res = cache.get(key);
         if (!res) {
-          const r = await fetch(noteUrl(id, '&part=1'), { headers: { Accept: 'application/json' }, credentials: 'same-origin' });
+          const r = await fetch(noteUrl(id, '&part=1' + (D.lang === 'fr' ? '&fr=' + (fr ? 1 : 0) : '')), { headers: { Accept: 'application/json' }, credentials: 'same-origin' });
           if (!r.ok) throw new Error(String(r.status));
           res = await r.json();
-          cache.set(id, res);
+          cache.set(key, res);
         }
-        if (current !== id) return;
+        if (current !== id || key !== id + (fr ? '|fr' : '')) return;
         note.innerHTML = res.html; /* HTML produit par cyber.php a partir des fiches du site */
         note.scrollTop = 0;
         const h = $('h1', note);
         if (h) h.focus({ preventScroll: true });
       } catch (e) {
-        if (current === id) note.innerHTML = '<p><a href="' + esc(noteUrl(id)) + '" target="_blank" rel="noopener">' + esc(O.cyber_open) + '</a></p>';
+        /* la fiche reste dans l'app : on dit ce qui se passe et on propose de recommencer */
+        if (current === id) note.innerHTML = '<div class="ob__fail" role="alert"><span>' + esc(O.cyber_fail) + '</span><button type="button" data-ob-retry>' + esc(O.cyber_retry) + '</button></div>';
       }
     }
     tree.addEventListener('click', e => {
@@ -839,10 +863,12 @@
     note.addEventListener('click', e => {
       const a = e.target.closest('a[data-note]');
       if (a) { e.preventDefault(); load(a.dataset.note); return; }
+      if (e.target.closest('[data-ob-retry]')) { load(current); return; }
+      if (e.target.closest('[data-cy-tr]')) { e.preventDefault(); translate(!fr); return; }
       const cp = e.target.closest('[data-cy-copy]');
       if (cp && current) {
         e.preventDefault();
-        fetch(noteUrl(current, '&raw=1'), { credentials: 'same-origin' })
+        fetch(noteUrl(current, '&raw=1' + (fr ? '&fr=1' : '')), { credentials: 'same-origin' })
           .then(r => r.text())
           .then(t => navigator.clipboard.writeText(t))
           .then(() => { cp.classList.add('is-done'); setTimeout(() => cp.classList.remove('is-done'), 1600); })
@@ -851,7 +877,9 @@
     });
     $$('[data-ob-view]', root).forEach(b => b.addEventListener('click', () => setView(b.dataset.obView)));
     q.addEventListener('input', buildTree);
-    buildTree();
+    if (sw) sw.addEventListener('click', () => translate(!fr));
+    titles();
+    if (ob.clientWidth && ob.clientWidth <= 560) setView('list');
     const args = o => { if (o.note) load(o.note); };
     args(opts);
     return { args, destroy: () => { if (sim) sim.destroy(); } };
@@ -929,8 +957,17 @@
       ctx.font = (11.5 / scale) + 'px "Instrument Sans", system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillStyle = light ? '#2a2a2a' : '#e4e4e4';
-      N.forEach((p, i) => {
-        if (i === hover || (hn && hn.has(i)) || (hover < 0 && p.deg >= 6)) ctx.fillText(p.n.t, p.x, p.y - rad(p) - 4 / scale);
+      /* un nom qui en recouvrirait un autre n'est pas dessine : categories d'abord,
+         puis les fiches les plus liees ; au survol, tous les voisins sont nommes */
+      const put = [], hub = p => p.n.id.startsWith('hub-');
+      N.map((p, i) => i).sort((a, b) => hub(N[b]) - hub(N[a]) || N[b].deg - N[a].deg).forEach(i => {
+        const p = N[i], y = p.y - rad(p) - 4 / scale;
+        if (hover >= 0) { if (i === hover || hn.has(i)) ctx.fillText(p.n.t, p.x, y); return; }
+        if (!(W < 480 ? hub(p) : p.deg >= 6)) return;
+        const w = ctx.measureText(p.n.t).width / 2 + 3 / scale, h = 14 / scale;
+        if (put.some(q => Math.abs(q[0] - p.x) < q[2] + w && Math.abs(q[1] - y) < h)) return;
+        put.push([p.x, y, w]);
+        ctx.fillText(p.n.t, p.x, y);
       });
     }
     function loop() { tick(); draw(); raf = (alpha > .02 || drag >= 0) ? requestAnimationFrame(loop) : 0; }
@@ -1054,7 +1091,7 @@
     const cv = $('[data-hero3d]', root);
     if (!cv) return null;
     let dead = false;
-    (globeMod || (globeMod = import(new URL('hero3d.js', SRC).href)))
+    (globeMod || (globeMod = import(GLOBE_SRC)))
       .then(m => { if (!dead && doc.contains(cv)) m.start(cv); })
       .catch(() => { const h = $('.gl__hint', root); if (h) h.textContent = O.loading; });
     /* a la fermeture : rendre le contexte WebGL, sinon chaque reouverture en ajoute un */

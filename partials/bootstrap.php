@@ -110,6 +110,20 @@ function asset(string $path): string
     return $path . (is_file($f) ? '?v=' . filemtime($f) : '');
 }
 
+/** Villes affichees, dans l'ordre de hero_place : la requete Google Maps ne depend pas de la langue. */
+const PLACES = ['Valence, Drôme', 'Lyon', 'Bourg-en-Bresse'];
+
+/** « Valence · Lyon · Bourg-en-Bresse » : chaque ville mene a Google Maps. */
+function place_links(array $t): string
+{
+    $out = [];
+    foreach (explode(' · ', $t['hero_place']) as $i => $city) {
+        $q = PLACES[$i] ?? $city;
+        $out[] = '<a href="https://www.google.com/maps/search/?api=1&amp;query=' . rawurlencode($q) . '" target="_blank" rel="noopener" title="' . e(sprintf($t['place_map'], $city)) . '">' . e($city) . '</a>';
+    }
+    return implode('<span aria-hidden="true">·</span>', $out);
+}
+
 /** Balise <img> avec dimensions reelles (pas de saut de mise en page). */
 function img_tag(?string $path, string $alt, string $class = '', bool $lazy = true, string $sizes = ''): string
 {

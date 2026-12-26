@@ -91,6 +91,7 @@ body.light .cy-btn--main{color:#fff}
 .cy-ib:hover{background:var(--cy-p2);color:var(--cy-tx)}
 .cy-ib .ico{width:16px;height:16px}
 .cy-side__graph{display:none}
+.cy-btn--tr .ico,.cy-side__tr .ico{color:var(--cy-ac)}
 
 /* ---------- note ---------- */
 .cy-note{min-width:0;max-width:78ch;width:100%;margin-inline:auto;padding-bottom:40px;transition:opacity .15s}

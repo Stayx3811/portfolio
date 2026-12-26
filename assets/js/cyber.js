@@ -82,7 +82,7 @@
         var shown = 0;
         var groupHit = q !== '' && norm(g.querySelector('.cy-group__t a').textContent).indexOf(q) !== -1;
         g.querySelectorAll('[data-cy-item]').forEach(function (a) {
-          var ok = q === '' || groupHit || norm(a.textContent).indexOf(q) !== -1;
+          var ok = q === '' || groupHit || norm(a.textContent + ' ' + (a.getAttribute('data-alt') || '')).indexOf(q) !== -1;
           a.parentNode.hidden = !ok;
           if (ok) shown++;
         });
@@ -150,6 +150,13 @@
     if (id === current) return;
     if (id && byId[id]) openNote(id, false, location.hash);
     else location.reload();
+  });
+
+  /* ---------------- traduction : lien classique, on lui donne seulement la fiche ouverte ----------------
+     le serveur garde le choix en session et rend toutes les fiches, la liste et le graphe en francais */
+  root.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('.cy-side [data-cy-tr]') : null;
+    if (a) a.setAttribute('href', 'cyber.php?' + (current ? 'note=' + encodeURIComponent(current) + '&' : '') + a.getAttribute('href').match(/fr=[01]/)[0]);
   });
 
   /* ---------------- copier en markdown ---------------- */

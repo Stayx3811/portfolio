@@ -27,7 +27,8 @@ return [
 
   'hero_lead' => 'Student im dritten Jahr des BUT Netzwerke und Telekommunikation, Schwerpunkt Cybersicherheit, am IUT Valence (Frankreich). Duales Studium bei AMGCOM.',
   'hero_status' => 'Dual bei AMGCOM',
-  'hero_place' => 'Valence · Bourg-en-Bresse, Frankreich',
+  'hero_place' => 'Valence · Lyon · Bourg-en-Bresse, Frankreich',
+  'place_map' => '%s auf Google Maps ansehen',
   'hero_cta' => 'Kontakt aufnehmen',
   'hero_cta2' => 'Projekt AURA ansehen',
   'hero_cta3' => 'Meine Projekte ansehen',
@@ -50,8 +51,6 @@ return [
   'p3d_open' => 'Projekt öffnen',
   'globe_label' => 'Globus meiner Projekte, mit der Maus drehbar',
   'globe_hint' => 'Dreh den Globus. Jeder benannte Punkt öffnet ein Projekt.',
-  'globe_pause' => 'Globus anhalten',
-  'globe_play' => 'Drehung des Globus fortsetzen',
   /* refonte du 2026-12-25 */
   'aura_steps' => [
     [0, 'Das komplette Set', 'Ein Raspberry Pi, eine WLAN-Antenne und ein Server, angeschlossen an das zu überwachende Netz.'],
@@ -123,9 +122,9 @@ return [
     'home' => 'Start',
     'tools' => 'Meine Werkzeuge',
     'graph' => 'Graph',
-    'notes' => 'Notizen',
     'loading' => 'Wird geladen…',
-    'cyber_open' => 'Auf der Website öffnen',
+    'cyber_fail' => 'Die Notiz wurde nicht geladen. Prüfe deine Verbindung und versuche es erneut.',
+    'cyber_retry' => 'Erneut versuchen',
     'aura_open' => 'Das Projekt AURA lesen',
     'aura_scrub' => 'Die Sonde zerlegen',
     'term_welcome' => 'Geben Sie help ein, um die Befehle zu sehen.',
@@ -313,7 +312,7 @@ return [
   'f_honeypot' => 'Dieses Feld leer lassen',
   'f_noturnstile' => 'Der Bot-Schutz ist noch nicht eingerichtet: Bitte schreib direkt an contact@yanislameche.fr.',
   'contact_mail' => 'contact@yanislameche.fr',
-  'contact_place' => 'Bourg-en-Bresse · Valence, Frankreich',
+  'contact_place' => 'Bourg-en-Bresse · Lyon · Valence, Frankreich',
 
   'footer_legal' => 'Impressum und Datenschutz (auf Englisch)',
   'footer_legal_url' => 'legal-notice.php',
@@ -335,5 +334,5 @@ return [
   'p_kind' => ['but' => 'BUT-Projekt', 'perso' => 'Privates Projekt'],
   'p_notfound' => 'Dieses Projekt gibt es nicht oder es ist umgezogen.',
   'p_nophoto' => 'Fotos folgen',
-  'p_ai' => 'KI-generierte Illustration',
+  'p_shop' => 'Wo es die Hardware gibt',
 ];

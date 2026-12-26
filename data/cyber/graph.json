@@ -7,7 +7,8 @@
             "source": "owasp",
             "category": "auth",
             "words": 5357,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+            "title_fr": "Authentification"
         },
         {
             "id": "authorization",
@@ -15,7 +16,8 @@
             "source": "owasp",
             "category": "auth",
             "words": 4281,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+            "title_fr": "Autorisation"
         },
         {
             "id": "password-storage",
@@ -23,7 +25,8 @@
             "source": "owasp",
             "category": "auth",
             "words": 3030,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+            "title_fr": "Stockage des mots de passe"
         },
         {
             "id": "multifactor-authentication",
@@ -31,7 +34,8 @@
             "source": "owasp",
             "category": "auth",
             "words": 4942,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html",
+            "title_fr": "Authentification multifacteur"
         },
         {
             "id": "forgot-password",
@@ -39,7 +43,8 @@
             "source": "owasp",
             "category": "auth",
             "words": 1388,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html",
+            "title_fr": "Mot de passe oublié"
         },
         {
             "id": "credential-stuffing-prevention",
@@ -47,7 +52,8 @@
             "source": "owasp",
             "category": "auth",
             "words": 2584,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html",
+            "title_fr": "Prévention du bourrage d'identifiants"
         },
         {
             "id": "input-validation",
@@ -55,7 +61,8 @@
             "source": "owasp",
             "category": "injection",
             "words": 2709,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+            "title_fr": "Validation des entrées"
         },
         {
             "id": "injection-prevention",
@@ -63,7 +70,8 @@
             "source": "owasp",
             "category": "injection",
             "words": 3040,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html",
+            "title_fr": "Prévention des injections"
         },
         {
             "id": "sql-injection-prevention",
@@ -71,7 +79,8 @@
             "source": "owasp",
             "category": "injection",
             "words": 2764,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+            "title_fr": "Prévention des injections SQL"
         },
         {
             "id": "os-command-injection-defense",
@@ -79,7 +88,8 @@
             "source": "owasp",
             "category": "injection",
             "words": 1608,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html",
+            "title_fr": "Défense contre l'injection de commandes système"
         },
         {
             "id": "ldap-injection-prevention",
@@ -87,7 +97,8 @@
             "source": "owasp",
             "category": "injection",
             "words": 1246,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/LDAP_Injection_Prevention_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/LDAP_Injection_Prevention_Cheat_Sheet.html",
+            "title_fr": "Prévention des injections LDAP"
         },
         {
             "id": "nosql-security",
@@ -95,7 +106,8 @@
             "source": "owasp",
             "category": "injection",
             "words": 1008,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/NoSQL_Security_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/NoSQL_Security_Cheat_Sheet.html",
+            "title_fr": "Sécurité NoSQL"
         },
         {
             "id": "server-side-request-forgery-prevention",
@@ -103,7 +115,8 @@
             "source": "owasp",
             "category": "injection",
             "words": 3366,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+            "title_fr": "Prévention des SSRF"
         },
         {
             "id": "xml-external-entity-prevention",
@@ -111,7 +124,8 @@
             "source": "owasp",
             "category": "injection",
             "words": 4942,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html",
+            "title_fr": "Prévention des entités externes XML (XXE)"
         },
         {
             "id": "file-upload",
@@ -119,7 +133,8 @@
             "source": "owasp",
             "category": "injection",
             "words": 1802,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html",
+            "title_fr": "Envoi de fichiers"
         },
         {
             "id": "cross-site-scripting-prevention",
@@ -127,7 +142,8 @@
             "source": "owasp",
             "category": "web",
             "words": 4172,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+            "title_fr": "Prévention des XSS"
         },
         {
             "id": "content-security-policy",
@@ -135,7 +151,8 @@
             "source": "owasp",
             "category": "web",
             "words": 2507,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html",
+            "title_fr": "Content Security Policy"
         },
         {
             "id": "cross-site-request-forgery-prevention",
@@ -143,7 +160,8 @@
             "source": "owasp",
             "category": "web",
             "words": 9419,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+            "title_fr": "Prévention des CSRF"
         },
         {
             "id": "html5-security",
@@ -151,7 +169,8 @@
             "source": "owasp",
             "category": "web",
             "words": 2305,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html",
+            "title_fr": "Sécurité HTML5"
         },
         {
             "id": "http-strict-transport-security",
@@ -159,7 +178,8 @@
             "source": "owasp",
             "category": "web",
             "words": 562,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html",
+            "title_fr": "HTTP Strict Transport Security (HSTS)"
         },
         {
             "id": "unvalidated-redirects-and-forwards",
@@ -167,7 +187,8 @@
             "source": "owasp",
             "category": "web",
             "words": 1066,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html",
+            "title_fr": "Redirections et transferts non validés"
         },
         {
             "id": "websocket-security",
@@ -175,7 +196,8 @@
             "source": "owasp",
             "category": "web",
             "words": 1524,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet.html",
+            "title_fr": "Sécurité WebSocket"
         },
         {
             "id": "database-security",
@@ -183,7 +205,8 @@
             "source": "owasp",
             "category": "infra",
             "words": 1157,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html",
+            "title_fr": "Sécurité des bases de données"
         },
         {
             "id": "docker-security",
@@ -191,7 +214,8 @@
             "source": "owasp",
             "category": "infra",
             "words": 2913,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html",
+            "title_fr": "Sécurité Docker"
         },
         {
             "id": "kubernetes-security",
@@ -199,7 +223,8 @@
             "source": "owasp",
             "category": "infra",
             "words": 9443,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Kubernetes_Security_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Kubernetes_Security_Cheat_Sheet.html",
+            "title_fr": "Sécurité Kubernetes"
         },
         {
             "id": "secure-cloud-architecture",
@@ -207,7 +232,8 @@
             "source": "owasp",
             "category": "infra",
             "words": 4004,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Cloud_Architecture_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Cloud_Architecture_Cheat_Sheet.html",
+            "title_fr": "Architecture cloud sécurisée"
         },
         {
             "id": "key-management",
@@ -215,7 +241,8 @@
             "source": "owasp",
             "category": "infra",
             "words": 3468,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html",
+            "title_fr": "Gestion des clés"
         },
         {
             "id": "denial-of-service",
@@ -223,7 +250,8 @@
             "source": "owasp",
             "category": "infra",
             "words": 2073,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html",
+            "title_fr": "Déni de service"
         },
         {
             "id": "php-configuration",
@@ -231,7 +259,8 @@
             "source": "owasp",
             "category": "infra",
             "words": 535,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/PHP_Configuration_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/PHP_Configuration_Cheat_Sheet.html",
+            "title_fr": "Configuration de PHP"
         },
         {
             "id": "threat-modeling",
@@ -239,7 +268,8 @@
             "source": "owasp",
             "category": "method",
             "words": 2602,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+            "title_fr": "Modélisation des menaces"
         },
         {
             "id": "attack-surface-analysis",
@@ -247,7 +277,8 @@
             "source": "owasp",
             "category": "method",
             "words": 2146,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html",
+            "title_fr": "Analyse de la surface d'attaque"
         },
         {
             "id": "logging-vocabulary",
@@ -255,7 +286,8 @@
             "source": "owasp",
             "category": "method",
             "words": 4525,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Vocabulary_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Vocabulary_Cheat_Sheet.html",
+            "title_fr": "Vocabulaire de journalisation"
         },
         {
             "id": "vulnerable-dependency-management",
@@ -263,7 +295,8 @@
             "source": "owasp",
             "category": "method",
             "words": 2358,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html",
+            "title_fr": "Gestion des dépendances vulnérables"
         },
         {
             "id": "vulnerability-disclosure",
@@ -271,7 +304,8 @@
             "source": "owasp",
             "category": "method",
             "words": 3726,
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html"
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html",
+            "title_fr": "Divulgation de vulnérabilités"
         },
         {
             "id": "patt-sql-injection",

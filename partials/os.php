@@ -42,13 +42,13 @@ foreach ($PROJECTS as $slug => $p) {
     $PJ[] = [
         's' => $slug, 't' => $p['title'][$L], 'd' => $p['summary'][$L], 'k' => $p['kind'], 'c' => $p['cat'],
         'p' => $p['period'][$L], 'code' => $p['kind'] === 'but' ? ($p['code'] ?? '') : '', 'i' => $img, 'th' => $th,
-        'u' => project_url($slug, $lang), 'ai' => !empty($p['ai']), 'live' => ($p['status'] ?? '') === 'live',
+        'u' => project_url($slug, $lang), 'sh' => $p['shop'] ?? null, 'live' => ($p['status'] ?? '') === 'live',
         'st' => implode(' · ', array_map(fn($s) => is_array($s) ? $s[$L] : $s, $p['stack'] ?? [])),
     ];
 }
 /* fiches cyber : titres et liens du graphe (le contenu est demande a cyber.php?part=1) */
 $G = json_decode((string)@file_get_contents(__DIR__ . '/../data/cyber/graph.json'), true) ?: ['nodes' => [], 'links' => []];
-$CYN = array_map(fn($n) => ['id' => $n['id'], 't' => $n['title'], 'c' => $n['category'] ?? '', 's' => $n['source'] ?? ''], $G['nodes']);
+$CYN = array_map(fn($n) => ['id' => $n['id'], 't' => $n['title'], 'c' => $n['category'] ?? '', 's' => $n['source'] ?? ''] + ($lang === 'fr' && isset($n['title_fr']) ? ['f' => $n['title_fr']] : []), $G['nodes']);
 $CYL = array_map(fn($l) => [$l['source'], $l['target']], $G['links']);
 /* globe : meme format que l'accueil */
 $short = static fn(string $t) => trim(preg_split('/\s*[:,(]\s*/u', $t)[0]);
@@ -60,8 +60,8 @@ foreach ($PROJECTS as $slug => $p) {
 $DATA = [
     'lang' => $lang, 'locale' => $T['html_lang'], 'os' => $O, 'projects' => $PJ,
     'cats' => $T['proj_cats'], 'kinds' => $T['proj_filters'], 'colors' => $CAT_COLORS,
-    'cyber' => ['nodes' => $CYN, 'links' => $CYL, 'cats' => $C['cats']],
-    'whoami' => $T['hero_lead'], 'ai' => $T['p_ai'], 'osUrls' => array_combine(array_keys(LANGS), array_map($osUrl, array_keys(LANGS))),
+    'cyber' => ['nodes' => $CYN, 'links' => $CYL, 'cats' => $C['cats'], 'fr' => $lang === 'fr' && !empty($_SESSION['cy_fr'])],
+    'whoami' => $T['hero_lead'], 'shop' => $T['p_shop'], 'osUrls' => array_combine(array_keys(LANGS), array_map($osUrl, array_keys(LANGS))),
     'classic' => LANGS[$lang][1], 'login' => 'login.php',
 ];
 /* icone de chaque app, facon macOS : tuile en degrade (--t en haut, --b en bas, dans os.css), glyphe
@@ -88,14 +88,15 @@ $APP_ICON = [
 /* Dock du bureau : apps, puis apres le separateur le terminal et les deux liens (espace prive, site classique) */
 $DOCK = ['projets', 'moi', 'skills', 'cyber', 'parcours', 'contact', 'globe', 'aura', 'wish'];
 $appIcon = static fn(string $id, string $extra = '') => '<span class="appicon appicon--' . $id . ($extra !== '' ? ' ' . $extra : '') . '" aria-hidden="true">' . $APP_ICON[$id] . '</span>';
-/* une case du Dock : icone, point des apps ouvertes, nom court dessous, nom complet en infobulle s'il est different */
+/* une case du Dock : icone, bulle avec le nom de l'app au-dessus, point des apps ouvertes dessous.
+   Le nom court sous l'icone ne sert qu'aux ecrans tactiles, qui n'ont pas de survol (os.css). */
 $dockApp = static function (string $id, string $href = '') use ($O, $appIcon): string {
     $full = $O['apps'][$id]; $short = $O['short'][$id];
-    $tip = $id === 'dash' ? $O['dash_note'] : ($full !== $short ? $full : '');
     $label = $id === 'dash' ? $full . ' : ' . $O['dash_note'] : $full;
-    $in = '<span class="dock__ic">' . $appIcon($id) . '<span class="dock__dot" aria-hidden="true"></span></span>'
+    $in = '<span class="dock__ic">' . $appIcon($id) . '</span>'
         . '<span class="dock__name" aria-hidden="true">' . e($short) . '</span>'
-        . ($tip !== '' ? '<span class="dock__tip" aria-hidden="true">' . e($tip) . '</span>' : '');
+        . '<span class="dock__dot" aria-hidden="true"></span>'
+        . '<span class="dock__tip" aria-hidden="true">' . e($full) . '</span>';
     return $href !== ''
         ? '<a class="dock__app" href="' . e($href) . '" aria-label="' . e($label) . '">' . $in . '</a>'
         : '<button type="button" class="dock__app" data-open="' . e($id) . '" data-dock-app="' . e($id) . '" aria-label="' . e($label) . '">' . $in . '</button>';
@@ -110,7 +111,7 @@ $thumbs = array_values(array_unique(array_filter(array_column($PJ, 'th'))));
 $DATA['preload'] = [
     'common' => array_merge(['assets/img/projets/aura/pitch-square.webp', 'assets/img/me/yanis-profil-sm.webp', 'assets/img/tools/si-obsidian.svg'], $thumbs),
     'desktop' => ['assets/img/os/wall-desk.webp', 'assets/img/projets/aura/demontage/grand/000.webp'],
-    'mobile' => ['assets/img/os/wall-night-m.webp', 'assets/img/os/wall-day-m.webp', 'assets/img/projets/aura/demontage/petit/000.webp'],
+    'mobile' => ['assets/img/os/wall-phone.webp', 'assets/img/projets/aura/demontage/petit/000.webp'],
 ];
 ?>
 <!DOCTYPE html>
@@ -371,11 +372,11 @@ $iosApp = static function (string $id) use ($O, $appIcon, $lang): string {
       <div>
         <h2 class="me__name">Yanis Lameche</h2>
         <p class="me__lead"><?= e($T['hero_lead']) ?></p>
-        <p class="me__place"><?= icon('map-pin') ?><?= e($T['hero_place']) ?></p>
+        <p class="me__place"><?= icon('map-pin') ?><?= place_links($T) ?></p>
         <p class="me__links">
-          <a href="mailto:<?= e($T['contact_mail']) ?>"><?= icon('mail') ?><?= e($T['contact_mail']) ?></a>
-          <a href="https://www.linkedin.com/in/yanis-lameche" target="_blank" rel="noopener"><?= icon('linkedin') ?>LinkedIn</a>
-          <a href="https://github.com/Stayx3811" target="_blank" rel="noopener"><?= icon('github') ?>GitHub</a>
+          <a class="is-mail" href="mailto:<?= e($T['contact_mail']) ?>"><?= icon('mail') ?><?= e($T['contact_mail']) ?></a>
+          <a class="is-in" href="https://www.linkedin.com/in/yanis-lameche" target="_blank" rel="noopener"><?= icon('linkedin') ?>LinkedIn</a>
+          <a class="is-gh" href="https://github.com/Stayx3811" target="_blank" rel="noopener"><?= icon('github') ?>GitHub</a>
         </p>
       </div>
     </div>
@@ -434,13 +435,14 @@ $iosApp = static function (string $id) use ($O, $appIcon, $lang): string {
   <div class="ob" data-ob>
     <aside class="ob__side">
       <label class="ob__search"><?= icon('search') ?><span class="sr-only"><?= e($C['search']) ?></span><input type="search" placeholder="<?= e($C['search']) ?>" data-ob-q></label>
-      <nav class="ob__tree" data-ob-tree aria-label="<?= e($C['list_label']) ?>"></nav>
+<?php if ($lang === 'fr'): ?>      <button type="button" class="ob__tr" role="switch" aria-checked="false" data-cy-tr><?= icon('languages') ?><span><?= e($C['tr_all']) ?></span><i aria-hidden="true"></i></button>
+<?php endif; ?>      <nav class="ob__tree" data-ob-tree aria-label="<?= e($C['list_label']) ?>"></nav>
     </aside>
     <div class="ob__main">
       <div class="ob__tabs">
-        <button type="button" data-ob-view="note" aria-pressed="true"><?= icon('book-open') ?><?= e($O['notes']) ?></button>
+        <button type="button" data-ob-view="list" aria-pressed="false"><?= icon('list') ?><?= e($C['tab_list']) ?></button>
+        <button type="button" data-ob-view="note" aria-pressed="true"><?= icon('book-open') ?><?= e($C['tab_note']) ?></button>
         <button type="button" data-ob-view="graph" aria-pressed="false"><?= icon('share-2') ?><?= e($O['graph']) ?></button>
-        <a class="ob__ext" href="<?= e(page_url('cyber.php', $lang)) ?>" target="_blank" rel="noopener" data-ob-ext><?= e($O['cyber_open']) ?><?= icon('arrow-up-right') ?></a>
       </div>
       <article class="ob__note" data-ob-note tabindex="-1">
         <h1><?= e($C['home_title']) ?></h1>
@@ -511,7 +513,6 @@ $iosApp = static function (string $id) use ($O, $appIcon, $lang): string {
     <canvas class="gl__cv" data-hero3d role="img" aria-label="<?= e($T['globe_label']) ?>"></canvas>
     <div class="globe__labels" data-globe-labels></div>
     <figcaption class="gl__hint"><?= e($T['globe_hint']) ?></figcaption>
-    <button type="button" class="globe__pause" data-globe-pause hidden data-pause="<?= e($T['globe_pause']) ?>" data-play="<?= e($T['globe_play']) ?>" aria-label="<?= e($T['globe_pause']) ?>" aria-pressed="false"><?= icon('pause') ?><?= icon('play') ?></button>
     <script type="application/json" data-globe-data nonce="<?= e($CSP_NONCE) ?>"><?= json_encode($GLOBE, $JSON) ?></script>
   </figure>
 </template>

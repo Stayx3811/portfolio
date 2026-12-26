@@ -214,7 +214,7 @@ function outside_fences(string $md, callable $fn): string
     $outLines = [];
     $fence = null;
     foreach (explode("\n", $md) as $line) {
-        if (preg_match('/^\s*(`{3,}|~{3,})/', $line, $m)) {
+        if (preg_match('/^\s*(`{3,}+(?!.*`)|~{3,})/', $line, $m)) {
             if ($fence === null) { $fence = $m[1][0]; }
             elseif ($m[1][0] === $fence) { $fence = null; }
             $outLines[] = $line;
@@ -340,7 +340,7 @@ file_put_contents($out . '/graph.json', json_encode($graph, JSON_UNESCAPED_UNICO
 /* garde-fou : rien d'autre que du markdown et l'index dans la sortie */
 foreach (scandir($out) as $f) {
     if ($f[0] === '.') continue;
-    if (!preg_match('/^(graph\.json|[a-z0-9-]+\.md)$/', $f)) { fwrite(STDERR, "Fichier inattendu dans data/cyber : $f\n"); exit(1); }
+    if (!preg_match('/^(graph\.json|fr|[a-z0-9-]+\.md)$/', $f)) { fwrite(STDERR, "Fichier inattendu dans data/cyber : $f\n"); exit(1); }
 }
 
 $by = array_count_values(array_column($nodes, 'source'));
@@ -348,3 +348,6 @@ $ty = array_count_values(array_column($links, 'type'));
 printf("%d noeuds (owasp %d, patt %d, hub %d), %d liens (ref %d, category %d, mitigates %d)\n",
     count($nodes), $by['owasp'] ?? 0, $by['patt'] ?? 0, $by['hub'] ?? 0,
     count($links), $ty['ref'] ?? 0, $ty['category'] ?? 0, $ty['mitigates'] ?? 0);
+
+/* titres et controle des traductions (data/cyber/fr/) */
+require __DIR__ . '/build_cyber_fr.php';
