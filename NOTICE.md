@@ -41,4 +41,9 @@ Bricolage Grotesque, Instrument Sans, Geist and Geist Mono are under the SIL Ope
 
 ## Project images (`assets/img/projets/`)
 
-The diagrams (`schema*.webp`) are drawn for this site from my own project documents, without IP addresses. The screenshots and photos come from my projects; addresses, names and contact details are blurred or cropped out. Films, applications and brands visible on the TV photos belong to their owners.
+The diagrams (`schema*.webp`) are drawn for this site from my own project documents, without IP addresses. The screenshots and photos come from my projects, except the Switch photos listed below; addresses, names and contact details are blurred or cropped out. `deal-sniper/note.webp` shows the real program scoring three sample listings. Films, applications and brands visible on the TV photos belong to their owners.
+
+The photos in `modding-switch/switch-ouverte.webp`, `modding-switch/switch-ouverte-en.webp` and `modding-switch/rp2040.webp` come from Wikimedia Commons. They show a standard Switch and an RP2040 chip, not my own console. I cropped them and added labels. These three files are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), not under the MIT License:
+
+- [Innenleben der Nintendo Switch 20230405 HOF09139 RAW-Export.png](https://commons.wikimedia.org/wiki/File:Innenleben_der_Nintendo_Switch_20230405_HOF09139_RAW-Export.png), PantheraLeo1359531, CC BY 4.0
+- [RP2040.jpg](https://commons.wikimedia.org/wiki/File:RP2040.jpg), Phiarc, CC BY-SA 4.0
