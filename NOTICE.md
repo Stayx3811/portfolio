@@ -36,4 +36,9 @@ Bricolage Grotesque, Instrument Sans, Geist and Geist Mono are under the SIL Ope
 - Papicons in `assets/img/papicons/`: MIT License, © 2025 Association Papillon. The license is in that folder.
 - Tool logos in `assets/img/tools/`: [Simple Icons](https://simpleicons.org/) (CC0 1.0) and [devicon](https://devicon.dev/) (MIT License, © 2015 konpa). The MobaXterm and T3 Code icons come from the installed applications.
 - School, company and software logos in `assets/img/brands/`, `assets/img/oss/` and `assets/img/tools/` are trademarks of their owners. They only name the schools, employers and tools I mention.
+- Shop logos in `assets/img/shops/`: the Amazon one is drawn from [Simple Icons](https://simpleicons.org/) (CC0 1.0), the others come from the shops' own websites. They are trademarks of their owners and only show where each link leads.
 - The product photos in `assets/img/wish/` belong to their manufacturers or shops and only identify the items on my wish list.
+
+## Project images (`assets/img/projets/`)
+
+The diagrams (`schema*.webp`) are drawn for this site from my own project documents, without IP addresses. The screenshots and photos come from my projects; addresses, names and contact details are blurred or cropped out. Films, applications and brands visible on the TV photos belong to their owners.

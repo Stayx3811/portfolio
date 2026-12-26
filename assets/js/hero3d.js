@@ -106,6 +106,10 @@ export function start(canvas) {
     }
   });
 
+  /* ouvrir un projet : la page hote peut prendre la main (le bureau l'ouvre dans l'app Projets),
+     sinon le lien est suivi */
+  const claimed = it => !canvas.dispatchEvent(new CustomEvent('globe:open', { bubbles: true, cancelable: true, detail: it }));
+
   /* etiquettes HTML */
   let hover = null, focused = null, target = null;
   labelsBox.textContent = '';
@@ -117,6 +121,10 @@ export function start(canvas) {
     const dot = document.createElement('span'); dot.className = 'globe__dot'; dot.setAttribute('aria-hidden', 'true');
     const txt = document.createElement('span'); txt.className = 'globe__txt'; txt.textContent = n.it.t;
     a.append(dot, txt);
+    a.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (claimed(n.it)) e.preventDefault();
+    });
     a.addEventListener('focus', () => { focused = n; spinTo(n); wake(); });
     a.addEventListener('blur', () => { if (focused === n) { focused = null; target = null; } });
     a.addEventListener('mouseenter', () => setHover(n));
@@ -145,7 +153,7 @@ export function start(canvas) {
   canvas.addEventListener('pointerup', e => {
     if (!dragging) return;
     dragging = false; fig.classList.remove('is-drag');
-    if (moved < 6) { pick(e); if (hover) location.href = hover.it.u; }
+    if (moved < 6) { pick(e); if (hover && !claimed(hover.it)) location.href = hover.it.u; }
   });
   canvas.addEventListener('pointercancel', () => { dragging = false; fig.classList.remove('is-drag'); });
   canvas.addEventListener('pointerleave', () => { if (!dragging) setHover(null); });

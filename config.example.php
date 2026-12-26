@@ -15,9 +15,10 @@ return [
     'secret_key' => '1x0000000000000000000000000000000AA',
 
     // Boite qui recoit les messages du formulaire
-    'recipient'  => 'boite-de-reception@example.com',
+    'recipient'  => 'boite@example.com',
 
-    // Domaine du site, et adresse d'expedition qui doit lui appartenir
+    // Domaine du site, et adresse d'expedition qui doit lui appartenir.
+    // Laisser mail_from vide si la boite ci-dessus est deja sur ce domaine.
     'domain'     => 'yanislameche.fr',
-    'mail_from'  => 'contact@yanislameche.fr',
+    'mail_from'  => '',
 ];

@@ -27,7 +27,7 @@ $GARDER = [
   'Introduction to Cybersecurity', 'Cisco', 'Google', 'SecNumacadémie', 'PIX',
   'IUT de Valence · Université Grenoble Alpes', 'Université Grenoble Alpes',
   'Renault Dacia · Groupe Bernard, Bourg-en-Bresse', 'Lycée Joseph-Marie Carriat · Bourg-en-Bresse',
-  'contact@yanislameche.fr', 'legal-notice.php', 'S5 – S6', 'S3 – S4', 'S1 – S2', '2024 – 2027', '2021 – 2024',
+  'legal-notice.php', 'S5 – S6', 'S3 – S4', 'S1 – S2', '2024 – 2027', '2021 – 2024',
   'Name', 'Links', 'E-Mail', 'Link', 'Mail',
   /* outils, plugins et skills cites dans « Ma facon de travailler » et « Logiciels libres » */
   'Obsidian Git', 'Smart Connections', 'Omnisearch', 'Mermaid', 'Linter',
@@ -93,7 +93,7 @@ function controler_interface(array $en, array $tr, string $code, array $garder):
 
 function controler_projets(array $base, array $tr, string $code): array {
     $err = [];
-    $champs = ['title', 'summary', 'period', 'role', 'story', 'links', 'stack'];
+    $champs = ['title', 'summary', 'period', 'role', 'story', 'links', 'stack', 'gallery'];
     foreach (array_diff_key($tr, $base) as $slug => $_) $err[] = "FAIL projet-inconnu $code $slug";
     foreach ($base as $slug => $p) {
         if (!isset($tr[$slug])) { $err[] = "FAIL projet-manquant $code $slug"; continue; }
@@ -112,6 +112,9 @@ function controler_projets(array $base, array $tr, string $code): array {
         foreach ($p['stack'] as $i => $outil) {
             if (is_array($outil) && empty($o['stack'][$i])) $err[] = "FAIL outil $code $slug.stack.$i « {$outil[1]} »";
         }
+        $caps = count(array_filter($p['gallery'] ?? [], fn($g) => is_array($g) && isset($g['cap'])));
+        $capsTr = count(array_filter($o['gallery'] ?? [], fn($c) => trim((string) $c) !== ''));
+        if ($capsTr !== $caps) $err[] = "FAIL legendes $code $slug : $capsTr au lieu de $caps";
         foreach ($p['links'] as $i => $lien) {
             $domaine = strpos($lien[1], ' ') === false && strpos($lien[1], '.') !== false;
             if (!$domaine && empty($o['links'][$i])) $err[] = "FAIL lien $code $slug.links.$i";
@@ -125,6 +128,12 @@ function tout_controler(string $racine, array $codes, array $garder, array $cogn
     $i18n = require $racine . '/data/i18n.php';
     $projets = require $racine . '/data/projects.php';
     $err = [];
+    /* chaque image citee par un projet doit exister, version anglaise d'un schema comprise */
+    foreach ($projets as $slug => $p) {
+        $images = [$p['img'] ?? ''];
+        foreach ($p['gallery'] ?? [] as $g) array_push($images, ...(array) (is_array($g) ? $g['src'] : $g));
+        foreach (array_filter($images) as $f) if (!is_file($racine . '/' . $f)) $err[] = "FAIL image $slug : $f absente";
+    }
     foreach (glob($racine . '/data/i18n_*.php') as $f) {
         $c = substr(basename($f, '.php'), 5);
         if (!preg_match('/^[a-z]{2,3}$/', $c)) continue; /* copies du type « i18n_es (1).php » : pas une langue */
@@ -155,6 +164,7 @@ if (in_array('--self-test', $argv, true)) {
         'chinois en latin'    => function ($c, $t, $p) { if ($c === 'zh') $t['skip'] = 'Tiao dao zhengwen'; return [$t, $p]; },
         'paragraphe en moins' => function ($c, $t, $p) { if ($c === 'es') array_pop($p['aura']['story']); return [$t, $p]; },
         'projet absent'       => function ($c, $t, $p) { if ($c === 'zh') unset($p['nvr']); return [$t, $p]; },
+        'legende en moins'    => function ($c, $t, $p) { if ($c === 'de') array_pop($p['retro-rf']['gallery']); return [$t, $p]; },
         'outil non traduit'   => function ($c, $t, $p) { if ($c === 'it') unset($p['modding-switch']['stack'][2]); return [$t, $p]; },
     ];
     /* Temoin : l'etat reel. Un cas ne prouve quelque chose que s'il ajoute des echecs. */

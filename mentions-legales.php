@@ -116,7 +116,7 @@ footer a{color:var(--accent2)}
     <dl class="lgdl">
       <dt>Éditeur</dt><dd>Yanis Lameche, personne physique</dd>
       <dt>Statut</dt><dd>Étudiant en BUT Réseaux &amp; Télécommunications, parcours cybersécurité</dd>
-      <dt>Contact</dt><dd><a href="mailto:contact@yanislameche.fr">contact@yanislameche.fr</a></dd>
+      <dt>Contact</dt><dd><a href="./?app=contact">Formulaire de contact</a></dd>
       <dt>Directeur de la publication</dt><dd>Yanis Lameche</dd>
     </dl>
     <p class="lgnote">Ce site est édité <b>à titre non professionnel</b> : il présente un
@@ -173,7 +173,7 @@ footer a{color:var(--accent2)}
     <p>Conformément au règlement (UE) 2016/679 et à la loi « Informatique et Libertés »,
       vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation,
       d'opposition et de portabilité sur les données vous concernant. Pour l'exercer,
-      écrivez à <a href="mailto:contact@yanislameche.fr">contact@yanislameche.fr</a> ;
+      passez par le <a href="./?app=contact">formulaire de contact</a> ;
       une réponse vous sera apportée dans un délai d'un mois.</p>
     <p>Si la réponse ne vous satisfait pas, vous pouvez introduire une réclamation
       auprès de la <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener">CNIL</a>.</p>
@@ -213,7 +213,7 @@ footer a{color:var(--accent2)}
   <section>
     <h2>Signalement</h2>
     <p>Une erreur, un contenu à corriger ou une difficulté d'accès à une information ?
-      Écrivez à <a href="mailto:contact@yanislameche.fr">contact@yanislameche.fr</a>,
+      Signalez-la avec le <a href="./?app=contact">formulaire de contact</a>,
       la correction sera apportée dans les meilleurs délais.</p>
   </section>
 </main>

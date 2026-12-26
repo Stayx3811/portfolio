@@ -687,6 +687,26 @@
   }
 
   /* ------------------------------------------------------------------
+     Image d'un projet en grand. <dialog> fournit le calque, le focus et
+     Echap. Sur telephone, un schema garde une taille lisible et defile.
+     ------------------------------------------------------------------ */
+  let zoomBox;
+  function zoomImg([src, w, h, cap]) {
+    if (!zoomBox) {
+      zoomBox = document.createElement('dialog');
+      zoomBox.className = 'zoom';
+      zoomBox.addEventListener('click', e => { if (!e.target.closest('img')) zoomBox.close(); });
+      zoomBox.addEventListener('keydown', e => e.stopPropagation()); /* Echap ferme l'image, pas la fenetre dessous */
+      addEventListener('popstate', () => { if (zoomBox.open) zoomBox.close(); });
+      body.appendChild(zoomBox);
+    }
+    zoomBox.setAttribute('aria-label', cap || D.pj.gallery);
+    zoomBox.innerHTML = '<div class="zoom__v' + (w > h * 1.25 ? ' is-pan' : '') + '" tabindex="0"><img src="' + esc(src) + '" alt="" width="' + w + '" height="' + h + '" style="--w:' + w + 'px"></div>'
+      + (cap ? '<p>' + esc(cap) + '</p>' : '') + '<button type="button" class="zoom__x" aria-label="' + esc(D.pj.close) + '" autofocus>' + svg('x') + '</button>';
+    zoomBox.showModal();
+  }
+
+  /* ------------------------------------------------------------------
      App Projets (Finder)
      ------------------------------------------------------------------ */
   const kindLabel = p => p.k === 'but' ? (D.kinds.but + (p.code ? ' · ' + p.code : '')) : D.kinds.perso;
@@ -721,15 +741,33 @@
       detail.hidden = false;
       back.disabled = false;
       title.textContent = p.t;
-      const tab = isMobile() ? '' : ' target="_blank" rel="noopener"';
-      detail.innerHTML = (p.i ? '<img class="fd__hero" src="' + esc(p.i) + '" alt="" decoding="async">' : '')
-        + '<div class="fd__in" style="--cc:' + D.colors[p.c] + '"><h2 class="fd__dt">' + esc(p.t) + '</h2>'
-        + '<p class="fd__meta"><span><i></i>' + esc(D.cats[p.c] || '') + '</span><span>' + esc(kindLabel(p)) + '</span><span>' + esc(p.p) + '</span></p>'
-        + '<p class="fd__sum">' + esc(p.d) + '</p>'
-        + (p.st ? '<ul class="fd__chips">' + p.st.split(' · ').map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>' : '')
-        + '<a class="btn-os" href="' + esc(p.u) + '"' + tab + '>' + esc(O.open_full) + svg('arrow') + '</a>'
-        + (p.sh ? '<div class="fd__shop"><h3>' + esc(D.shop) + '</h3><ul>' + p.sh.map(([name, shops]) => '<li><span>' + esc(name) + '</span>'
-          + shops.map(([shop, url]) => '<a href="' + esc(url) + '" target="_blank" rel="noopener nofollow">' + esc(shop) + svg('arrow') + '</a>').join('') + '</li>').join('') + '</ul></div>' : '') + '</div>';
+      const L = D.pj, story = p.y.slice(), learned = story.length > 2 ? story.pop() : '';
+      const ext = (href, label, rel, logo) => '<a href="' + esc(href) + '" target="_blank" rel="noopener' + (rel || '') + '">' + (logo ? '<img class="shopi" src="' + esc(logo) + '" alt="" width="96" height="96">' : '') + esc(label) + svg('arrow') + '</a>';
+      const pic = ([src, w, h], lazy) => '<img src="' + esc(src) + '" alt=""' + (w ? ' width="' + w + '" height="' + h + '"' : '') + (lazy ? ' loading="lazy"' : '') + ' decoding="async">';
+      const nb = s => esc(s).replace(/ ([:;?!»])/g, '&nbsp;$1'); /* la ponctuation double ne passe pas seule a la ligne */
+      const sec = (label, html) => '<section class="fd__sec"><h3>' + esc(label) + '</h3>' + html + '</section>';
+      /* projet voisin dans la liste affichee ; un projet ouvert hors du filtre suit la liste entiere */
+      let near = list();
+      if (!near.includes(p)) near = D.projects;
+      const at = near.indexOf(p), step = (d, label, cls) => {
+        const n = near[(at + d + near.length) % near.length];
+        return '<button type="button" class="fd__step ' + cls + '" data-p="' + esc(n.s) + '"><span>' + esc(label) + '</span><strong>' + esc(n.t) + '</strong></button>';
+      };
+      detail.innerHTML = '<div class="fd__in" style="--cc:' + D.colors[p.c] + '">'
+        + (p.i ? '<figure class="fd__hero' + (p.i[1] < p.i[2] * 1.2 ? ' is-tall' : '') + '">' + pic(p.i) + '</figure>' : '')
+        + '<h2 class="fd__dt">' + nb(p.t) + '</h2>'
+        + '<p class="fd__meta"><span><i></i>' + esc(D.cats[p.c] || '') + '</span><span>' + esc(kindLabel(p)) + '</span></p>'
+        + '<p class="fd__sum">' + nb(p.d) + '</p>'
+        + '<dl class="fd__facts"><div><dt>' + esc(L.period) + '</dt><dd>' + esc(p.p) + '</dd></div><div><dt>' + esc(L.role) + '</dt><dd>' + esc(p.ro) + '</dd></div>'
+        + '<div><dt>' + esc(L.status) + '</dt><dd>' + (p.live ? '<i class="fd__live"></i>' : '') + esc(p.live ? L.live : L.done) + '</dd></div></dl>'
+        + sec(L.story, '<div class="fd__story">' + story.map(x => '<p>' + nb(x) + '</p>').join('') + '</div>'
+          + (learned ? '<div class="fd__learned"><strong>' + esc(L.learned) + '</strong><p>' + nb(learned) + '</p></div>' : ''))
+        + (p.g.length ? sec(L.gallery, '<div class="fd__pics">' + p.g.map((g, i) => '<figure' + (g[4] ? ' class="is-wide"' : '') + '><button type="button" class="fd__zoom" data-z="' + i + '" aria-label="' + esc(L.zoom + (g[3] ? ' : ' + g[3] : ' ' + (i + 1))) + '">'
+          + pic(g, true) + '</button>' + (g[3] ? '<figcaption>' + nb(g[3]) + '</figcaption>' : '') + '</figure>').join('') + '</div>') : '')
+        + (p.st ? sec(L.stack, '<ul class="fd__chips">' + p.st.split(' · ').map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>') : '')
+        + (p.ln.length ? sec(L.links, '<p class="fd__links">' + p.ln.map(([label, url]) => ext(url, label)).join('') + '</p>') : '')
+        + (p.sh ? sec(L.shop, '<ul class="fd__shop">' + p.sh.map(([name, shops]) => '<li><span>' + esc(name) + '</span>' + shops.map(([shop, url, logo]) => ext(url, shop, ' nofollow', logo)).join('') + '</li>').join('') + '</ul>') : '')
+        + (near.length > 1 ? '<nav class="fd__steps">' + step(-1, L.prev, 'is-prev') + step(1, L.next, 'is-next') + '</nav>' : '') + '</div>';
       detail.scrollTop = 0;
       detail.focus({ preventScroll: true });
     }
@@ -746,8 +784,9 @@
       if (t) t.focus({ preventScroll: false });
     }
     root.addEventListener('click', e => {
-      const k = e.target.closest('[data-f-kind]'), c = e.target.closest('[data-f-cat]'), t = e.target.closest('[data-p]');
-      if (k) { st.kind = k.dataset.fKind; if (st.open) hide(); render(); }
+      const k = e.target.closest('[data-f-kind]'), c = e.target.closest('[data-f-cat]'), t = e.target.closest('[data-p]'), z = e.target.closest('[data-z]');
+      if (z) zoomImg(D.projects.find(x => x.s === st.open).g[+z.dataset.z]);
+      else if (k) { st.kind = k.dataset.fKind; if (st.open) hide(); render(); }
       else if (c) { st.cat = st.cat === c.dataset.fCat ? '' : c.dataset.fCat; if (st.open) hide(); render(); }
       else if (t) show(t.dataset.p);
     });
@@ -1057,6 +1096,8 @@
         if (!ok && !bad) bad = f;
       });
       if (bad) { bad.focus(); say(bad.validationMessage, 'err'); return; }
+      const tok = $('[name="cf-turnstile-response"]', form);
+      if (ts && !(tok && tok.value)) { say(form.dataset.msgCaptcha, 'err'); return; }
       btn.disabled = true;
       label.textContent = form.dataset.msgSending;
       say('', null);
@@ -1091,6 +1132,7 @@
     const cv = $('[data-hero3d]', root);
     if (!cv) return null;
     let dead = false;
+    root.addEventListener('globe:open', e => { e.preventDefault(); open('projets', { project: e.detail.s }); });
     (globeMod || (globeMod = import(GLOBE_SRC)))
       .then(m => { if (!dead && doc.contains(cv)) m.start(cv); })
       .catch(() => { const h = $('.gl__hint', root); if (h) h.textContent = O.loading; });

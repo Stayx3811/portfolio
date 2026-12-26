@@ -89,7 +89,7 @@ footer a{color:var(--accent2)}
     <dl class="lgdl">
       <dt>Publisher</dt><dd>Yanis Lameche, private individual</dd>
       <dt>Status</dt><dd>Student, BUT in Networks &amp; Telecommunications, cybersecurity track</dd>
-      <dt>Contact</dt><dd><a href="mailto:contact@yanislameche.fr">contact@yanislameche.fr</a></dd>
+      <dt>Contact</dt><dd><a href="./?lang=en&amp;app=contact">Contact form</a></dd>
       <dt>Publication director</dt><dd>Yanis Lameche</dd>
     </dl>
     <p class="lgnote">This site is published <b>on a non-professional basis</b>: it presents
@@ -142,8 +142,8 @@ footer a{color:var(--accent2)}
     <h3>Your rights</h3>
     <p>Under Regulation (EU) 2016/679 and the French Data Protection Act, you have the
       right to access, rectify, erase, restrict, object to and port the data concerning
-      you. To exercise it, write to
-      <a href="mailto:contact@yanislameche.fr">contact@yanislameche.fr</a>; you will
+      you. To exercise it, use the
+      <a href="./?lang=en&amp;app=contact">contact form</a>; you will
       receive an answer within one month.</p>
     <p>If the answer does not satisfy you, you may lodge a complaint with the French data
       protection authority,
@@ -182,7 +182,7 @@ footer a{color:var(--accent2)}
   <section>
     <h2>Reporting an issue</h2>
     <p>Spotted a mistake, something to correct, or trouble reaching a piece of information?
-      Write to <a href="mailto:contact@yanislameche.fr">contact@yanislameche.fr</a> and it
+      Report it through the <a href="./?lang=en&amp;app=contact">contact form</a> and it
       will be put right as soon as possible.</p>
   </section>
 </main>

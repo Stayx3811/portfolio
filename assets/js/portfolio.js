@@ -630,6 +630,8 @@
         if (!ok && !bad) bad = f;
       });
       if (bad) { bad.focus(); say(bad.validationMessage, 'err'); return; }
+      var tok = $('[name="cf-turnstile-response"]', form);
+      if (ts && !(tok && tok.value)) { say(form.dataset.msgCaptcha, 'err'); return; }
 
       btn.disabled = true;
       if (label) label.textContent = form.dataset.msgSending;

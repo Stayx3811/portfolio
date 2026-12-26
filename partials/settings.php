@@ -29,6 +29,6 @@ function site_settings(): array
         'secret_key' => '',                          // cle secrete Turnstile, reste sur le serveur
         'recipient'  => '',                          // boite qui recoit les messages
         'domain'     => 'yanislameche.fr',           // domaine attendu par Turnstile
-        'mail_from'  => 'contact@yanislameche.fr',   // expediteur, sur le domaine de l'hebergeur
+        'mail_from'  => '',                          // expediteur, sur le domaine de l'hebergeur ; vide : le destinataire
     ];
 }

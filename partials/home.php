@@ -447,7 +447,6 @@ render_nav(true);
       <h2 class="contact__title" id="contact-title"><?= e($T['contact_title']) ?></h2>
       <p class="sec__intro"><?= e($T['contact_intro']) ?></p>
       <ul class="contact__ways">
-        <li><a href="mailto:<?= e($T['contact_mail']) ?>"><?= papicon('mail') ?><?= e($T['contact_mail']) ?></a></li>
         <li><a href="https://www.linkedin.com/in/yanis-lameche" target="_blank" rel="noopener"><?= icon('linkedin') ?>LinkedIn</a></li>
         <li><a href="https://github.com/Stayx3811" target="_blank" rel="noopener"><?= icon('github') ?>GitHub</a></li>
         <li><span><?= papicon('map-pin') ?><?= e($T['contact_place']) ?></span></li>
@@ -455,7 +454,7 @@ render_nav(true);
     </div>
 
     <form class="form" action="process_contact.php" method="post" novalidate data-contact
-          data-msg-ok="<?= e($T['f_ok']) ?>" data-msg-err="<?= e($T['f_err']) ?>" data-msg-sending="<?= e($T['f_sending']) ?>">
+          data-msg-ok="<?= e($T['f_ok']) ?>" data-msg-err="<?= e($T['f_err']) ?>" data-msg-sending="<?= e($T['f_sending']) ?>" data-msg-captcha="<?= e($T['f_captcha']) ?>">
       <input type="hidden" name="csrf" value="<?= e($_SESSION['contact_csrf']) ?>">
       <input type="hidden" name="lang" value="<?= e($lang) ?>">
       <div class="form__hp" aria-hidden="true">

@@ -31,6 +31,9 @@ return [
     'Die Ordnerrechte folgen der AGDLP-Methode, und Benutzer sehen nur die Ordner, auf die sie Zugriff haben. Zwei Gruppenrichtlinien schränken Systemsteuerung und Papierkorb ein.',
     'Die Absicherung gehörte nicht zur Aufgabe: Die Windows-Firewall ist auf Servern und Routern deaktiviert. Im Produktivbetrieb dürften nur die nötigen Ports offen sein (DNS, DHCP, Kerberos, LDAP, SMB).',
   ],
+  'gallery' => [
+    'Die beiden Gebäude, ihre Abteilungen und die replizierenden Server.',
+  ],
 ],
 
 'infra-virtualisee' => [
@@ -42,6 +45,9 @@ return [
     'Ich habe vier Debian-VMs in der XCP-ng-Cloud des IUT aufgesetzt: ein Gateway als Firewall und Reverse Proxy, ein WordPress, ein Nextcloud und einen Backup-Server.',
     'Das Gateway routet zwischen dem WAN und dem internen Netz mit NAT über nftables. Den internen VMs habe ich bewusst den direkten Internetzugang genommen und verwalte sie über einen SSH-Sprung mit Schlüssel.',
     'Die Netzwerkkonfiguration ging bei jedem Neustart verloren, weil ifupdown und NetworkManager in Konflikt standen. Seitdem läuft bei mir nur noch ein Netzwerkmanager pro Maschine.',
+  ],
+  'gallery' => [
+    'Nur eine Maschine ist erreichbar, die anderen bleiben im internen Netz.',
   ],
 ],
 
@@ -57,6 +63,9 @@ return [
     'Einiges hat gehakt. Windows hatte sich auf die falsche Platte installiert, die wir vergrößern und mit diskpart neu partitionieren mussten. Die automatische Eingabe in der noVNC-Konsole verlor bei AZERTY-Belegung die Großbuchstaben, also haben wir die Befehle von Hand getippt. Der Bastion-Host startete nicht mehr, bis wir die CPU-Einstellung der VM korrigiert hatten.',
     'Stand am 11. Dezember, dem Tag der Vorführung: Die beiden Controller replizieren, und die Freigaben sind von beiden Seiten des Tunnels erreichbar. Drei Punkte sind noch offen: der zweite DFS-Stamm (dynamisches RPC ist zwischen den Standorten gesperrt), die RSAT-Werkzeuge auf dem Bastion-Host mangels Internetzugang und die Snapshots der VMs. Ich habe einen Testplan Maschine für Maschine geschrieben, mit dem erwarteten Ergebnis jedes Befehls. Daran haben wir uns bei der Vorführung gehalten.',
   ],
+  'gallery' => [
+    'Zentrale und Filiale, verbunden über einen IPsec-Tunnel.',
+  ],
 ],
 
 'durcissement-linux' => [
@@ -70,6 +79,13 @@ return [
     'Im Netz verwirft die nftables-Firewall alles von außen, ohne zu antworten. Die SSH-Ports bleiben geschlossen und öffnen sich erst nach einer Port-Knocking-Sequenz. Diese Sequenz habe ich anschließend in einem tcpdump-Mitschnitt wiedergefunden: Sie wird im Klartext übertragen. Port-Knocking versteckt den Dienst, es authentifiziert ihn nicht, der SSH-Schlüssel bleibt dahinter also Pflicht.',
     'Der letzte Termin zentralisiert die Logs mit rsyslog, baut eine zweistufige OpenSSL-PKI mit Sperrung auf und sperrt Apache mit AppArmor ein. Das Apache-Profil, das die Aufgabe voraussetzte, gab es auf meinem Debian nicht. Ich habe es von Hand geschrieben.',
     'Die hostbasierte SSH-Authentifizierung hat mich an drei Details aufgehalten: Dateirechte, eine fehlende Datei auf einem der Ziele und die IP-Adresse, die zusätzlich zum Namen eingetragen werden muss, wenn die DNS-Auflösung abgeschaltet ist. Jede Falle steht in einer Notiz, mit dem Befehl, der sie behebt.',
+  ],
+  'gallery' => [
+    'Proxy und Bastion filtern alles, was von außen kommt.',
+    'Das knockd-Protokoll: Die richtige Portfolge öffnet SSH, eine andere schließt es.',
+    'Mit Schlüssel klappt die Verbindung. Ohne wird sie abgelehnt.',
+    'AppArmor aktiv: Aus Apache heraus kann ein Skript weder schreiben noch Befehle ausführen.',
+    'Der Webserver antwortet über TLS 1.3, mit einem Zertifikat der eigenen Labor-CA.',
   ],
 ],
 
@@ -85,6 +101,12 @@ return [
     'Zwei Störungen haben Zeit gekostet. Die Centreon-VM bekam hinter dem Switch keine Adresse mehr: Ich habe ihr eine feste IP gegeben. Die Prüfungen liefen nach einer Uhrabweichung von einer Stunde nicht mehr: Die Dienste mussten neu gestartet werden.',
     'In Wireshark ist die SNMP-v2c-Community im Klartext lesbar. Im Produktivbetrieb braucht es SNMPv3 mit Authentifizierung und Verschlüsselung sowie eine Liste erlaubter Adressen. Dashboard und Mail-Benachrichtigungen waren optional, ich habe sie nicht umgesetzt.',
   ],
+  'gallery' => [
+    'Nagios: Zustand der Rechner. Der Windows-Client antwortet nicht.',
+    'Die Karte der überwachten Rechner.',
+    'Centreon: Ein verdächtiger SNMP-Zugriff löst einen kritischen Alarm aus.',
+    'Der NCPA-Agent unter Windows: Festplatte, Speicher und Prozessor.',
+  ],
 ],
 
 'audit-ipbx' => [
@@ -98,6 +120,12 @@ return [
     'Die Standardpasswörter waren stark, und fail2ban lief bereits. Für die Vorführung haben wir ein Testkonto absichtlich geschwächt. Sein vierstelliges Geheimnis fällt sofort, ein Wörterbuchwort fällt beim ersten Versuch. Mit diesem Konto meldet sich ein Softphone an und ruft eine andere Nebenstelle an. Das zufällige Geheimnis mit 32 Zeichen hat allen drei Techniken standgehalten.',
     'Auf der Verteidigungsseite: überall starke Geheimnisse, anonyme Anrufe abgeschaltet, fail2ban wieder aktiv. Wir hatten nicht erwartet, dass das Stoppen des fail2ban-Jails es löscht: Wir mussten den ganzen Dienst neu starten, um es zurückzubekommen. Beim erneuten Test wird unsere Adresse beim ersten Versuch gesperrt.',
     'Den SIP-Port zu ändern schützt kaum: Ein Scan über mehrere Ports dauert ein paar Sekunden länger. svcrash haben wir nicht gestartet, es zielt auf den Scanner eines Dritten. Ohne Auftrag fällt das unter Artikel 323-1 des französischen Strafgesetzbuchs.',
+  ],
+  'gallery' => [
+    'svmap erkennt den FreePBX-Server, svwar findet darauf keine Nebenstelle.',
+    'fail2ban: 1592 Fehlversuche gezählt, eine Adresse gesperrt.',
+    'Die drei in FreePBX angelegten Testnebenstellen.',
+    'Ein SIP-Telefon im Gespräch während der Tests.',
   ],
 ],
 
@@ -113,6 +141,9 @@ return [
     'Das Skript verweigert den Start, wenn die SSH-Schlüssel nicht eingetragen sind oder die Umgebung schon existiert. Das Löschen lässt sich ohne Fehler wiederholen. Wir haben alles von einem frischen Klon des Repositorys aus nachgespielt. Für einen Teil des Codes haben wir Claude zum Schreiben und Gegenlesen genutzt, und das README sagt das.',
     'Die Dienste sind installiert, nicht konfiguriert: PostgreSQL lauscht nur auf localhost, und nginx zeigt seine Standardseite. Das steht in den Grenzen des README. Im selben Modul habe ich eine Azure-VM auf drei Arten bereitgestellt: über das Portal, über die Kommandozeile und mit einer Bicep-Vorlage.',
   ],
+  'gallery' => [
+    'Zwei identische Umgebungen, vom selben Skript aufgebaut.',
+  ],
 ],
 
 'wifi-avance' => [
@@ -127,6 +158,12 @@ return [
     'Beim UniFi ist kein Befehl zu tippen: Der Controller übernimmt den Access Point und schickt ihm seine Konfiguration. Unser Client handelte bei 80 MHz bis zu 866 Mb/s aus, gemessen haben wir nie mehr als 35 Mb/s. Die Grenze lag woanders als in der Funkstrecke. Wir haben sie nicht gefunden.',
     'Im Bericht nennen wir die Schwächen unserer Messungen: ein anderer Server von Termin zu Termin, nur eine Messung pro Punkt und eine Aufnahme der Nachbarnetze, die zu spät kam, während 31 Netze den Raum belegten. Würde ich das Praktikum wiederholen, finge ich mit dieser Aufnahme an, um einen freien Kanal zu wählen.',
   ],
+  'gallery' => [
+    'Der UniFi-Zugangspunkt, einer der beiden gemessenen.',
+    'Durchsatz und Signal je nach Abstand zum Zugangspunkt.',
+    'Der Durchsatz des PCs bricht ein, wenn das iPhone gleichzeitig sendet.',
+    'Ausgehandelter und gemessener Durchsatz, von 802.11b bis 802.11n.',
+  ],
 ],
 
 'pbx-yeastar' => [
@@ -139,6 +176,11 @@ return [
     'Ich habe Yeastar P-Series Software Edition in einer VMware-VM installiert. Die Anlage kommt mit einer festen Adresse, die nicht zum Büronetz passte. Ich habe das NAT-Netz von VMware an ihren Adressplan angepasst, statt das Firmennetz anzufassen.',
     'Nach der Aktivierung der Testlizenz habe ich die Nebenstellen angelegt und ein Softphone registriert, um zu testen, ohne Telefone im Betrieb anzufassen. Der SIP-Trunk des Anbieters registrierte sich nicht: Beim ersten Speichern hatte das Serverfeld einen alten Wert behalten. Außerdem muss die öffentliche Adresse des Standorts beim Anbieter eingetragen sein. Sonst registriert sich der Trunk, aber ausgehende Anrufe gehen nicht durch.',
     'Ein- und ausgehende Anrufe funktionieren, trotz NAT. Offen sind noch die Audioprüfung bei einem langen Anruf, die Tests von Sprachmenü, Warteschlange und Voicemail und danach der schriftliche Vergleich mit der bestehenden Lösung. Diese Arbeit ist die Grundlage meiner Abschlussarbeit im dualen Studium.',
+  ],
+  'gallery' => [
+    'Der Weg eines Anrufs, vom Softphone bis ins Telefonnetz.',
+    'Die fünf im Yeastar angelegten Nebenstellen.',
+    'MicroSIP, angemeldet auf Nebenstelle 1000.',
   ],
 ],
 
@@ -153,6 +195,10 @@ return [
     'Die Überwachung habe ich in Wazuh zusammengeführt, um die Logs von Firewall, WAF und SFTP zu korrelieren und die Integrität der Dateien zu überwachen.',
     'Ich habe gelernt, zuerst eine mehrschichtige Verteidigung zu entwerfen und dann die Werkzeuge auszuwählen.',
   ],
+  'gallery' => [
+    'Fünf getrennte DMZs hinter zwei redundanten Firewalls.',
+    'Die erlaubten Verbindungen und die Logs auf dem Weg zu Wazuh.',
+  ],
 ],
 
 'multi-sites' => [
@@ -166,6 +212,9 @@ return [
     'Die Tunnel kamen zwischen OPNsense und pfSense nicht zustande. In den Logs sah ich, dass beide nicht dasselbe Kennungsformat verwendeten; die Lösung war, die Peer-ID per IP-Adresse festzulegen.',
     'Seitdem beginne ich die Fehlersuche bei einem VPN mit den Logs.',
   ],
+  'gallery' => [
+    'Die Zentrale, die beiden Läden und der Fernzugang.',
+  ],
 ],
 
 'retro-rf' => [
@@ -177,6 +226,12 @@ return [
     'Zu zweit habe ich mit zwei ADALM-Pluto-SDR-Modulen das Signal einer 433-MHz-Fernbedienung mitgeschnitten, um es zu dekodieren und dann erneut zu senden.',
     'Nach dem Mitschnitt haben wir den Rahmen in Universal Radio Hacker demoduliert, um seinen Aufbau (Präambel, Adresse und Befehl) zu ermitteln, und ihn dann aus GNU Radio erneut gesendet.',
     'Das Senden klappte erst, als wir das EV1527-Protokoll des Bauteils einhielten: Die LED des Empfängers leuchtete auf. Ein fester Code lässt sich also beliebig oft wiederholen.',
+  ],
+  'gallery' => [
+    'Das Signal der Fernbedienung bei 433,92 MHz.',
+    'Das Telegramm der Taste D, in URH demoduliert.',
+    'Die Dekodierkette in GNU Radio.',
+    'Die Empfängerplatine mit ihren vier Relais.',
   ],
 ],
 
@@ -191,6 +246,12 @@ return [
     'Der größte Teil der Arbeit galt dem Anwendungsprotokoll, vom Frame-Format bis zur Fehlerbehandlung, und seiner UML-Modellierung. Ich habe gelernt, ein Protokoll zu entwerfen, bevor ich es programmiere.',
   ],
   'stack' => [4 => 'Serielle Verbindung'],
+  'gallery' => [
+    'Die Architektur: Briefkasten, Server und App.',
+    'Die Fernentriegelung, Nachricht für Nachricht.',
+    'Der Entwurf der Android-App.',
+    'Das Format der ausgetauschten Nachrichten.',
+  ],
 ],
 
 'pentest' => [
@@ -204,6 +265,9 @@ return [
     'Ich habe es parallel zu den defensiven SAÉ durchgeführt und die Spuren meiner eigenen Angriffe in den SIEM-Meldungen wiedergefunden. Den Angriff selbst durchgeführt zu haben, hilft mir, wenn ich auf die Verteidigungsseite wechsle.',
   ],
   'stack' => [1 => 'Aufklärung'],
+  'gallery' => [
+    'Die Schritte, vom Rahmen bis zur Auswertung der Alarme.',
+  ],
 ],
 
 'playlists' => [
@@ -215,6 +279,9 @@ return [
     'Ich habe eine Python-Kommandozeilenanwendung gebaut, um einen Titelkatalog zu verwalten und Playlists auf einer MySQL-Datenbank zusammenzustellen.',
     'Zuerst habe ich das relationale Schema modelliert, dann ein Skript geschrieben, das Datenbank und Tabellen anlegt und den Katalog aus einer CSV-Datei importiert, alles mit einem Befehl auf einem leeren Rechner wiederholbar.',
     'Zwei Gewohnheiten nehme ich mit: den Datenzugriff von der Oberfläche trennen und eine Installationsanleitung schreiben, die klar genug ist, dass jemand anderes alles ohne mich neu aufbauen kann.',
+  ],
+  'gallery' => [
+    'Die vier Tabellen der Datenbank und ihre Beziehungen.',
   ],
 ],
 
@@ -229,6 +296,10 @@ return [
     'Meine Messungen stimmten bei 5 GHz mit der theoretischen Berechnung überein, außer in einem Raum, in dem Störungen das Modell verfälschten. Ich nehme daraus mit, dass eine Simulation vor Ort überprüft werden muss. Kabelseitig habe ich eine RS232-Verbindung Bit für Bit am Oszilloskop gelesen.',
   ],
   'stack' => [2 => 'Streckenbudget'],
+  'gallery' => [
+    'Die Abdeckung eines Zugangspunkts in Raum C008.',
+    'Dieselbe Untersuchung in Raum A003.',
+  ],
 ],
 
 'infra-entreprise' => [
@@ -242,6 +313,11 @@ return [
     'Zur Abgabe gehört ein Dokument zur Wiederherstellung nach einem Ausfall: eine Schritt-für-Schritt-Anleitung samt Befehlen. Fast jedes spätere Projekt hat ein solches Dokument verlangt.',
   ],
   'stack' => [4 => 'IP-Adressierung'],
+  'gallery' => [
+    'Vier VLANs, eines pro Abteilung.',
+    'Der Verkabelungsplan: Verwaltung, Marketing und Kundendienst.',
+    'Die Räume der Entwicklung.',
+  ],
 ],
 
 'sites-clients' => [
@@ -254,6 +330,10 @@ return [
     'Die Website zeigt die Leistungen, die Galerie und die Kontaktdaten und passt sich an Smartphone wie Desktop an.',
     'Danach kümmere ich mich um die laufende Pflege: Inhalte, Bilder, Suchmaschinenoptimierung. Weitere Websites sind in Arbeit.',
     'Hier nimmt der Kunde das Ergebnis ab, mit eigenen Fristen und Änderungswünschen.',
+  ],
+  'gallery' => [
+    'Die Leistungsseite der Website.',
+    'Die Startseite auf dem Handy.',
   ],
 ],
 
@@ -269,6 +349,9 @@ return [
     'Einiges hat gehakt. Der Download der Modelle scheiterte an NAT64-Adressen, die Ollama ablehnt: Ich bin auf einen direkten Download mit sha256-Prüfung umgestiegen. Die Bilderzeugung auf der CPU brauchte 24 Sekunden pro Bild bei unzureichendem Ergebnis, also habe ich sie deinstalliert. Ein OSINT-Werkzeug im Container antwortete nicht mehr, als sein entfernter KI-Anbieter den Dienst einstellte. Ich habe es an das lokale Ollama angeschlossen, mit einer Firewall-Regel, die auf das Docker-Subnetz begrenzt ist.',
     'Ein Flask-Dashboard zeigt den Zustand jedes Dienstes und einen Verlauf von Speicher, CPU und Platte. Die Pentest-Werkzeuge des Labors starten nie von selbst: Ich starte sie von Hand, gegen meine eigenen Maschinen. Bei 8 GB ist jeder zusätzliche Dienst eine Abwägung. Deshalb notiere ich jede Änderung mit dem Befehl, der sie rückgängig macht.',
   ],
+  'gallery' => [
+    'Die Dienste der Maschine und die gemessenen Geschwindigkeiten.',
+  ],
 ],
 
 'deal-sniper' => [
@@ -282,6 +365,9 @@ return [
     'Bestehende Projekte melden nach Stichwörtern. Ich wollte ein Urteil über den Preis. Die Punktzahl vergleicht die Anzeige mit dem Median der bereits gesehenen Anzeigen desselben Modells, nachdem die Titel normalisiert wurden. Ab 60 % Abschlag sinkt die Punktzahl: Eine zu schöne Anzeige ist häufiger Betrug als ein Schnäppchen. Auch die Bewertung des Verkäufers, die Beschreibung, die Fotos und das Alter der Anzeige zählen.',
     'Der Bot läuft als systemd-Dienst auf meinem VPS. Er hat drei Kanäle und drei Schwellen: Discord ab 55, eine iPhone-Benachrichtigung über ntfy ab 70, eine Mail ab 85. Er meldet, er kauft nichts.',
     'Die Grenzen stehen im README. Die Vinted-API kann sich ohne Vorwarnung ändern, deshalb protokolliert der Bot den Fehler, statt eine leere Liste zurückzugeben. Stichwortlisten scheitern an einem einfachen Tippfehler: In den Tests rutschte eine Anzeige für gesperrte Hardware wegen eines Buchstabens zu viel durch.',
+  ],
+  'gallery' => [
+    'Der Weg einer Anzeige, von der Quelle bis zur Meldung.',
   ],
 ],
 
@@ -297,6 +383,13 @@ return [
     'Meine Ergänzungen am Launcher, in Java: eine Hintergrundgalerie mit Vorschau, eine Textfarbe, die der Helligkeit des Hintergrunds folgt, und ein Videoplayer in Schleife. Der Launcher verlangt keine Netzwerkberechtigung, und die APK bleibt unter 640 KB. Für die Bildschirmfreigabe von Windows aus habe ich Repositorys und Berechtigungen jedes Kandidaten gelesen und die unerprobten aussortiert.',
     'Am Ende ist das Debugging abgeschaltet, und ein Skript bestätigt, dass Port 5555 geschlossen ist. Ein im Netz offenes ADB hätte alles andere zunichtegemacht.',
   ],
+  'gallery' => [
+    'Vorher: der Google-TV-Startbildschirm mit beworbenen Inhalten.',
+    'Vorher: Reihen von Empfehlungen unter dem Startbildschirm.',
+    'Nachher: nur Uhrzeit, Einstellungen und Apps.',
+    'Die von mir ergänzte Hintergrundgalerie mit Vorschau.',
+    'Das Endlosvideo im Vollbild.',
+  ],
 ],
 
 'iptv-recyclage' => [
@@ -309,6 +402,9 @@ return [
     'Ein vollständiger nmap-Scan zeigt nur zwei offene Ports, die der Dateifreigabe. Dahinter steckt ein Samba 3.5.11 von 2011, das nur SMBv1 spricht, ohne Signierung und mit Gastzugang. Ich habe ohne Anmeldung einen Ordner auf dem Speicher angelegt. Jedes Gerät im lokalen Netz kann dort also lesen und schreiben.',
     'Ich habe versucht, eine App zu installieren, indem ich eine APK über diese Freigabe ablegte. Die Datei kommt an, aber die Firmware bietet keinen Weg, sie zu installieren: kein ADB, keine Entwickleroptionen. Also habe ich die Box geöffnet. Der Prozessor ist ein HiSilicon Hi3798M V100, mit 4 GB eMMC.',
     'Linux darauf zu installieren ist auf dem Papier möglich. Ein fertiges Image gibt es nicht, und ein Secure Boot kann alles blockieren: Das zeigt erst die serielle Schnittstelle. Ich warte auf einen USB-TTL-Adapter mit 3,3 V, um das Bootprotokoll zu lesen. Bis dahin habe ich aufgeschrieben, was der Hersteller an der Freigabe hätte beheben müssen.',
+  ],
+  'gallery' => [
+    'Was die Prüfung ergab und wie es weitergeht.',
   ],
 ],
 
@@ -323,6 +419,10 @@ return [
     'Alles steckt in einer einzigen HTML-Datei, die sich im Browser öffnet, ohne Installation. Sie wird mit dem Vault synchronisiert und liegt damit auf meinen beiden Rechnern. Der Fortschritt dagegen lebt im Browser und wandert nicht mit der Datei. Ich habe einen Export und Import als JSON ergänzt, um ihn mitzunehmen.',
     'Eine Grenze bleibt: Das Spiel nach einer Änderung der Notizen neu zu erzeugen braucht Python und einen separaten Arbeitsordner. Die fertige Datei kommt allein zurecht.',
   ],
+  'gallery' => [
+    'Das simulierte Cisco-Terminal mit seinen Zielen.',
+    'Ein 3D-Minispiel: einen Adressblock aufteilen.',
+  ],
 ],
 
 't-dongle-s3' => [
@@ -336,6 +436,9 @@ return [
     'Jeder Test läuft auf meinem eigenen Rechner oder mit schriftlicher Genehmigung (französisches Strafgesetzbuch, Artikel 323-1 ff.).',
     'Wenige Sekunden an einem entsperrten Rechner genügen. Das zeigt die Demo, und deshalb sperrt man die Sitzung, sobald man den Platz verlässt.',
   ],
+  'gallery' => [
+    'Die Demo: Den Bildschirm zu sperren reicht, um sie zu stoppen.',
+  ],
 ],
 
 'modding-consoles' => [
@@ -346,6 +449,9 @@ return [
   'story' => [
     'Nach dem Modchip der Switch Lite arbeite ich an einer PS Vita und einer PS4.',
     'Auf der PS4 setze ich auf GoldHEN, einen Open-Source-Homebrew-Enabler, dessen Repository unten verlinkt ist. Die Arbeit läuft noch: Hardware und Vorgehen beschreibe ich hier, sobald sie abgeschlossen ist.',
+  ],
+  'gallery' => [
+    'Der Stand bei jeder Konsole.',
   ],
 ],
 
@@ -361,6 +467,9 @@ return [
     'Mitgenommen habe ich das Mikrolöten unter dem Stereomikroskop und eine Trennungsregel: Nichts, was auf der veränderten Partition passiert, darf je die originale erreichen.',
   ],
   'stack' => [2 => 'Mikrolöten'],
+  'gallery' => [
+    'Getestet wird auf einer Kopie, das Originalsystem bleibt unberührt.',
+  ],
 ],
 
 'jailbreak-iphone' => [
@@ -375,6 +484,9 @@ return [
   ],
   'stack' => [3 => 'Rootless-Jailbreak'],
   'links' => [1 => 'Offizielle Dopamine-Seite', 2 => 'Cydia, von saurik'],
+  'gallery' => [
+    'Ein Rootless-Jailbreak lässt das System unverändert.',
+  ],
 ],
 
 'jellyfin' => [
@@ -385,6 +497,9 @@ return [
     'Ich habe einen alten PC zum Medienserver für zu Hause umfunktioniert, vor allem, um keine Abos mehr zu bezahlen.',
     'Jellyfin läuft unter Linux hinter einem Nginx-Reverse-Proxy, der den Fernzugriff per HTTPS bereitstellt. Ich habe Hardware-Transcoding aktiviert, um den Stream an die Verbindung anzupassen, und getrennte Konten für die Familie angelegt.',
     'Ich habe gelernt, einen selbst gehosteten Dienst über einen Reverse Proxy von außen erreichbar zu machen.',
+  ],
+  'gallery' => [
+    'Der Server, zu Hause und von unterwegs.',
   ],
 ],
 
@@ -397,6 +512,9 @@ return [
     'Die TP-Link-TAPO-Kameras liefern RTSP-Streams an einen Linux-Mint-Rechner; Bash-Skripte zeichnen sie durchgehend auf und rotieren die Aufnahmen, damit die Festplatte nie vollläuft. Alles bleibt lokal, nie in einer Cloud.',
     'Ich greife per VPN auf die Kameras zu, ohne einen Port am Router zu öffnen, und habe die gesamte Kette selbst in der Hand.',
   ],
+  'gallery' => [
+    'Die Aufzeichnung und der Zugriff per VPN.',
+  ],
 ],
 
 'thinkpad' => [
@@ -407,6 +525,9 @@ return [
     'Ich habe ein gebrauchtes ThinkPad T480s gekauft und selbst neu aufgebaut.',
     'Ich habe es komplett zerlegt, 16 GB RAM und eine 512-GB-NVMe-SSD eingebaut und den internen Akku getauscht. Danach habe ich ein Dual-Boot mit Linux Mint und Windows 11 auf GPT eingerichtet, mit den passenden UEFI-Einstellungen.',
     'Es ist mein Rechner für jeden Tag. Seitdem wähle und tausche ich Komponenten selbst.',
+  ],
+  'gallery' => [
+    'Die getauschten Teile und die beiden Systeme.',
   ],
 ],
 
@@ -422,6 +543,12 @@ return [
     'Zur Sicherheit: Jedes Inline-Skript trägt eine CSP-Nonce, die Header sind streng (CSP, HSTS), das Formular läuft über Cloudflare Turnstile, und kein Geheimnis gelangt in den Browser. Der Code des öffentlichen Teils liegt auf GitHub, ohne die Konfigurationsdateien und ohne den privaten Bereich.',
     'Ich nutze es jeden Tag und entwickle es laufend weiter.',
   ],
+  'gallery' => [
+    'Die Desktop-Version am Computer.',
+    'Dieselbe Version auf dem Handy.',
+    'Die App mit den Cyber-Notizen.',
+    'Die klassische Website.',
+  ],
 ],
 
 'badusb-arduino' => [
@@ -434,6 +561,9 @@ return [
     'Ich wollte zeigen, warum man einen gefundenen USB-Stick nie anschließen sollte. Es ging ebenso um den Angriff wie darum, das Risiko zu erklären.',
   ],
   'stack' => [2 => 'Sensibilisierung'],
+  'gallery' => [
+    'Der Computer vertraut allem, was sich als Tastatur ausgibt.',
+  ],
 ],
 
 'app-bien-etre' => [
@@ -444,6 +574,9 @@ return [
     'Ich habe eine No-Code-Android-App für drei Zwecke entworfen: geführte Meditation, ein Tagebuch und Gewohnheits-Tracking mit Statistiken.',
     'Am meisten Arbeit steckt in der Oberfläche im Material Design und in den täglichen Benachrichtigungen, damit die App Lust aufs Wiederkommen macht.',
     'Die tägliche Nutzung war mir wichtiger als die Zahl der Funktionen.',
+  ],
+  'gallery' => [
+    'Die drei Bereiche der App.',
   ],
 ],
 

@@ -36,7 +36,7 @@ $MSG = [
         'limit'   => 'Trop de messages envoyés. Réessayez dans une heure.',
         'captcha' => 'La vérification anti-robot a échoué. Réessayez.',
         'fields'  => 'Vérifiez le nom, l\'adresse e-mail et le message (10 caractères minimum).',
-        'mail'    => 'L\'envoi a échoué. Écrivez directement à contact@yanislameche.fr.',
+        'mail'    => 'L\'envoi a échoué. Réessayez dans quelques minutes, ou écrivez-moi sur LinkedIn.',
         'method'  => 'Méthode non autorisée.',
     ],
     'en' => [
@@ -46,7 +46,7 @@ $MSG = [
         'limit'   => 'Too many messages sent. Try again in an hour.',
         'captcha' => 'Bot verification failed. Please try again.',
         'fields'  => 'Check your name, email address and message (at least 10 characters).',
-        'mail'    => 'Sending failed. Please write to contact@yanislameche.fr directly.',
+        'mail'    => 'Sending failed. Try again in a few minutes, or message me on LinkedIn.',
         'method'  => 'Method not allowed.',
     ],
 ];
@@ -166,8 +166,8 @@ if ($name === '' || mb_strlen($message) < 10 || mb_strlen($message) > 4000
 // Envoi direct a la boite personnelle (config.php, ignore par git),
 // pour eviter les redirections IONOS
 $recipient = (string)$cfg['recipient'];
-$from      = (string)$cfg['mail_from'];
-if (!filter_var($recipient, FILTER_VALIDATE_EMAIL)) {
+$from      = (string)$cfg['mail_from'] ?: $recipient;   // sans mail_from, la boite s'ecrit a elle-meme
+if (!filter_var($recipient, FILTER_VALIDATE_EMAIL) || !filter_var($from, FILTER_VALIDATE_EMAIL)) {
     reply(false, 'mail', 503);
 }
 $subject = mb_encode_mimeheader('Portfolio · ' . $topic . ' · ' . $name, 'UTF-8', 'B', "\r\n");

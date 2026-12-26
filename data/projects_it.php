@@ -31,6 +31,9 @@ return [
     'I permessi sulle cartelle seguono il metodo AGDLP e ogni utente vede solo le cartelle a cui ha accesso. Due criteri di gruppo limitano il pannello di controllo e il cestino.',
     'La messa in sicurezza non faceva parte della consegna: il firewall di Windows è disattivato sui server e sui router. In produzione bisognerebbe aprire solo le porte necessarie (DNS, DHCP, Kerberos, LDAP, SMB).',
   ],
+  'gallery' => [
+    'I due edifici, i loro reparti e i server che si replicano.',
+  ],
 ],
 
 'infra-virtualisee' => [
@@ -42,6 +45,9 @@ return [
     'Ho installato quattro macchine virtuali Debian sul cloud XCP-ng dell\'IUT: un gateway che fa da firewall e reverse proxy, un WordPress, un Nextcloud e un server di backup.',
     'Il gateway instrada tra la WAN e la rete interna con NAT tramite nftables. Ho tolto di proposito l\'accesso diretto a Internet alle macchine interne e le amministro con un salto SSH a chiave.',
     'La configurazione di rete saltava a ogni riavvio per un conflitto tra ifupdown e NetworkManager. Da allora tengo un solo gestore di rete per macchina.',
+  ],
+  'gallery' => [
+    'Una sola macchina è esposta, le altre restano nella rete interna.',
   ],
 ],
 
@@ -57,6 +63,9 @@ return [
     'Diverse cose si sono inceppate. Windows si era installato sul disco sbagliato, che abbiamo dovuto ampliare e ripartizionare con diskpart. La digitazione automatica nella console noVNC perdeva le maiuscole con la tastiera AZERTY, quindi abbiamo scritto i comandi a mano. Il bastion non si avviava finché non abbiamo corretto l\'impostazione della CPU della macchina virtuale.',
     'Stato all\'11 dicembre, giorno della dimostrazione: i due controller si replicano e le condivisioni sono raggiungibili dai due lati del tunnel. Restano aperti tre punti: la seconda radice DFS (l\'RPC dinamico è bloccato tra le sedi), gli strumenti RSAT sul bastion per mancanza di accesso a Internet e gli snapshot delle macchine. Ho scritto un piano di test macchina per macchina, con il risultato atteso di ogni comando. L\'abbiamo seguito durante la dimostrazione.',
   ],
+  'gallery' => [
+    'La sede e la filiale, collegate da un tunnel IPsec.',
+  ],
 ],
 
 'durcissement-linux' => [
@@ -70,6 +79,13 @@ return [
     'Sul lato rete, il firewall nftables scarta senza rispondere ciò che arriva dall\'esterno. Le porte SSH restano chiuse e si aprono solo dopo una sequenza di port knocking. Ho poi ritrovato quella sequenza in una cattura tcpdump: viaggia in chiaro. Il port knocking nasconde il servizio, non lo autentica, quindi dietro la chiave SSH resta obbligatoria.',
     'L\'ultima sessione centralizza i log con rsyslog, costruisce una PKI OpenSSL a due livelli con revoca e confina Apache con AppArmor. Il profilo Apache previsto dalla traccia non esisteva sulla mia Debian. L\'ho scritto a mano.',
     'L\'autenticazione SSH basata sull\'host mi ha bloccato su tre dettagli: permessi dei file, un file mancante su una delle destinazioni e l\'indirizzo IP da dichiarare oltre al nome quando la risoluzione DNS è disattivata. Ho annotato ogni trappola in una scheda, con il comando che la risolve.',
+  ],
+  'gallery' => [
+    'Il proxy e il bastion filtrano tutto ciò che arriva dall\'esterno.',
+    'Il log di knockd: la sequenza giusta di porte apre SSH, un\'altra lo richiude.',
+    'Con la chiave la connessione passa. Senza, viene rifiutata.',
+    'AppArmor attivo: da Apache, uno script non può più scrivere né eseguire comandi.',
+    'Il server web risponde in TLS 1.3, con un certificato firmato dall\'autorità del laboratorio.',
   ],
 ],
 
@@ -85,6 +101,12 @@ return [
     'Due guasti mi hanno preso tempo. La macchina Centreon non otteneva più un indirizzo una volta collegata dietro lo switch: le ho dato un IP fisso. I controlli non partivano più dopo uno scarto di un\'ora dell\'orologio: è stato necessario riavviare i servizi.',
     'In Wireshark la community SNMP v2c si legge in chiaro. In produzione serve SNMPv3 con autenticazione e cifratura, più un elenco degli indirizzi autorizzati. La dashboard e le notifiche via mail erano facoltative e non le ho fatte.',
   ],
+  'gallery' => [
+    'Nagios: stato delle macchine. Il client Windows non risponde.',
+    'La mappa delle macchine monitorate.',
+    'Centreon: un tentativo di connessione SNMP sospetto genera un allarme critico.',
+    'L\'agente NCPA su Windows: disco, memoria e processore.',
+  ],
 ],
 
 'audit-ipbx' => [
@@ -98,6 +120,12 @@ return [
     'Le password predefinite erano solide e fail2ban era già attivo. Per la dimostrazione abbiamo indebolito di proposito un account di prova. Il suo segreto di quattro cifre cade subito, e una parola del dizionario cade al primo tentativo. Con quell\'account un softphone si registra e chiama un altro interno. Il segreto casuale di 32 caratteri ha resistito alle nostre tre tecniche.',
     'Sul lato difesa: segreti robusti ovunque, chiamate anonime disattivate, fail2ban di nuovo attivo. Non ci aspettavamo che fermare la jail di fail2ban la cancellasse: abbiamo dovuto riavviare l\'intero servizio per ritrovarla. Al nuovo test, il nostro indirizzo viene bannato al primo tentativo.',
     'Cambiare la porta SIP non protegge quasi nulla: una scansione su più porte richiede qualche secondo in più. Non abbiamo lanciato svcrash, che prende di mira lo scanner di un terzo. Senza mandato, ricade nell\'articolo 323-1 del codice penale francese.',
+  ],
+  'gallery' => [
+    'svmap riconosce il server FreePBX, svwar non trova nessun interno.',
+    'fail2ban: 1592 tentativi falliti, un indirizzo bloccato.',
+    'I tre interni di prova creati in FreePBX.',
+    'Un telefono SIP in chiamata durante le prove.',
   ],
 ],
 
@@ -113,6 +141,9 @@ return [
     'Lo script rifiuta di partire se le chiavi SSH non sono compilate o se l\'ambiente esiste già. L\'eliminazione si può rilanciare senza errori. Abbiamo rifatto tutto da un clone pulito del repository. Abbiamo usato Claude per scrivere e rileggere parte del codice, e il README lo dice.',
     'I servizi sono installati, non configurati: PostgreSQL ascolta solo su localhost e nginx mostra la sua pagina predefinita. È scritto nei limiti del README. Nello stesso modulo ho distribuito una macchina Azure in tre modi: dal portale, da riga di comando e con un modello Bicep.',
   ],
+  'gallery' => [
+    'Due ambienti identici, distribuiti dallo stesso script.',
+  ],
 ],
 
 'wifi-avance' => [
@@ -127,6 +158,12 @@ return [
     'Sull\'UniFi non c\'è alcun comando da digitare: il controller adotta l\'access point e gli invia la configurazione. Il nostro client negoziava fino a 866 Mb/s a 80 MHz, e non abbiamo mai misurato più di 35 Mb/s. Il limite era altrove, non nel collegamento radio. Non l\'abbiamo individuato.',
     'Nella relazione elenchiamo i difetti delle nostre misure: un server diverso da una sessione all\'altra, una sola misura per punto e un rilievo delle reti vicine fatto troppo tardi, quando 31 reti occupavano l\'aula. Se rifacessi il laboratorio, comincerei da quel rilievo per scegliere un canale libero.',
   ],
+  'gallery' => [
+    'L\'access point UniFi, uno dei due misurati.',
+    'Velocità e segnale in base alla distanza dall\'access point.',
+    'La velocità del PC crolla quando l\'iPhone trasmette nello stesso momento.',
+    'Velocità negoziata e misurata, da 802.11b a 802.11n.',
+  ],
 ],
 
 'pbx-yeastar' => [
@@ -139,6 +176,11 @@ return [
     'Ho installato Yeastar P-Series Software Edition in una macchina virtuale VMware. Il centralino arriva con un indirizzo fisso che non corrispondeva alla rete dell\'ufficio. Ho allineato la rete NAT di VMware al suo piano di indirizzamento invece di toccare la rete aziendale.',
     'Attivata la licenza di prova, ho creato gli interni e registrato un softphone, per provare senza toccare i telefoni in servizio. Il trunk SIP dell\'operatore non si registrava: al primo salvataggio, il campo del server aveva mantenuto un vecchio valore. Bisogna anche dichiarare all\'operatore l\'indirizzo pubblico del sito. Altrimenti il trunk si registra, ma le chiamate in uscita non passano.',
     'Le chiamate in entrata e in uscita funzionano, nonostante il NAT. Resta da verificare l\'audio su una chiamata lunga, provare il risponditore automatico, la coda e la segreteria, poi scrivere il confronto con la soluzione attuale. Questo lavoro è la base della mia tesi di alternanza.',
+  ],
+  'gallery' => [
+    'Il percorso di una chiamata, dal softphone alla rete telefonica.',
+    'I cinque interni creati nello Yeastar.',
+    'MicroSIP, registrato sull\'interno 1000.',
   ],
 ],
 
@@ -153,6 +195,10 @@ return [
     'Ho centralizzato il monitoraggio in Wazuh per correlare i log del firewall, del WAF e dell\'SFTP e sorvegliare l\'integrità dei file.',
     'Ho imparato a progettare una difesa a più livelli prima di scegliere gli strumenti.',
   ],
+  'gallery' => [
+    'Cinque DMZ separate, dietro due firewall ridondanti.',
+    'I flussi autorizzati e l\'invio dei log a Wazuh.',
+  ],
 ],
 
 'multi-sites' => [
@@ -166,6 +212,9 @@ return [
     'I tunnel non si stabilivano tra OPNsense e pfSense. Leggendo i log ho scoperto che i due non usavano lo stesso formato di identificativo; ho risolto forzando l\'ID del peer per indirizzo IP.',
     'Da allora comincio la diagnosi di una VPN dai suoi log.',
   ],
+  'gallery' => [
+    'La sede, i due negozi e l\'accesso remoto.',
+  ],
 ],
 
 'retro-rf' => [
@@ -177,6 +226,12 @@ return [
     'In coppia, con due moduli SDR ADALM-Pluto, ho catturato il segnale di un telecomando a 433 MHz per decodificarlo e poi ritrasmetterlo.',
     'Dopo la cattura, abbiamo demodulato la trama in Universal Radio Hacker per ricostruirne la struttura (preambolo, indirizzo e comando) prima di ritrasmetterla da GNU Radio.',
     'La trasmissione ha funzionato solo rispettando il protocollo EV1527 del componente: il LED del ricevitore si è acceso. Un codice fisso può quindi essere ritrasmesso a piacere.',
+  ],
+  'gallery' => [
+    'Il segnale del telecomando, a 433,92 MHz.',
+    'Il frame del pulsante D, demodulato in URH.',
+    'La catena di decodifica, in GNU Radio.',
+    'La scheda ricevente con i suoi quattro relè.',
   ],
 ],
 
@@ -191,6 +246,12 @@ return [
     'Gran parte del lavoro ha riguardato il protocollo applicativo, dal formato dei frame alla gestione degli errori, e la sua modellazione UML. Ho imparato a progettare un protocollo prima di scriverne il codice.',
   ],
   'stack' => [4 => 'Collegamento seriale'],
+  'gallery' => [
+    'L\'architettura: la cassetta, il server e l\'app.',
+    'Lo sblocco a distanza, messaggio per messaggio.',
+    'Il mockup dell\'app Android.',
+    'Il formato dei messaggi scambiati.',
+  ],
 ],
 
 'pentest' => [
@@ -204,6 +265,9 @@ return [
     'L\'ho svolto in parallelo alle SAÉ difensive e ho ritrovato le tracce dei miei stessi attacchi negli avvisi del SIEM. Aver condotto l\'attacco in prima persona mi aiuta quando passo dal lato della difesa.',
   ],
   'stack' => [1 => 'Ricognizione'],
+  'gallery' => [
+    'Le tappe seguite, dalla definizione alla rilettura degli allarmi.',
+  ],
 ],
 
 'playlists' => [
@@ -215,6 +279,9 @@ return [
     'Ho creato un\'applicazione Python a riga di comando per gestire un catalogo di brani e comporre playlist su un database MySQL.',
     'Prima ho modellato lo schema relazionale, poi ho scritto uno script che crea il database e le tabelle e importa il catalogo da un CSV, tutto ripetibile con un solo comando su una macchina vuota.',
     'Ne conservo due riflessi: separare l\'accesso ai dati dall\'interfaccia e scrivere una documentazione di installazione abbastanza chiara perché qualcun altro possa ricostruire tutto senza di me.',
+  ],
+  'gallery' => [
+    'Le quattro tabelle del database e i loro legami.',
   ],
 ],
 
@@ -229,6 +296,10 @@ return [
     'Le mie misure corrispondevano al calcolo teorico a 5 GHz, tranne in un\'aula dove le interferenze falsavano il modello. Ne ricavo che una simulazione va verificata sul campo. Sul lato cablato, ho letto un collegamento RS232 bit per bit con l\'oscilloscopio.',
   ],
   'stack' => [2 => 'Bilancio di collegamento'],
+  'gallery' => [
+    'La copertura di un access point nell\'aula C008.',
+    'Lo stesso studio nell\'aula A003.',
+  ],
 ],
 
 'infra-entreprise' => [
@@ -242,6 +313,11 @@ return [
     'La consegna comprende un documento di ripristino dopo un crash: una procedura passo passo, comandi inclusi. Quasi tutti i progetti successivi mi hanno richiesto questo tipo di documento.',
   ],
   'stack' => [4 => 'Indirizzamento IP'],
+  'gallery' => [
+    'Quattro VLAN, una per reparto.',
+    'Il piano di cablaggio: amministrazione, marketing e servizio clienti.',
+    'Le sale dello sviluppo.',
+  ],
 ],
 
 'sites-clients' => [
@@ -254,6 +330,10 @@ return [
     'Il sito presenta i servizi, la galleria e i contatti, e si adatta sia al telefono sia al computer.',
     'Poi mi occupo della manutenzione quotidiana: contenuti, immagini, posizionamento sui motori di ricerca. Altri siti sono in corso.',
     'Qui è il cliente a validare il risultato, con le sue scadenze e le sue richieste di modifica.',
+  ],
+  'gallery' => [
+    'La pagina dei servizi del sito.',
+    'La pagina iniziale sul telefono.',
   ],
 ],
 
@@ -269,6 +349,9 @@ return [
     'Diverse cose si sono inceppate. Il download dei modelli falliva per via di indirizzi NAT64 che Ollama rifiuta: sono passato a un download diretto con verifica dello sha256. La generazione di immagini su CPU richiedeva 24 secondi per immagine con un risultato insufficiente, quindi l\'ho disinstallata. Uno strumento OSINT in container ha smesso di rispondere quando il suo fornitore di IA remoto ha chiuso. L\'ho ricollegato all\'Ollama locale, con una regola del firewall limitata alla sottorete Docker.',
     'Una dashboard Flask mostra lo stato di ogni servizio e uno storico di memoria, CPU e disco. Gli strumenti di penetration test del laboratorio non partono mai da soli: li avvio a mano, sulle mie macchine. Con 8 GB, ogni servizio aggiunto è un compromesso. Per questo annoto ogni modifica con il comando che la annulla.',
   ],
+  'gallery' => [
+    'I servizi della macchina e le velocità misurate.',
+  ],
 ],
 
 'deal-sniper' => [
@@ -282,6 +365,9 @@ return [
     'I progetti esistenti avvisano in base a parole chiave. Io volevo un giudizio sul prezzo. Il punteggio confronta l\'annuncio con la mediana degli annunci dello stesso modello già visti, dopo aver normalizzato i titoli. Oltre il 60 % di sconto il punteggio scende: un annuncio troppo bello è più spesso una truffa che un affare. Contano anche la valutazione del venditore, la descrizione, le foto e la freschezza.',
     'Il bot gira come servizio systemd sul mio VPS. Ha tre canali e tre soglie: Discord da 55, una notifica iPhone tramite ntfy da 70, una mail da 85. Avvisa, non compra nulla.',
     'I limiti sono scritti nel README. L\'API di Vinted può cambiare senza preavviso, quindi il bot registra l\'errore invece di restituire una lista vuota. Le liste di parole chiave mancano un semplice refuso: durante i test, un annuncio di hardware bloccato è sfuggito per una lettera di troppo.',
+  ],
+  'gallery' => [
+    'Il percorso di un annuncio, dalla fonte all\'avviso.',
   ],
 ],
 
@@ -297,6 +383,13 @@ return [
     'Le mie aggiunte al launcher, in Java: una galleria di sfondi con anteprima, un colore del testo che segue la luminosità dello sfondo e un lettore video in loop. Il launcher non chiede alcun permesso di rete e l\'APK resta sotto i 640 KB. Per la condivisione dello schermo da Windows ho letto i repository e i permessi di ogni candidato, poi ho scartato quelli non collaudati.',
     'Alla fine il debug è disattivato e uno script conferma che la porta 5555 è chiusa. Un ADB lasciato aperto sulla rete avrebbe vanificato tutto il resto.',
   ],
+  'gallery' => [
+    'Prima: la schermata iniziale di Google TV e i contenuti in evidenza.',
+    'Prima: file di consigli sotto la schermata iniziale.',
+    'Dopo: solo l\'ora, le impostazioni e le app.',
+    'La galleria di sfondi che ho aggiunto, con anteprima.',
+    'Il video in loop, a schermo intero.',
+  ],
 ],
 
 'iptv-recyclage' => [
@@ -309,6 +402,9 @@ return [
     'Una scansione nmap completa mostra solo due porte aperte, quelle della condivisione file. Dietro c\'è un Samba 3.5.11 del 2011 che parla solo SMBv1, senza firma e con accesso ospite. Ho creato una cartella nella memoria senza autenticarmi. Qualsiasi dispositivo della rete locale può quindi leggere e scrivere lì.',
     'Ho provato a installare un\'applicazione lasciando un APK tramite quella condivisione. Il file arriva, ma il firmware non offre alcun modo di installarlo: niente ADB, niente opzioni sviluppatore. Così ho aperto il box. Il processore è un HiSilicon Hi3798M V100, con una eMMC da 4 GB.',
     'Installarci Linux è possibile sulla carta. Non esiste un\'immagine pronta e un avvio protetto può bloccare tutto: lo dirà solo la porta seriale. Aspetto un adattatore USB-TTL a 3,3 V per leggere il log di avvio. Nel frattempo ho scritto l\'elenco di ciò che il produttore avrebbe dovuto correggere sulla condivisione.',
+  ],
+  'gallery' => [
+    'Cosa ha trovato l\'analisi e i prossimi passi.',
   ],
 ],
 
@@ -323,6 +419,10 @@ return [
     'Tutto sta in un unico file HTML che si apre nel browser, senza installare nulla. È sincronizzato con il vault, quindi è presente sulle mie due macchine. I progressi invece vivono nel browser e non seguono il file. Ho aggiunto un\'esportazione e un\'importazione in JSON per trasportarli.',
     'Resta un limite: rigenerare il gioco dopo una modifica degli appunti richiede Python e una cartella di lavoro a parte. Il file finale funziona da solo.',
   ],
+  'gallery' => [
+    'Il terminale Cisco simulato e i suoi obiettivi.',
+    'Un minigioco 3D: suddividere un blocco di indirizzi.',
+  ],
 ],
 
 't-dongle-s3' => [
@@ -336,6 +436,9 @@ return [
     'Ogni test si svolge sulla mia macchina o con un\'autorizzazione scritta (Codice penale francese, articoli 323-1 e seguenti).',
     'Bastano pochi secondi davanti a un computer sbloccato. È quello che mostra la dimostrazione, ed è per questo che si blocca la sessione appena ci si allontana.',
   ],
+  'gallery' => [
+    'La dimostrazione: bloccare la sessione basta a fermarla.',
+  ],
 ],
 
 'modding-consoles' => [
@@ -346,6 +449,9 @@ return [
   'story' => [
     'Dopo il modchip della Switch Lite, sto lavorando su una PS Vita e una PS4.',
     'Sulla PS4 mi appoggio a GoldHEN, un homebrew enabler open source il cui repository è linkato più in basso. Il lavoro è in corso: qui descriverò l\'hardware e il metodo una volta concluso.',
+  ],
+  'gallery' => [
+    'A che punto è ogni console.',
   ],
 ],
 
@@ -361,6 +467,9 @@ return [
     'Ne ho ricavato la microsaldatura al microscopio stereoscopico e una regola di isolamento: niente di ciò che si fa sulla partizione modificata deve mai raggiungere quella originale.',
   ],
   'stack' => [2 => 'Microsaldatura'],
+  'gallery' => [
+    'Le prove si fanno su una copia, il sistema originale resta intatto.',
+  ],
 ],
 
 'jailbreak-iphone' => [
@@ -375,6 +484,9 @@ return [
   ],
   'stack' => [3 => 'Jailbreak rootless'],
   'links' => [1 => 'Sito ufficiale di Dopamine', 2 => 'Cydia, di saurik'],
+  'gallery' => [
+    'Un jailbreak rootless lascia il sistema intatto.',
+  ],
 ],
 
 'jellyfin' => [
@@ -385,6 +497,9 @@ return [
     'Ho riciclato un vecchio PC come media server di casa, soprattutto per smettere di pagare abbonamenti.',
     'Jellyfin gira su Linux dietro un reverse proxy Nginx che espone l\'accesso remoto in HTTPS. Ho attivato la transcodifica hardware per adattare il flusso alla connessione e creato account separati per la famiglia.',
     'Ho imparato a rendere accessibile dall\'esterno un servizio self-hosted tramite un reverse proxy.',
+  ],
+  'gallery' => [
+    'Il server, in casa e da fuori.',
   ],
 ],
 
@@ -397,6 +512,9 @@ return [
     'Le telecamere TP-Link TAPO inviano flussi RTSP a una macchina Linux Mint; script Bash li registrano di continuo e ruotano le registrazioni perché il disco non si riempia mai. Tutto resta in locale, mai nel cloud.',
     'Consulto le telecamere tramite VPN, senza aprire porte sul router, e controllo l\'intera catena.',
   ],
+  'gallery' => [
+    'La registrazione e la consultazione via VPN.',
+  ],
 ],
 
 'thinkpad' => [
@@ -407,6 +525,9 @@ return [
     'Ho comprato un ThinkPad T480s usato e l\'ho ricostruito da solo.',
     'L\'ho smontato del tutto, ho montato 16 GB di RAM e un SSD NVMe da 512 GB e ho sostituito la batteria interna. Poi ho installato un dual boot Linux Mint e Windows 11 su GPT con le impostazioni UEFI corrispondenti.',
     'È la macchina che uso ogni giorno. Da allora scelgo e sostituisco da solo i componenti.',
+  ],
+  'gallery' => [
+    'I pezzi cambiati e i due sistemi installati.',
   ],
 ],
 
@@ -422,6 +543,12 @@ return [
     'Sul fronte sicurezza, ogni script inline porta un nonce CSP, le intestazioni sono rigorose (CSP, HSTS), il modulo passa da Cloudflare Turnstile e nessun segreto arriva nel browser. Il codice della parte pubblica è su GitHub, senza i file di configurazione né l\'area riservata.',
     'Lo uso ogni giorno e continuo a svilupparlo.',
   ],
+  'gallery' => [
+    'La versione desktop, su computer.',
+    'La stessa versione, sul telefono.',
+    'L\'app delle schede cyber.',
+    'Il sito classico.',
+  ],
 ],
 
 'badusb-arduino' => [
@@ -434,6 +561,9 @@ return [
     'Volevo mostrare perché non bisogna mai collegare una chiavetta USB trovata. Il lavoro riguardava sia l\'attacco sia il modo di spiegare il rischio.',
   ],
   'stack' => [2 => 'Sensibilizzazione'],
+  'gallery' => [
+    'Il computer si fida di ciò che si presenta come una tastiera.',
+  ],
 ],
 
 'app-bien-etre' => [
@@ -444,6 +574,9 @@ return [
     'Ho progettato un\'app Android no-code attorno a tre usi: meditazione guidata, un diario e monitoraggio delle abitudini con statistiche.',
     'Ho curato soprattutto l\'interfaccia, in Material Design, e le notifiche quotidiane, perché l\'app faccia venire voglia di tornarci.',
     'Ho messo l\'uso quotidiano davanti al numero di funzioni.',
+  ],
+  'gallery' => [
+    'I tre usi dell\'app.',
   ],
 ],
 

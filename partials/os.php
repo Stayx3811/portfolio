@@ -33,7 +33,13 @@ $osAbs      = static fn(string $code): string => 'https://yanislameche.fr/' . ($
 $canonical  = $osAbs($lang);
 $JSON = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
 
-/* projets : Finder, dossiers du telephone, terminal */
+/* projets : Finder, dossiers du telephone, terminal, globe. La fiche complete se lit dans l'app :
+   aucun lien du bureau ne mene a projet.php, qui a l'habillage du site classique. */
+$osProj = static fn(string $slug): string => $osUrl($lang) . ($lang !== 'fr' ? '&' : '?') . 'app=projets&p=' . rawurlencode($slug);
+$sized  = static function (string $path): array {   // [chemin, largeur, hauteur], pour reserver la place de l'image
+    $d = @getimagesize(__DIR__ . '/../' . $path) ?: [0, 0];
+    return [$path, $d[0], $d[1]];
+};
 $PJ = [];
 foreach ($PROJECTS as $slug => $p) {
     $img = project_has_img($p) ? $p['img'] : '';
@@ -41,8 +47,10 @@ foreach ($PROJECTS as $slug => $p) {
     if ($th !== '' && !is_file(__DIR__ . '/../' . $th)) $th = $img;
     $PJ[] = [
         's' => $slug, 't' => $p['title'][$L], 'd' => $p['summary'][$L], 'k' => $p['kind'], 'c' => $p['cat'],
-        'p' => $p['period'][$L], 'code' => $p['kind'] === 'but' ? ($p['code'] ?? '') : '', 'i' => $img, 'th' => $th,
-        'u' => project_url($slug, $lang), 'sh' => $p['shop'] ?? null, 'live' => ($p['status'] ?? '') === 'live',
+        'p' => $p['period'][$L], 'code' => $p['kind'] === 'but' ? ($p['code'] ?? '') : '', 'i' => $img !== '' ? $sized($img) : null, 'th' => $th,
+        'u' => $osProj($slug), 'ro' => $p['role'][$L], 'y' => $p['story'][$L],
+        'ln' => array_map(fn($l) => [$l[$L ? 1 : 0], $l[2]], $p['links'] ?? []), 'g' => array_map('array_values', project_gallery($p, $L)),
+        'sh' => isset($p['shop']) ? array_map(fn($it) => [$it[0], array_map(fn($s) => [$s[0], $s[1], shop_logo($s[0])], $it[1])], $p['shop']) : null, 'live' => ($p['status'] ?? '') === 'live',
         'st' => implode(' · ', array_map(fn($s) => is_array($s) ? $s[$L] : $s, $p['stack'] ?? [])),
     ];
 }
@@ -55,13 +63,14 @@ $short = static fn(string $t) => trim(preg_split('/\s*[:,(]\s*/u', $t)[0]);
 $GLOBE = []; $seen = [];
 foreach ($PROJECTS as $slug => $p) {
     $seen[$p['cat']] = ($seen[$p['cat']] ?? 0) + 1;
-    $GLOBE[] = ['t' => $short($p['title'][$L]), 'u' => project_url($slug, $lang), 'c' => $CAT_COLORS[$p['cat']], 'l' => $seen[$p['cat']] <= 3];
+    $GLOBE[] = ['t' => $short($p['title'][$L]), 's' => $slug, 'u' => $osProj($slug), 'c' => $CAT_COLORS[$p['cat']], 'l' => $seen[$p['cat']] <= 3];
 }
 $DATA = [
     'lang' => $lang, 'locale' => $T['html_lang'], 'os' => $O, 'projects' => $PJ,
     'cats' => $T['proj_cats'], 'kinds' => $T['proj_filters'], 'colors' => $CAT_COLORS,
     'cyber' => ['nodes' => $CYN, 'links' => $CYL, 'cats' => $C['cats'], 'fr' => $lang === 'fr' && !empty($_SESSION['cy_fr'])],
-    'whoami' => $T['hero_lead'], 'shop' => $T['p_shop'], 'osUrls' => array_combine(array_keys(LANGS), array_map($osUrl, array_keys(LANGS))),
+    'pj' => array_map(fn($k) => $T['p_' . $k], array_combine($pk = ['role', 'period', 'status', 'live', 'done', 'story', 'learned', 'stack', 'links', 'gallery', 'zoom', 'close', 'shop', 'prev', 'next'], $pk)),
+    'whoami' => $T['hero_lead'], 'osUrls' => array_combine(array_keys(LANGS), array_map($osUrl, array_keys(LANGS))),
     'classic' => LANGS[$lang][1], 'login' => 'login.php',
 ];
 /* icone de chaque app, facon macOS : tuile en degrade (--t en haut, --b en bas, dans os.css), glyphe
@@ -374,7 +383,7 @@ $iosApp = static function (string $id) use ($O, $appIcon, $lang): string {
         <p class="me__lead"><?= e($T['hero_lead']) ?></p>
         <p class="me__place"><?= icon('map-pin') ?><?= place_links($T) ?></p>
         <p class="me__links">
-          <a class="is-mail" href="mailto:<?= e($T['contact_mail']) ?>"><?= icon('mail') ?><?= e($T['contact_mail']) ?></a>
+          <button type="button" class="is-mail" data-open="contact"><?= icon('mail') ?><?= e($T['contact_title']) ?></button>
           <a class="is-in" href="https://www.linkedin.com/in/yanis-lameche" target="_blank" rel="noopener"><?= icon('linkedin') ?>LinkedIn</a>
           <a class="is-gh" href="https://github.com/Stayx3811" target="_blank" rel="noopener"><?= icon('github') ?>GitHub</a>
         </p>
@@ -480,7 +489,7 @@ $iosApp = static function (string $id) use ($O, $appIcon, $lang): string {
 
 <template id="tpl-contact">
   <form class="ml" action="process_contact.php" method="post" novalidate data-os-contact
-        data-msg-ok="<?= e($T['f_ok']) ?>" data-msg-err="<?= e($T['f_err']) ?>" data-msg-sending="<?= e($T['f_sending']) ?>">
+        data-msg-ok="<?= e($T['f_ok']) ?>" data-msg-err="<?= e($T['f_err']) ?>" data-msg-sending="<?= e($T['f_sending']) ?>" data-msg-captcha="<?= e($T['f_captcha']) ?>">
     <input type="hidden" name="csrf" value="<?= e($_SESSION['contact_csrf']) ?>">
     <input type="hidden" name="lang" value="<?= e($lang) ?>">
     <div class="form__hp" aria-hidden="true"><label for="osf-website"><?= e($T['f_honeypot']) ?></label><input type="text" id="osf-website" name="website" tabindex="-1" autocomplete="off"></div>
@@ -532,7 +541,7 @@ $iosApp = static function (string $id) use ($O, $appIcon, $lang): string {
           <li><button type="button" data-au-step="<?= (int) $sf ?>" data-title="<?= e($st) ?>" data-desc="<?= e($sd) ?>" aria-pressed="<?= $si === 0 ? 'true' : 'false' ?>"><i aria-hidden="true"></i><?= e($st) ?></button></li>
         <?php endforeach; ?>
       </ol>
-      <a class="au__link" href="<?= e(project_url('aura', $lang)) ?>"><?= e($O['aura_open']) ?><?= icon('arrow-right') ?></a>
+      <button type="button" class="au__link" data-open-project="aura"><?= e($O['aura_open']) ?><?= icon('arrow-right') ?></button>
     </div>
   </div>
 </template>
@@ -545,7 +554,7 @@ $iosApp = static function (string $id) use ($O, $appIcon, $lang): string {
         <li class="wl__it">
           <span class="wl__ic wl__ic--pic" aria-hidden="true"><img src="<?= e($pic) ?>" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
           <span class="wl__txt"><strong><?= e($name) ?></strong><small><?= e($spec[$lang === 'fr' ? 0 : 1]) ?></small></span>
-          <span class="wl__price"><?= e($euro($price)) ?><small><?= e($shop) ?></small></span>
+          <span class="wl__price"><?= e($euro($price)) ?><small><?php if ($logo = shop_logo($shop)): ?><img class="shopi" src="<?= e($logo) ?>" alt="" width="96" height="96" loading="lazy" decoding="async"><?php endif; ?><?= e($shop) ?></small></span>
           <a class="wl__go" href="<?= e($url) ?>" target="_blank" rel="noopener nofollow" aria-label="<?= e($O['wish_offer'] . ' : ' . $name . ', ' . $shop) ?>"><?= e($O['wish_offer']) ?><?= icon('arrow-up-right') ?></a>
         </li>
       <?php endforeach; ?>

@@ -100,6 +100,12 @@ return [
   ],
   'stack' => ['Windows Server 2025', 'Active Directory', 'DNS', 'DHCP', 'GPO', 'Proxmox'],
   'links' => [],
+  'gallery' => [
+    ['src' => ['assets/img/projets/kifaitoo/schema.webp', 'assets/img/projets/kifaitoo/schema-en.webp'], 'cap' => [
+      'Les deux immeubles, leurs services et les serveurs qui se répliquent.',
+      'The two buildings, their departments and the servers that replicate.',
+    ]],
+  ],
 ],
 
 'infra-virtualisee' => [
@@ -126,6 +132,12 @@ return [
   ],
   'stack' => ['XCP-ng', 'Xen Orchestra', 'Debian', 'nftables', 'Nextcloud', 'WordPress'],
   'links' => [],
+  'gallery' => [
+    ['src' => ['assets/img/projets/infra-virtualisee/schema.webp', 'assets/img/projets/infra-virtualisee/schema-en.webp'], 'cap' => [
+      'Une seule machine est exposée, les autres restent sur le réseau interne.',
+      'Only one machine is exposed, the others stay on the internal network.',
+    ]],
+  ],
 ],
 
 'infra-acme' => [
@@ -156,6 +168,12 @@ return [
   ],
   'stack' => ['Proxmox VE 9.2', 'pfSense', 'IPsec IKEv2', 'Windows Server Core', 'Active Directory', 'DFS', 'GPO', 'LAPS', 'WinRM', 'Veeam'],
   'links' => [],
+  'gallery' => [
+    ['src' => ['assets/img/projets/infra-acme/schema.webp', 'assets/img/projets/infra-acme/schema-en.webp'], 'cap' => [
+      'Le siège et la filiale, reliés par un tunnel IPsec.',
+      'Head office and branch, linked by an IPsec tunnel.',
+    ]],
+  ],
 ],
 
 'durcissement-linux' => [
@@ -186,6 +204,28 @@ return [
   ],
   'stack' => ['Debian', 'GRUB', 'LVM', 'LUKS', 'OpenSSH', 'nftables', 'knockd', 'tcpdump', 'rsyslog', 'OpenSSL', 'AppArmor'],
   'links' => [],
+  'gallery' => [
+    ['src' => ['assets/img/projets/durcissement-linux/schema.webp', 'assets/img/projets/durcissement-linux/schema-en.webp'], 'cap' => [
+      'Le proxy et le bastion filtrent tout ce qui vient de l\'extérieur.',
+      'The proxy and the bastion filter everything coming from outside.',
+    ]],
+    ['src' => 'assets/img/projets/durcissement-linux/port-knocking.webp', 'cap' => [
+      'Le journal de knockd : la bonne séquence de ports ouvre SSH, une autre le referme.',
+      'The knockd log: the right port sequence opens SSH, another one closes it.',
+    ]],
+    ['src' => 'assets/img/projets/durcissement-linux/acces-refuse.webp', 'cap' => [
+      'Avec la clé, la connexion passe. Sans clé, elle est refusée.',
+      'With the key, the connection goes through. Without it, it is refused.',
+    ]],
+    ['src' => 'assets/img/projets/durcissement-linux/apparmor.webp', 'cap' => [
+      'AppArmor actif : depuis Apache, un script ne peut plus écrire ni lancer de commande.',
+      'AppArmor on: from Apache, a script can no longer write or run a command.',
+    ]],
+    ['src' => 'assets/img/projets/durcissement-linux/tls.webp', 'cap' => [
+      'Le serveur web répond en TLS 1.3, avec un certificat signé par l\'autorité du TP.',
+      'The web server answers over TLS 1.3, with a certificate signed by the lab\'s own authority.',
+    ]],
+  ],
 ],
 
 'supervision-nagios' => [
@@ -216,6 +256,24 @@ return [
   ],
   'stack' => ['Nagios Core', 'NCPA', 'Centreon', 'SNMP', 'Cisco IOS', 'Wireshark', 'Xen Orchestra', 'VirtualBox'],
   'links' => [],
+  'gallery' => [
+    ['src' => 'assets/img/projets/supervision-nagios/hotes.webp', 'cap' => [
+      'Nagios : l\'état des machines. Le client Windows ne répond pas.',
+      'Nagios: host status. The Windows client is not answering.',
+    ]],
+    ['src' => 'assets/img/projets/supervision-nagios/carte.webp', 'cap' => [
+      'La carte des machines surveillées.',
+      'The map of monitored machines.',
+    ]],
+    ['src' => 'assets/img/projets/supervision-nagios/centreon-alerte.webp', 'cap' => [
+      'Centreon : une tentative de connexion SNMP suspecte passe en alerte critique.',
+      'Centreon: a suspicious SNMP connection attempt raises a critical alert.',
+    ]],
+    ['src' => 'assets/img/projets/supervision-nagios/ncpa.webp', 'cap' => [
+      'L\'agent NCPA sur Windows : disque, mémoire et processeur.',
+      'The NCPA agent on Windows: disk, memory and processor.',
+    ]],
+  ],
 ],
 
 'audit-ipbx' => [
@@ -246,6 +304,24 @@ return [
   ],
   'stack' => ['FreePBX 17', 'Asterisk 22', 'PJSIP', 'SIPVicious', 'Wireshark', 'fail2ban', 'Linphone', 'MicroSIP'],
   'links' => [],
+  'gallery' => [
+    ['src' => 'assets/img/projets/audit-ipbx/svmap.webp', 'cap' => [
+      'svmap reconnaît le serveur FreePBX, svwar n\'y trouve aucun poste.',
+      'svmap identifies the FreePBX server, svwar finds no extension on it.',
+    ]],
+    ['src' => 'assets/img/projets/audit-ipbx/fail2ban.webp', 'cap' => [
+      'fail2ban : 1 592 échecs comptés, une adresse bannie.',
+      'fail2ban: 1,592 failures counted, one address banned.',
+    ]],
+    ['src' => 'assets/img/projets/audit-ipbx/postes.webp', 'cap' => [
+      'Les trois postes de test créés dans FreePBX.',
+      'The three test extensions created in FreePBX.',
+    ]],
+    ['src' => 'assets/img/projets/audit-ipbx/telephone.webp', 'cap' => [
+      'Un téléphone SIP en communication pendant les essais.',
+      'A SIP phone on a call during the tests.',
+    ]],
+  ],
 ],
 
 'openstack-scripte' => [
@@ -276,6 +352,12 @@ return [
   ],
   'stack' => ['OpenStack', 'Bash', 'cloud-init', 'Debian 13', 'nginx', 'PostgreSQL', 'Git', 'Azure CLI', 'Bicep'],
   'links' => [],
+  'gallery' => [
+    ['src' => ['assets/img/projets/openstack-scripte/schema.webp', 'assets/img/projets/openstack-scripte/schema-en.webp'], 'cap' => [
+      'Deux environnements identiques, déployés par le même script.',
+      'Two identical environments, deployed by the same script.',
+    ]],
+  ],
 ],
 
 'wifi-avance' => [
@@ -306,6 +388,24 @@ return [
   ],
   'stack' => ['Cisco Aironet 1142', 'UniFi AC Pro', '802.11n', '802.11ac', 'iperf', 'JPerf', 'NetSpot', 'PuTTY'],
   'links' => [],
+  'gallery' => [
+    ['src' => 'assets/img/projets/wifi-avance/borne.webp', 'cap' => [
+      'La borne UniFi, l\'une des deux mesurées.',
+      'The UniFi access point, one of the two measured.',
+    ]],
+    ['src' => 'assets/img/projets/wifi-avance/distance.webp', 'cap' => [
+      'Débit et signal selon la distance à la borne.',
+      'Throughput and signal by distance from the access point.',
+    ]],
+    ['src' => 'assets/img/projets/wifi-avance/partage.webp', 'cap' => [
+      'Le débit du PC chute quand l\'iPhone émet en même temps.',
+      'The PC\'s throughput drops when the iPhone transmits at the same time.',
+    ]],
+    ['src' => 'assets/img/projets/wifi-avance/generations.webp', 'cap' => [
+      'Débit négocié et débit mesuré, du 802.11b au 802.11n.',
+      'Negotiated and measured throughput, from 802.11b to 802.11n.',
+    ]],
+  ],
 ],
 
 'pbx-yeastar' => [
@@ -334,6 +434,20 @@ return [
   ],
   'stack' => ['Yeastar P-Series', 'VMware Workstation', 'SIP', 'NAT', 'MicroSIP', 'VoIP'],
   'links' => [],
+  'gallery' => [
+    ['src' => ['assets/img/projets/pbx-yeastar/schema.webp', 'assets/img/projets/pbx-yeastar/schema-en.webp'], 'cap' => [
+      'Le trajet d\'un appel, du softphone au réseau téléphonique.',
+      'The path of a call, from the softphone to the phone network.',
+    ]],
+    ['src' => 'assets/img/projets/pbx-yeastar/extensions.webp', 'cap' => [
+      'Les cinq extensions créées dans le Yeastar.',
+      'The five extensions created in the Yeastar.',
+    ]],
+    ['src' => 'assets/img/projets/pbx-yeastar/softphone.webp', 'cap' => [
+      'MicroSIP, enregistré sur l\'extension 1000.',
+      'MicroSIP, registered on extension 1000.',
+    ]],
+  ],
 ],
 
 'securiser-si' => [
@@ -362,6 +476,16 @@ return [
   ],
   'stack' => ['OPNsense', 'CARP', 'ModSecurity', 'Wazuh', 'PKI', 'Active Directory'],
   'links' => [],
+  'gallery' => [
+    ['src' => ['assets/img/projets/securiser-si/schema.webp', 'assets/img/projets/securiser-si/schema-en.webp'], 'cap' => [
+      'Cinq DMZ séparées, derrière deux pare-feux redondants.',
+      'Five separate DMZs, behind two redundant firewalls.',
+    ]],
+    ['src' => ['assets/img/projets/securiser-si/schema-flux.webp', 'assets/img/projets/securiser-si/schema-flux-en.webp'], 'cap' => [
+      'Les flux autorisés, et la remontée des journaux vers Wazuh.',
+      'The allowed flows, and the logs sent up to Wazuh.',
+    ]],
+  ],
 ],
 
 'multi-sites' => [
@@ -390,6 +514,12 @@ return [
   ],
   'stack' => ['OPNsense', 'pfSense', 'IPsec IKEv2', 'OpenVPN', 'Squid', 'syslog-ng'],
   'links' => [],
+  'gallery' => [
+    ['src' => ['assets/img/projets/multi-sites/schema.webp', 'assets/img/projets/multi-sites/schema-en.webp'], 'cap' => [
+      'Le siège, les deux boutiques et l\'accès distant.',
+      'Head office, the two shops and remote access.',
+    ]],
+  ],
 ],
 
 'retro-rf' => [
@@ -416,6 +546,24 @@ return [
   ],
   'stack' => ['ADALM-Pluto', 'GNU Radio', 'URH', 'SDR', 'ASK', 'EV1527'],
   'links' => [],
+  'gallery' => [
+    ['src' => 'assets/img/projets/retro-rf/spectre.webp', 'cap' => [
+      'Le signal de la télécommande, à 433,92 MHz.',
+      'The remote\'s signal, at 433.92 MHz.',
+    ]],
+    ['src' => 'assets/img/projets/retro-rf/trame.webp', 'cap' => [
+      'La trame du bouton D, démodulée dans URH.',
+      'The frame from button D, demodulated in URH.',
+    ]],
+    ['src' => 'assets/img/projets/retro-rf/decodage.webp', 'cap' => [
+      'La chaîne de décodage, dans GNU Radio.',
+      'The decoding chain, in GNU Radio.',
+    ]],
+    ['src' => 'assets/img/projets/retro-rf/recepteur.webp', 'cap' => [
+      'La carte réceptrice et ses quatre relais.',
+      'The receiver board and its four relays.',
+    ]],
+  ],
 ],
 
 'boite-lettres' => [
@@ -442,6 +590,24 @@ return [
   ],
   'stack' => ['Arduino Mega', 'Java', 'Swing', 'UML', ['Liaison série', 'Serial link']],
   'links' => [],
+  'gallery' => [
+    ['src' => 'assets/img/projets/boite-lettres/architecture.webp', 'cap' => [
+      'L\'architecture : la boîte, le serveur et l\'application.',
+      'The architecture: the box, the server and the app.',
+    ]],
+    ['src' => 'assets/img/projets/boite-lettres/deverrouillage.webp', 'cap' => [
+      'Le déverrouillage à distance, message par message.',
+      'Remote unlocking, message by message.',
+    ]],
+    ['src' => 'assets/img/projets/boite-lettres/application.webp', 'cap' => [
+      'La maquette de l\'application Android.',
+      'The mock-up of the Android app.',
+    ]],
+    ['src' => 'assets/img/projets/boite-lettres/trame.webp', 'cap' => [
+      'Le format des messages échangés.',
+      'The format of the messages exchanged.',
+    ]],
+  ],
 ],
 
 'pentest' => [
@@ -468,6 +634,12 @@ return [
   ],
   'stack' => ['Kali Linux', ['Reconnaissance', 'Reconnaissance'], 'Brute-force', 'Wireshark'],
   'links' => [],
+  'gallery' => [
+    ['src' => ['assets/img/projets/pentest/schema.webp', 'assets/img/projets/pentest/schema-en.webp'], 'cap' => [
+      'Les étapes suivies, du cadrage à la relecture des alertes.',
+      'The steps followed, from scoping to reviewing the alerts.',
+    ]],
+  ],
 ],
 
 'playlists' => [
@@ -494,6 +666,12 @@ return [
   ],
   'stack' => ['Python', 'MySQL', 'PyMySQL', 'CSV'],
   'links' => [],
+  'gallery' => [
+    ['src' => ['assets/img/projets/playlists/schema.webp', 'assets/img/projets/playlists/schema-en.webp'], 'cap' => [
+      'Les quatre tables de la base et leurs liens.',
+      'The four tables of the database and their links.',
+    ]],
+  ],
 ],
 
 'wifi-campus' => [
@@ -520,6 +698,16 @@ return [
   ],
   'stack' => ['WiFiMan', 'UniFi Design Center', ['Bilan de liaison', 'Link budget'], 'RS232'],
   'links' => [],
+  'gallery' => [
+    ['src' => 'assets/img/projets/wifi-campus/salle-c008.webp', 'cap' => [
+      'La couverture d\'une borne placée en salle C008.',
+      'The coverage of an access point placed in room C008.',
+    ]],
+    ['src' => 'assets/img/projets/wifi-campus/salle-a003.webp', 'cap' => [
+      'La même étude en salle A003.',
+      'The same study in room A003.',
+    ]],
+  ],
 ],
 
 'infra-entreprise' => [
@@ -546,6 +734,20 @@ return [
   ],
   'stack' => ['Packet Tracer', 'VLAN', '802.1Q', 'STP', ['Adressage IP', 'IP addressing']],
   'links' => [],
+  'gallery' => [
+    ['src' => ['assets/img/projets/infra-entreprise/schema.webp', 'assets/img/projets/infra-entreprise/schema-en.webp'], 'cap' => [
+      'Quatre VLAN, un par service.',
+      'Four VLANs, one per department.',
+    ]],
+    ['src' => 'assets/img/projets/infra-entreprise/rez-de-chaussee.webp', 'cap' => [
+      'Le plan de câblage : administration, marketing et service client.',
+      'The cabling plan: administration, marketing and customer care.',
+    ]],
+    ['src' => 'assets/img/projets/infra-entreprise/etage.webp', 'cap' => [
+      'Les salles du développement.',
+      'The development rooms.',
+    ]],
+  ],
 ],
 
 /* ------------------------------ PERSO ------------------------------ */
@@ -578,6 +780,16 @@ return [
   'links' => [
     ['rsevent-s.com', 'rsevent-s.com', 'https://rsevent-s.com/'],
   ],
+  'gallery' => [
+    ['src' => 'assets/img/projets/sites-clients/prestations.webp', 'cap' => [
+      'La page Prestations du site.',
+      'The site\'s Services page.',
+    ]],
+    ['src' => 'assets/img/projets/sites-clients/telephone.webp', 'cap' => [
+      'La page d\'accueil sur téléphone.',
+      'The home page on a phone.',
+    ]],
+  ],
 ],
 
 'homelab' => [
@@ -608,6 +820,12 @@ return [
   ],
   'stack' => ['Dell Optiplex 7040', 'Debian 13', 'Tailscale', 'UFW', 'Ollama', 'Open WebUI', 'Kiwix', 'Docker', 'Flask'],
   'links' => [],
+  'gallery' => [
+    ['src' => ['assets/img/projets/homelab/schema.webp', 'assets/img/projets/homelab/schema-en.webp'], 'cap' => [
+      'Les services de la machine et les vitesses mesurées.',
+      'The services on the machine and the speeds measured.',
+    ]],
+  ],
 ],
 
 'deal-sniper' => [
@@ -638,12 +856,18 @@ return [
   ],
   'stack' => ['Python', 'eBay Browse API', 'IMAP', 'Discord', 'ntfy', 'systemd', 'YAML'],
   'links' => [],
+  'gallery' => [
+    ['src' => ['assets/img/projets/deal-sniper/schema.webp', 'assets/img/projets/deal-sniper/schema-en.webp'], 'cap' => [
+      'Le trajet d\'une annonce, de la source à l\'alerte.',
+      'The path of a listing, from the source to the alert.',
+    ]],
+  ],
 ],
 
 'android-tv-debloat' => [
   'kind' => 'perso', 'code' => 'Android TV', 'status' => 'done', 'size' => 'm',
   'period' => ['Décembre 2026', 'December 2026'],
-  'img' => 'assets/img/projets/android-tv-debloat/illustration.webp', 'ai' => true,
+  'img' => 'assets/img/projets/android-tv-debloat/accueil.webp',
   'role' => ['Projet personnel', 'Personal project'],
   'title' => ['Android TV : debloat réversible et launcher modifié', 'Android TV: reversible debloat and a modified launcher'],
   'summary' => [
@@ -668,6 +892,28 @@ return [
   ],
   'stack' => ['Android TV 11', 'ADB', 'CleanYourTV', 'Java', 'ffmpeg', 'Python', 'Sunshine', 'Moonlight'],
   'links' => [],
+  'gallery' => [
+    ['src' => 'assets/img/projets/android-tv-debloat/avant-accueil.webp', 'cap' => [
+      'Avant : l\'accueil Google TV et ses contenus mis en avant.',
+      'Before: the Google TV home screen and its promoted content.',
+    ]],
+    ['src' => 'assets/img/projets/android-tv-debloat/avant-pub.webp', 'cap' => [
+      'Avant : des rangées de recommandations sous l\'accueil.',
+      'Before: rows of recommendations below the home screen.',
+    ]],
+    ['src' => 'assets/img/projets/android-tv-debloat/apres.webp', 'cap' => [
+      'Après : seulement l\'heure, les réglages et les applications.',
+      'After: only the time, the settings and the apps.',
+    ]],
+    ['src' => 'assets/img/projets/android-tv-debloat/galerie.webp', 'cap' => [
+      'La galerie de fonds d\'écran que j\'ai ajoutée, avec aperçu.',
+      'The wallpaper gallery I added, with preview.',
+    ]],
+    ['src' => 'assets/img/projets/android-tv-debloat/cheminee.webp', 'cap' => [
+      'La vidéo en boucle, en plein écran.',
+      'The looping video, full screen.',
+    ]],
+  ],
 ],
 
 'iptv-recyclage' => [
@@ -696,6 +942,12 @@ return [
   ],
   'stack' => ['nmap', 'smbclient', 'Samba', 'SMBv1', 'HiSilicon Hi3798M', 'Android 4.4', 'UART'],
   'links' => [],
+  'gallery' => [
+    ['src' => ['assets/img/projets/iptv-recyclage/schema.webp', 'assets/img/projets/iptv-recyclage/schema-en.webp'], 'cap' => [
+      'Ce que l\'audit a trouvé, et la suite prévue.',
+      'What the audit found, and the next steps.',
+    ]],
+  ],
 ],
 
 'ccna-trainer' => [
@@ -724,6 +976,16 @@ return [
   ],
   'stack' => ['HTML', 'JavaScript', 'JSON', 'Obsidian', 'Python'],
   'links' => [],
+  'gallery' => [
+    ['src' => 'assets/img/projets/ccna-trainer/terminal.webp', 'cap' => [
+      'Le terminal Cisco simulé et ses objectifs.',
+      'The simulated Cisco terminal and its goals.',
+    ]],
+    ['src' => 'assets/img/projets/ccna-trainer/jeu.webp', 'cap' => [
+      'Un mini-jeu 3D : découper un bloc d\'adresses.',
+      'A 3D mini-game: splitting a block of addresses.',
+    ]],
+  ],
 ],
 
 't-dongle-s3' => [
@@ -759,6 +1021,12 @@ return [
       ['Amazon', 'https://www.amazon.fr/dp/B0BK9162QY'],
     ]],
   ],
+  'gallery' => [
+    ['src' => ['assets/img/projets/t-dongle-s3/schema.webp', 'assets/img/projets/t-dongle-s3/schema-en.webp'], 'cap' => [
+      'La démonstration : verrouiller sa session suffit à l\'arrêter.',
+      'The demo: locking your session is enough to stop it.',
+    ]],
+  ],
 ],
 
 'modding-consoles' => [
@@ -784,6 +1052,12 @@ return [
   'stack' => ['PS Vita', 'PS4', 'GoldHEN', 'Homebrew'],
   'links' => [
     ['github.com/GoldHEN/GoldHEN', 'github.com/GoldHEN/GoldHEN', 'https://github.com/GoldHEN/GoldHEN'],
+  ],
+  'gallery' => [
+    ['src' => ['assets/img/projets/modding-consoles/schema.webp', 'assets/img/projets/modding-consoles/schema-en.webp'], 'cap' => [
+      'Où en est chaque console.',
+      'Where each console stands.',
+    ]],
   ],
 ],
 
@@ -815,6 +1089,12 @@ return [
   ],
   'stack' => ['PicoFly', 'RP2040', ['Micro-soudure', 'Micro-soldering'], 'emuMMC', 'Atmosphère'],
   'links' => [],
+  'gallery' => [
+    ['src' => ['assets/img/projets/modding-switch/schema.webp', 'assets/img/projets/modding-switch/schema-en.webp'], 'cap' => [
+      'Les essais se font sur une copie, le système d\'origine reste intact.',
+      'Tests run on a copy, the stock system stays intact.',
+    ]],
+  ],
 ],
 
 'jailbreak-iphone' => [
@@ -849,6 +1129,12 @@ return [
     ['getsileo.app', 'getsileo.app', 'https://getsileo.app/'],
     ['getzbra.com', 'getzbra.com', 'https://getzbra.com/'],
   ],
+  'gallery' => [
+    ['src' => ['assets/img/projets/jailbreak-iphone/schema.webp', 'assets/img/projets/jailbreak-iphone/schema-en.webp'], 'cap' => [
+      'Un jailbreak rootless laisse le système intact.',
+      'A rootless jailbreak leaves the system intact.',
+    ]],
+  ],
 ],
 
 'jellyfin' => [
@@ -875,6 +1161,12 @@ return [
   ],
   'stack' => ['Linux', 'Jellyfin', 'Nginx', 'HTTPS'],
   'links' => [],
+  'gallery' => [
+    ['src' => ['assets/img/projets/jellyfin/schema.webp', 'assets/img/projets/jellyfin/schema-en.webp'], 'cap' => [
+      'Le serveur, à la maison et depuis l\'extérieur.',
+      'The server, at home and from outside.',
+    ]],
+  ],
 ],
 
 'nvr' => [
@@ -901,6 +1193,12 @@ return [
   ],
   'stack' => ['Linux Mint', 'TAPO', 'RTSP', 'Bash', 'VPN'],
   'links' => [],
+  'gallery' => [
+    ['src' => ['assets/img/projets/nvr/schema.webp', 'assets/img/projets/nvr/schema-en.webp'], 'cap' => [
+      'L\'enregistrement, et la consultation par VPN.',
+      'The recording, and viewing it over VPN.',
+    ]],
+  ],
 ],
 
 'thinkpad' => [
@@ -927,6 +1225,12 @@ return [
   ],
   'stack' => ['Hardware', 'Linux Mint', 'Dual-boot', 'UEFI'],
   'links' => [],
+  'gallery' => [
+    ['src' => ['assets/img/projets/thinkpad/schema.webp', 'assets/img/projets/thinkpad/schema-en.webp'], 'cap' => [
+      'Les pièces changées et les deux systèmes installés.',
+      'The parts replaced and the two systems installed.',
+    ]],
+  ],
 ],
 
 'ce-site' => [
@@ -959,6 +1263,24 @@ return [
   'links' => [
     ['github.com/Stayx3811/portfolio', 'github.com/Stayx3811/portfolio', 'https://github.com/Stayx3811/portfolio'],
   ],
+  'gallery' => [
+    ['src' => 'assets/img/projets/ce-site/bureau.webp', 'cap' => [
+      'La version bureau, sur ordinateur.',
+      'The desktop version, on a computer.',
+    ]],
+    ['src' => 'assets/img/projets/ce-site/iphone.webp', 'cap' => [
+      'La même version, sur téléphone.',
+      'The same version, on a phone.',
+    ]],
+    ['src' => 'assets/img/projets/ce-site/cyber.webp', 'cap' => [
+      'L\'app Fiches cyber.',
+      'The Cyber notes app.',
+    ]],
+    ['src' => 'assets/img/projets/ce-site/classique.webp', 'cap' => [
+      'Le site classique.',
+      'The classic site.',
+    ]],
+  ],
 ],
 
 'badusb-arduino' => [
@@ -985,6 +1307,12 @@ return [
   ],
   'stack' => ['Arduino Nano', 'HID', ['Sensibilisation', 'Awareness']],
   'links' => [],
+  'gallery' => [
+    ['src' => ['assets/img/projets/badusb-arduino/schema.webp', 'assets/img/projets/badusb-arduino/schema-en.webp'], 'cap' => [
+      'L\'ordinateur fait confiance à ce qui se présente comme un clavier.',
+      'The computer trusts whatever introduces itself as a keyboard.',
+    ]],
+  ],
 ],
 
 'app-bien-etre' => [
@@ -1012,6 +1340,12 @@ return [
   ],
   'stack' => ['No-code', 'Android', 'UX', 'Material Design'],
   'links' => [],
+  'gallery' => [
+    ['src' => ['assets/img/projets/app-bien-etre/schema.webp', 'assets/img/projets/app-bien-etre/schema-en.webp'], 'cap' => [
+      'Les trois usages de l\'application.',
+      'The three uses of the app.',
+    ]],
+  ],
 ],
 
 ];

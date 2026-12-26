@@ -96,7 +96,7 @@ render_nav(false);
         <dl class="proj__shop">
           <?php foreach ($p['shop'] as [$item, $shops]): ?>
             <dt><?= e($item) ?></dt>
-            <dd><?php foreach ($shops as [$shop, $url]): ?><a href="<?= e($url) ?>" target="_blank" rel="noopener nofollow"><?= e($shop) ?><?= icon('arrow-up-right') ?></a><?php endforeach; ?></dd>
+            <dd><?php foreach ($shops as [$shop, $url]): ?><a href="<?= e($url) ?>" target="_blank" rel="noopener nofollow"><?= img_tag(shop_logo($shop), '', 'shop-logo') ?><?= e($shop) ?><?= icon('arrow-up-right') ?></a><?php endforeach; ?></dd>
           <?php endforeach; ?>
         </dl>
       <?php endif; ?>
@@ -105,8 +105,11 @@ render_nav(false);
 
   <?php if (!empty($p['gallery'])): ?>
   <section class="proj__gallery wrap" id="galerie" aria-label="<?= e($T['p_gallery']) ?>">
-    <?php foreach ($p['gallery'] as $g): ?>
-      <figure data-reveal-img><?= img_tag($g, '') ?></figure>
+    <?php foreach (project_gallery($p, $L) as $g): ?>
+      <figure class="<?= $g['wide'] ? 'is-wide' : '' ?><?= $g['cap'] !== '' ? ' is-cap' : '' ?>" data-reveal-img>
+        <a href="<?= e($g['src']) ?>" target="_blank" rel="noopener" aria-label="<?= e($T['p_zoom'] . ($g['cap'] !== '' ? ' : ' . $g['cap'] : '')) ?>"><?= img_tag($g['src'], '') ?></a>
+        <?php if ($g['cap'] !== ''): ?><figcaption><?= e($g['cap']) ?></figcaption><?php endif; ?>
+      </figure>
     <?php endforeach; ?>
   </section>
   <?php endif; ?>

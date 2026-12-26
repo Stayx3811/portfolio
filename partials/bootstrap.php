@@ -77,6 +77,11 @@ if (!in_array($lang, ['fr', 'en'], true) && is_file(__DIR__ . '/../data/projects
                         $PROJECTS[$slug]['stack'][$i][1] = $label;
                     }
                 }
+            } elseif ($k === 'gallery') {
+                /* une legende par image, dans l'ordre de data/projects.php */
+                foreach ($v as $i => $cap) {
+                    if (isset($PROJECTS[$slug]['gallery'][$i]['cap'])) $PROJECTS[$slug]['gallery'][$i]['cap'][1] = $cap;
+                }
             } elseif (isset($PROJECTS[$slug][$k]) && is_array($PROJECTS[$slug][$k])) {
                 $PROJECTS[$slug][$k][1] = $v;
             }
@@ -170,6 +175,39 @@ const COVER_ICONS = ['infra-acme' => 'network', 'durcissement-linux' => 'shield'
     'deal-sniper' => 'tag', 'android-tv-debloat' => 'tv', 'iptv-recyclage' => 'cpu', 'ccna-trainer' => 'graduation-cap'];
 
 /** L'image du projet existe-t-elle sur le disque ? */
+/* Logos des boutiques (assets/img/shops), affiches a cote de leur nom. */
+const SHOP_LOGOS = [
+    'Amazon' => 'amazon', 'Amazon.fr' => 'amazon', 'AliExpress' => 'aliexpress', 'LilyGO' => 'lilygo', 'Kubii' => 'kubii',
+    'Avenir Informatique' => 'avenir', 'Crucial' => 'crucial', 'Ray-Ban' => 'rayban', 'Apple' => 'apple',
+];
+function shop_logo(string $shop): string
+{
+    return isset(SHOP_LOGOS[$shop]) ? 'assets/img/shops/' . SHOP_LOGOS[$shop] . '.webp' : '';
+}
+
+/** Images d'un projet, pretes a afficher : [src, w, h, cap, wide]. Une entree de 'gallery' est un
+    chemin, ou ['src' => chemin (ou [francais, autres langues]), 'cap' => [fr, en]]. Les schemas et les
+    images tres larges prennent toute la largeur ; une image restee seule sur sa ligne aussi. */
+function project_gallery(array $p, int $L): array
+{
+    $out = [];
+    foreach ($p['gallery'] ?? [] as $g) {
+        $src = is_array($g) ? $g['src'] : $g;
+        if (is_array($src)) $src = $src[$L ? 1 : 0];
+        $d = @getimagesize(__DIR__ . '/../' . $src);
+        if (!$d) continue;
+        $out[] = ['src' => $src, 'w' => $d[0], 'h' => $d[1], 'cap' => is_array($g) ? ($g['cap'][$L] ?? '') : '',
+                  'wide' => str_starts_with(basename($src), 'schema') || $d[0] > $d[1] * 2.2];
+    }
+    $seul = -1;
+    foreach ($out as $i => $g) {
+        if ($g['wide']) { if ($seul >= 0) $out[$seul]['wide'] = true; $seul = -1; }
+        else $seul = $seul >= 0 ? -1 : $i;
+    }
+    if ($seul >= 0) $out[$seul]['wide'] = true;
+    return $out;
+}
+
 function project_has_img(array $p): bool
 {
     return !empty($p['img']) && is_file(__DIR__ . '/../' . $p['img']);
