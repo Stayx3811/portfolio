@@ -520,7 +520,7 @@ return [
   'kind' => 'but', 'code' => 'SAÉ 3.Cyber.03', 'status' => 'done',
   'period' => ['Semestre 3', 'Semester 3'],
   'img' => 'assets/img/projets/multi-sites/illustration.webp', 'ai' => true,
-  'role' => ['Projet individuel', 'Solo project'],
+  'role' => ['Projet d\'équipe', 'Team project'],
   'title' => ['Réseau sécurisé multi-sites', 'Secure multi-site network'],
   'summary' => [
     'Un siège et des boutiques reliés par un VPN chiffré, un accès à distance à double authentification et une navigation filtrée.',
@@ -528,15 +528,15 @@ return [
   ],
   'story' => [
     [
-      'J\'ai relié un siège à ses boutiques par VPN, pour une enseigne qui compte en ouvrir 90.',
+      'En équipe, nous avons relié un siège à ses boutiques par VPN, pour une enseigne qui compte en ouvrir 90.',
       'Le siège a un pare-feu OPNsense, les boutiques un pfSense, et des tunnels IPsec chiffrés en AES-256 les relient. Les employés en déplacement se connectent par OpenVPN avec une double authentification. La navigation passe par un filtre, le proxy Squid.',
-      'Les tunnels refusaient de s\'établir entre OPNsense et pfSense. En lisant les journaux, j\'ai vu que les deux pare-feu ne se présentaient pas de la même façon. J\'ai réglé le problème en leur imposant leur adresse IP comme identifiant.',
+      'Les tunnels refusaient de s\'établir entre OPNsense et pfSense. En lisant les journaux, nous avons vu que les deux pare-feu ne se présentaient pas de la même façon. Nous avons réglé le problème en leur imposant leur adresse IP comme identifiant.',
       'Depuis, quand un VPN ne marche pas, je commence par lire ses journaux.',
     ],
     [
-      'I connected a head office to its shops over VPN, for a chain planning to open 90 of them.',
+      'As a team, we connected a head office to its shops over VPN, for a chain planning to open 90 of them.',
       'The head office has an OPNsense firewall, the shops a pfSense, and AES-256 encrypted IPsec tunnels link them. Staff on the move connect over OpenVPN with two-factor authentication. Browsing goes through a filter, the Squid proxy.',
-      'The tunnels refused to come up between OPNsense and pfSense. Reading the logs, I saw that the two firewalls were not introducing themselves in the same way. I fixed it by making each use its IP address as its identifier.',
+      'The tunnels refused to come up between OPNsense and pfSense. Reading the logs, we saw that the two firewalls were not introducing themselves in the same way. We fixed it by making each use its IP address as its identifier.',
       'Since then, when a VPN fails, I start by reading its logs.',
     ],
   ],

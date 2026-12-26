@@ -212,11 +212,11 @@ return [
   'title' => 'Red segura multisitio',
   'summary' => 'Una sede y varias tiendas unidas por una VPN cifrada, acceso remoto con doble autenticación y navegación filtrada.',
   'period' => 'Semestre 3',
-  'role' => 'Proyecto individual',
+  'role' => 'Proyecto en equipo',
   'story' => [
-    'Conecté una sede con sus tiendas por VPN, para una cadena que prevé abrir 90.',
+    'En equipo, conectamos una sede con sus tiendas por VPN, para una cadena que prevé abrir 90.',
     'La sede tiene un cortafuegos OPNsense, las tiendas un pfSense, y túneles IPsec cifrados en AES-256 los unen. Los empleados en desplazamiento se conectan por OpenVPN con doble autenticación. La navegación pasa por un filtro, el proxy Squid.',
-    'Los túneles se negaban a establecerse entre OPNsense y pfSense. Leyendo los registros, vi que los dos cortafuegos no se presentaban de la misma manera. Lo resolví imponiéndoles su dirección IP como identificador.',
+    'Los túneles se negaban a establecerse entre OPNsense y pfSense. Leyendo los registros, vimos que los dos cortafuegos no se presentaban de la misma manera. Lo resolvimos imponiéndoles su dirección IP como identificador.',
     'Desde entonces, cuando una VPN no funciona, empiezo por leer sus registros.',
   ],
   'gallery' => [

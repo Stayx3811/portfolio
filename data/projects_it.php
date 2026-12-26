@@ -212,11 +212,11 @@ return [
   'title' => 'Rete sicura multisede',
   'summary' => 'Una sede e dei negozi collegati da una VPN cifrata, accesso remoto con doppia autenticazione e navigazione filtrata.',
   'period' => 'Semestre 3',
-  'role' => 'Progetto individuale',
+  'role' => 'Progetto di gruppo',
   'story' => [
-    'Ho collegato una sede centrale ai suoi negozi in VPN, per una catena che prevede di aprirne 90.',
+    'In gruppo, abbiamo collegato una sede centrale ai suoi negozi in VPN, per una catena che prevede di aprirne 90.',
     'La sede ha un firewall OPNsense, i negozi un pfSense, e li collegano tunnel IPsec cifrati in AES-256. I dipendenti in trasferta si connettono con OpenVPN e doppia autenticazione. La navigazione passa da un filtro, il proxy Squid.',
-    'I tunnel non volevano stabilirsi tra OPNsense e pfSense. Leggendo i log ho visto che i due firewall non si presentavano allo stesso modo. Ho risolto imponendo a ciascuno il proprio indirizzo IP come identificativo.',
+    'I tunnel non volevano stabilirsi tra OPNsense e pfSense. Leggendo i log abbiamo visto che i due firewall non si presentavano allo stesso modo. Abbiamo risolto imponendo a ciascuno il proprio indirizzo IP come identificativo.',
     'Da allora, quando una VPN non funziona, comincio dai suoi log.',
   ],
   'gallery' => [

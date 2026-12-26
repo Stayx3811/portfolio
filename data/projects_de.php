@@ -212,11 +212,11 @@ return [
   'title' => 'Sicheres Netz über mehrere Standorte',
   'summary' => 'Zentrale und Filialen, verbunden über ein verschlüsseltes VPN, Fernzugriff mit Zwei-Faktor-Anmeldung und gefiltertes Surfen.',
   'period' => 'Semester 3',
-  'role' => 'Einzelprojekt',
+  'role' => 'Teamprojekt',
   'story' => [
-    'Ich habe eine Zentrale per VPN mit ihren Filialen verbunden, für eine Kette, die 90 davon eröffnen will.',
+    'Im Team haben wir eine Zentrale per VPN mit ihren Filialen verbunden, für eine Kette, die 90 davon eröffnen will.',
     'Die Zentrale hat eine OPNsense-Firewall, die Filialen eine pfSense, verbunden durch IPsec-Tunnel mit AES-256-Verschlüsselung. Mitarbeiter unterwegs verbinden sich über OpenVPN mit Zwei-Faktor-Anmeldung. Das Surfen läuft über einen Filter, den Squid-Proxy.',
-    'Zwischen OPNsense und pfSense kamen die Tunnel nicht zustande. In den Protokollen sah ich, dass sich die beiden Firewalls nicht auf dieselbe Weise ausweisen. Gelöst habe ich es, indem beide ihre IP-Adresse als Kennung verwenden müssen.',
+    'Zwischen OPNsense und pfSense kamen die Tunnel nicht zustande. In den Protokollen sahen wir, dass sich die beiden Firewalls nicht auf dieselbe Weise ausweisen. Gelöst haben wir es, indem beide ihre IP-Adresse als Kennung verwenden müssen.',
     'Seitdem lese ich bei einem defekten VPN zuerst die Protokolle.',
   ],
   'gallery' => [
